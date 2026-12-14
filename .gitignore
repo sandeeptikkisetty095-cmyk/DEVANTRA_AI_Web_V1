@@ -1,0 +1,15 @@
+
+.venv/
+__pycache__/
+*.pyc
+.env
+.env.*
+!.env.example
+knowledge/*.db
+knowledge/*.sqlite
+knowledge/*.sqlite3
+knowledge/*_extracted.txt
+!knowledge/devantra.db
+knowledge/*.pdf
+knowledge/*_extracted.txt
+

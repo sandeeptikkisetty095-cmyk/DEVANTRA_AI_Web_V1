@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DEVANTRA AI</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <div class="brand-mark">D</div>
+      <div>
+        <div class="brand-name">DEVANTRA AI</div>
+        <div class="brand-subtitle">Educational Intelligence Assistant</div>
+      </div>
+      <div class="status"><span class="status-dot"></span><span id="statusText">Checking AI...</span></div>
+    </header>
+
+    <section class="intro" id="intro">
+      <div class="sparkle">✦</div>
+      <p class="eyebrow">YOUR LEARNING COMPANION</p>
+      <h1>What would you like<br><span>to understand today?</span></h1>
+      <p class="intro-copy">Ask questions about engineering, electronics, programming, research and more.</p>
+      <div class="suggestions">
+        <button class="suggestion" data-prompt="Explain embedded systems with practical examples.">Explain embedded systems</button>
+        <button class="suggestion" data-prompt="What is the difference between a microprocessor and a microcontroller?">Microprocessor vs microcontroller</button>
+        <button class="suggestion" data-prompt="Explain the working of an operational amplifier in simple English.">Learn operational amplifiers</button>
+      </div>
+    </section>
+
+    <section class="chat" id="chat" aria-live="polite"></section>
+
+    <form class="composer" id="chatForm">
+      <textarea id="messageInput" rows="1" maxlength="8000" placeholder="Ask DEVANTRA AI anything..." aria-label="Your question"></textarea>
+      <button class="send-button" id="sendButton" type="submit" aria-label="Send message">➤</button>
+      <div class="composer-note">AI can make mistakes. Verify important academic information.</div>
+    </form>
+    <footer>DEVANTRA AI · Web Prototype V1.0</footer>
+  </main>
+  <script src="/static/app.js"></script>
+</body>
+</html>
