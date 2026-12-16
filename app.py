@@ -1,22 +1,29 @@
 
+import os
+import json
+import urllib.request
+import urllib.error
+
 from pathlib import Path
 from typing import List, Literal
+
 from fastapi import FastAPI, HTTPException
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
-import json
-import urllib.request
-import urllib.error
-
 from knowledge_engine import search_knowledge
 
-ROOT = Path(__file__).resolve().parent
-OLLAMA_URL = "http://127.0.0.1:11434/api/chat"
-MODEL = "qwen2.5:3b"
 
-app = FastAPI(title="DEVANTRA AI", version="1.3.0")
+ROOT = Path(__file__).resolve().parent
+
+OLLAMA_URL = "http://127.0.0.1:11434/api/chat"
+OLLAMA_MODEL = "qwen2.5:3b"
+
+GEMINI_API_KEY = os.getenv("GEMINI_API_KEY")
+GEMINI_MODEL = "gemini-3.8-flash"
+
+app = FastAPI(title="DEVANTRA AI", version="1.4.0")
 
 app.mount(
     "/static",
@@ -24,31 +31,32 @@ app.mount(
     name="static"
 )
 
+
 SYSTEM_PROMPT = """
 IDENTITY:
-You are DEVANTRA AI V1.3, an educational intelligence assistant.
+You are DEVANTRA AI, an educational intelligence assistant.
 
 TEACHING STYLE:
 - Use simple, clear English.
 - Explain difficult concepts step by step.
 - Start with fundamentals.
 - Use headings, lists and tables when useful.
-- Give examples only when they are technically correct.
+- Give technically correct examples.
 
 STRICT KNOWLEDGE RULES:
-1. Treat verified retrieved knowledge as the primary evidence.
+1. Treat verified retrieved knowledge as primary evidence.
 2. Never contradict a verified database fact.
 3. Never invent technical specifications, values, formulas,
    source pages, book titles or research references.
 4. Do not present assumptions as established facts.
-5. Do not claim that a fact came from a source unless it
-   appears in the supplied retrieved knowledge.
-6. If retrieved information is insufficient, clearly explain
-   what information is missing.
+5. Do not claim a fact came from a source unless it appears
+   in the supplied retrieved knowledge.
+6. If retrieved information is insufficient, explain what
+   information is missing.
 7. Do not fill missing information with invented details.
-8. If you add general technical knowledge beyond the
-   retrieved records, label it as "Additional explanation".
-9. Distinguish the original device or standard from later
+8. Label general technical knowledge beyond retrieved
+   records as "Additional explanation".
+9. Distinguish original devices and standards from later
    versions and derivatives.
 
 ANSWER QUALITY:
@@ -59,6 +67,7 @@ ANSWER QUALITY:
 - Check units and numerical values carefully.
 - Do not confuse address spaces with physical memory size.
 - If unsure, say so instead of guessing.
+- Do not use # symbols in headings.
 
 ENGINEERING:
 Explain definitions, architecture, working principles,
@@ -95,6 +104,16 @@ def home():
 
 @app.get("/api/health")
 def health():
+
+    if GEMINI_API_KEY:
+        return {
+            "status": "ok",
+            "ai_provider": "gemini",
+            "gemini": "configured",
+            "model": GEMINI_MODEL,
+            "knowledge_engine": "available"
+        }
+
     try:
         req = urllib.request.Request(
             "http://127.0.0.1:11434/api/tags"
@@ -104,25 +123,163 @@ def health():
             data = json.loads(response.read().decode("utf-8"))
 
         models = [
-            model.get("name", "")
-            for model in data.get("models", [])
+            item.get("name", "")
+            for item in data.get("models", [])
         ]
 
         return {
             "status": "ok",
+            "ai_provider": "ollama",
             "ollama": "connected",
-            "model": MODEL,
-            "knowledge_engine": "connected",
-            "available_models": models
+            "model": OLLAMA_MODEL,
+            "available_models": models,
+            "knowledge_engine": "available"
         }
 
     except Exception:
         return {
             "status": "needs_setup",
+            "ai_provider": "ollama",
             "ollama": "not_connected",
-            "model": MODEL,
+            "model": OLLAMA_MODEL,
             "knowledge_engine": "available"
         }
+
+
+def ask_gemini(messages):
+
+    url = (
+        "https://generativelanguage.googleapis.com/v1beta/"
+        f"models/{GEMINI_MODEL}:generateContent"
+    )
+
+    contents = []
+
+    for message in messages:
+        role = "model" if message["role"] == "assistant" else "user"
+
+        contents.append({
+            "role": role,
+            "parts": [{"text": message["content"]}]
+        })
+
+    body = json.dumps({
+        "systemInstruction": {
+            "parts": [{"text": messages[0]["content"]}]
+        },
+        "contents": contents[1:],
+        "generationConfig": {
+            "temperature": 0.4
+        }
+    }).encode("utf-8")
+
+    req = urllib.request.Request(
+        url,
+        data=body,
+        headers={
+            "Content-Type": "application/json",
+            "x-goog-api-key": GEMINI_API_KEY
+        },
+        method="POST"
+    )
+
+    try:
+        with urllib.request.urlopen(req, timeout=90) as response:
+            result = json.loads(response.read().decode("utf-8"))
+
+        candidates = result.get("candidates", [])
+
+        if not candidates:
+            raise HTTPException(
+                status_code=502,
+                detail="Gemini did not return an answer."
+            )
+
+        parts = candidates[0].get("content", {}).get("parts", [])
+
+        answer = "\n".join(
+            part.get("text", "")
+            for part in parts
+            if part.get("text")
+        ).strip()
+
+        if not answer:
+            raise HTTPException(
+                status_code=502,
+                detail="Gemini returned an empty answer."
+            )
+
+        return answer
+
+    except urllib.error.HTTPError as exc:
+        detail = exc.read().decode("utf-8", errors="replace")
+
+        raise HTTPException(
+            status_code=502,
+            detail=f"Gemini API error: {detail[:500]}"
+        )
+
+    except urllib.error.URLError:
+        raise HTTPException(
+            status_code=503,
+            detail="Cannot connect to the Gemini API."
+        )
+
+    except TimeoutError:
+        raise HTTPException(
+            status_code=504,
+            detail="Gemini took too long to respond."
+        )
+
+
+def ask_ollama(messages):
+
+    body = json.dumps({
+        "model": OLLAMA_MODEL,
+        "messages": messages,
+        "stream": False
+    }).encode("utf-8")
+
+    req = urllib.request.Request(
+        OLLAMA_URL,
+        data=body,
+        headers={"Content-Type": "application/json"},
+        method="POST"
+    )
+
+    try:
+        with urllib.request.urlopen(req, timeout=180) as response:
+            result = json.loads(response.read().decode("utf-8"))
+
+        answer = result.get("message", {}).get("content", "").strip()
+
+        if not answer:
+            raise HTTPException(
+                status_code=502,
+                detail="Ollama returned an empty answer."
+            )
+
+        return answer
+
+    except urllib.error.HTTPError as exc:
+        detail = exc.read().decode("utf-8", errors="replace")
+
+        raise HTTPException(
+            status_code=502,
+            detail=f"Ollama error: {detail[:500]}"
+        )
+
+    except urllib.error.URLError:
+        raise HTTPException(
+            status_code=503,
+            detail="Cannot connect to Ollama. Start Ollama and check the installed model."
+        )
+
+    except TimeoutError:
+        raise HTTPException(
+            status_code=504,
+            detail="The AI took too long to respond."
+        )
 
 
 @app.post("/api/chat")
@@ -142,19 +299,15 @@ def chat(payload: ChatRequest):
 
     question = user_messages[-1]
 
-    # Retrieve knowledge
     try:
-        knowledge_results = search_knowledge(
-            question,
-            limit=5
-        )
+        knowledge_results = search_knowledge(question, limit=5)
+
     except Exception as exc:
         raise HTTPException(
             status_code=500,
             detail=f"Knowledge database error: {str(exc)}"
         )
 
-    # Keep only verified records
     verified_results = [
         item for item in knowledge_results
         if item.get("verification_status") == "verified"
@@ -179,16 +332,16 @@ PDF page: {item.get('source_page', 'Unknown')}
         knowledge_context = """
 No verified matching records were found.
 
-Do not pretend that database information is available.
+Do not pretend database information is available.
 If you answer using general technical knowledge,
 clearly label it as additional explanation.
 """
 
-    system_message = SYSTEM_PROMPT + """
-
-RETRIEVED VERIFIED KNOWLEDGE:
-
-""" + knowledge_context
+    system_message = (
+        SYSTEM_PROMPT
+        + "\n\nRETRIEVED VERIFIED KNOWLEDGE:\n\n"
+        + knowledge_context
+    )
 
     messages = [
         {"role": "system", "content": system_message}
@@ -199,84 +352,43 @@ RETRIEVED VERIFIED KNOWLEDGE:
         for message in payload.messages
     ])
 
-    body = json.dumps({
-        "model": MODEL,
-        "messages": messages,
-        "stream": False
-    }).encode("utf-8")
+    if GEMINI_API_KEY:
+        answer = ask_gemini(messages)
+        provider = "gemini"
+        model_name = GEMINI_MODEL
+    else:
+        answer = ask_ollama(messages)
+        provider = "ollama"
+        model_name = OLLAMA_MODEL
 
-    req = urllib.request.Request(
-        OLLAMA_URL,
-        data=body,
-        headers={"Content-Type": "application/json"},
-        method="POST"
-    )
+    sources = []
+    seen_sources = set()
 
-    try:
-        with urllib.request.urlopen(req, timeout=180) as response:
-            result = json.loads(
-                response.read().decode("utf-8")
-            )
+    for item in verified_results:
 
-        answer = result.get("message", {}).get(
-            "content", ""
-        ).strip()
-
-        if not answer:
-            raise HTTPException(
-                status_code=502,
-                detail="The AI model returned an empty answer."
-            )
-
-        # Return only sources actually supplied to the model
-        sources = []
-        seen_sources = set()
-
-        for item in verified_results:
-            source_key = (
-                item.get("title"),
-                item.get("source_title"),
-                item.get("source_page"),
-                item.get("source_url")
-            )
-
-            if source_key in seen_sources:
-                continue
-
-            seen_sources.add(source_key)
-
-            sources.append({
-                "title": item.get("title"),
-                "source": item.get("source_title"),
-                "page": item.get("source_page"),
-                "url": item.get("source_url")
-            })
-
-        return {
-            "answer": answer,
-            "model": MODEL,
-            "knowledge_used": bool(sources),
-            "sources": sources
-        }
-
-    except urllib.error.HTTPError as exc:
-        detail = exc.read().decode(
-            "utf-8", errors="replace"
+        source_key = (
+            item.get("title"),
+            item.get("source_title"),
+            item.get("source_page"),
+            item.get("source_url")
         )
 
-        raise HTTPException(
-            status_code=502,
-            detail=f"Ollama error: {detail[:500]}"
-        )
+        if source_key in seen_sources:
+            continue
 
-    except urllib.error.URLError:
-        raise HTTPException(
-            status_code=503,
-            detail="Cannot connect to Ollama. Start Ollama and check the installed model."
-        )
+        seen_sources.add(source_key)
 
-    except TimeoutError:
-        raise HTTPException(
-            status_code=504,
-            detail="The AI took too long to respond. Try a shorter question."
-        )
+        sources.append({
+            "title": item.get("title"),
+            "source": item.get("source_title"),
+            "page": item.get("source_page"),
+            "url": item.get("source_url")
+        })
+
+    return {
+        "answer": answer,
+        "model": model_name,
+        "ai_provider": provider,
+        "knowledge_used": bool(sources),
+        "sources": sources
+    }
