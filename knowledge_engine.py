@@ -2,28 +2,84 @@
 import re
 from knowledge_db import get_connection
 
+
 STOP_WORDS = {
-    "what", "is", "the", "a", "an", "of", "for",
-    "to", "in", "on", "and", "explain", "tell", "me",
-    "about", "how", "does", "do", "work",
-    "can", "could", "would", "should", "please"
+    "what", "is", "the", "an", "of", "for",
+    "to", "in", "on", "and", "explain", "tell",
+    "me", "about", "how", "does", "do", "work",
+    "can", "could", "would", "should", "please",
+    "describe", "define", "give", "show", "with",
+    "which", "why", "where", "when", "this", "that"
 }
 
-# Common terms that should not determine relevance by themselves.
+
 GENERIC_WORDS = {
-    "8051", "microcontroller", "microcontrollers"
+    "8051", "microcontroller", "microcontrollers",
+    "microprocessor", "microprocessors"
 }
+
+
+# Related technical terms.
+# These groups help retrieve records when students
+# use different words for the same engineering concept.
+
+SYNONYM_GROUPS = [
+    {"accumulator", "acc", "registera", "register a"},
+    {"bregister", "registerb", "register b"},
+    {"programcounter", "pc", "program counter"},
+    {"datapointer", "dptr", "data pointer"},
+    {"stackpointer", "sp", "stack pointer"},
+    {"programstatusword", "psw", "status register"},
+    {"ram", "random access memory", "data memory"},
+    {"rom", "read only memory", "program memory", "code memory"},
+    {"uart", "serial port", "serial communication"},
+    {"timer", "timer counter", "counter"},
+    {"interrupt", "interrupt service routine", "isr"},
+    {"input output", "io", "i/o", "i/o ports", "ports"},
+    {"cpu", "central processing unit", "processor"},
+    {"alu", "arithmetic logic unit"},
+    {"gpio", "general purpose input output"},
+    {"adc", "analog to digital converter"},
+    {"dac", "digital to analog converter"},
+    {"pwm", "pulse width modulation"},
+    {"mcu", "microcontroller"}
+]
 
 
 def tokenize(text):
-    """Convert text into exact searchable words."""
+    """Convert text into searchable words."""
+
     if not text:
         return set()
 
-    return set(re.findall(r"[a-zA-Z0-9]+", text.lower()))
+    text = text.lower()
+
+    # Normalize common technical phrases.
+    text = text.replace("i/o", " io ")
+
+    return set(re.findall(r"[a-zA-Z0-9]+", text))
+
+
+def expand_query(query_words):
+    """Add related technical terms to the query."""
+
+    expanded = set(query_words)
+
+    for group in SYNONYM_GROUPS:
+        group_words = set()
+
+        for phrase in group:
+            group_words.update(tokenize(phrase))
+
+        if query_words.intersection(group_words):
+            expanded.update(group_words)
+
+    return expanded
 
 
 def search_knowledge(query, limit=5):
+    """Search knowledge records using technical relevance."""
+
     query_words = tokenize(query)
     query_words -= STOP_WORDS
 
@@ -34,6 +90,8 @@ def search_knowledge(query, limit=5):
 
     if not meaningful_words:
         meaningful_words = query_words
+
+    expanded_words = expand_query(query_words)
 
     with get_connection() as db:
         rows = db.execute("""
@@ -47,6 +105,7 @@ def search_knowledge(query, limit=5):
     results = []
 
     for row in rows:
+
         title_words = tokenize(row["title"])
         subtopic_words = tokenize(row["subtopic"])
         keyword_words = tokenize(row["keywords"])
@@ -55,43 +114,52 @@ def search_knowledge(query, limit=5):
 
         score = 0
         matched_words = set()
-        primary_matches = set()
 
-        # Exact word matching with field-specific importance.
         fields = [
-            (title_words, 8),
-            (subtopic_words, 6),
-            (keyword_words, 5),
-            (topic_words, 3),
+            (title_words, 10),
+            (subtopic_words, 8),
+            (keyword_words, 7),
+            (topic_words, 4),
             (content_words, 1)
         ]
 
         for field_words, weight in fields:
-            matches = query_words.intersection(field_words)
 
-            score += len(matches) * weight
-            matched_words.update(matches)
+            direct_matches = query_words.intersection(field_words)
+            related_matches = (
+                expanded_words - query_words
+            ).intersection(field_words)
 
-        # Require a meaningful match in the main topic fields.
-        primary_matches.update(
-            meaningful_words.intersection(title_words)
+            score += len(direct_matches) * weight
+            score += len(related_matches) * max(1, weight // 2)
+
+            matched_words.update(direct_matches)
+            matched_words.update(related_matches)
+
+        # Require a meaningful match in the main fields.
+        primary_fields = (
+            title_words |
+            subtopic_words |
+            keyword_words
         )
-        primary_matches.update(
-            meaningful_words.intersection(subtopic_words)
-        )
-        primary_matches.update(
-            meaningful_words.intersection(keyword_words)
-        )
 
-        # Give verified records a small priority.
-        status = (row["verification_status"] or "").lower()
+        primary_matches = (
+            expanded_words - GENERIC_WORDS
+        ).intersection(primary_fields)
 
-        if status == "verified":
-            score += 2
-
-        # Avoid returning unrelated records.
         if not primary_matches:
             continue
+
+        # Verified records receive higher priority.
+        status = (
+            row["verification_status"] or ""
+        ).lower()
+
+        if status == "verified":
+            score += 5
+
+        elif status == "unverified":
+            score -= 2
 
         if score < 5:
             continue
@@ -121,17 +189,22 @@ def search_knowledge(query, limit=5):
 
 
 if __name__ == "__main__":
-    question = input("Ask a question about 8051: ")
+
+    question = input("Ask a technical question: ")
 
     results = search_knowledge(question)
 
-    print("\nDEVANTRA KNOWLEDGE SEARCH")
+    print("\nDEVANTRA KNOWLEDGE ENGINE V2")
     print("-" * 60)
 
     if not results:
+
         print("No sufficiently relevant knowledge found.")
+
     else:
+
         for item in results:
+
             print("\nTitle:", item["title"])
             print("Topic:", item["subtopic"])
             print("Information:", item["content"])
@@ -142,4 +215,3 @@ if __name__ == "__main__":
             print("Relevance score:", item["score"])
 
     print("\nSearch completed.")
-
