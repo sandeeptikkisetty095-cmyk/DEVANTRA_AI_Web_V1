@@ -522,3 +522,13 @@ margin: 5px 0; to margin: 5px 0 !important;
 .app-shell {
   padding-bottom: 150px;
 }
+
+/* DEVANTRA compact input bar */
+#chatForm{padding:6px 10px !important;min-height:0 !important;border-radius:16px !important;gap:6px !important}
+#messageInput{min-height:32px !important;padding:5px 8px !important;font-size:14px !important;line-height:1.35 !important}
+#chatForm button{height:34px !important;min-height:0 !important;font-size:12.5px !important;padding-top:0 !important;padding-bottom:0 !important}
+#chatForm .px-btn,#chatForm .vz-btn{width:34px !important;height:34px !important;margin-right:6px !important}
+#chatForm .px-btn svg,#chatForm .vz-btn svg{width:17px !important;height:17px !important}
+#sendButton{width:38px !important;height:34px !important;border-radius:11px !important;padding:0 !important}
+#sendButton svg{width:17px !important;height:17px !important}
+#chatForm small,#chatForm .note,#chatForm .disclaimer,.composer-note,.input-note{font-size:10.5px !important;margin-top:2px !important;line-height:1.2 !important}

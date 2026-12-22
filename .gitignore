@@ -33,3 +33,7 @@ patch_*.py
 static/*_before_*
 knowledge/*.txt
 knowledge/*.pdf
+
+knowledge/reference_books/
+static/*.backup*
+*.backup

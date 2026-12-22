@@ -1,3 +1,4 @@
+
 const form = document.getElementById("chatForm");
 const input = document.getElementById("messageInput");
 const chat = document.getElementById("chat");
@@ -46,8 +47,6 @@ async function renderMath(element) {
 
 /* =========================================
    MARKDOWN AND TABLE RENDERING
-   (math is hidden from Markdown so that
-   backslashes in \( \) and \[ \] survive)
 ========================================= */
 
 function escapeHtml(s) {
@@ -65,31 +64,36 @@ function renderMarkdown(element, content) {
     typeof window.DOMPurify.sanitize === "function"
   ) {
     try {
-      // 1. Hide math from Markdown
+      // 1. Hide mathematical equations from Markdown
       const store = [];
-      const stash = (m) => {
-        store.push(m);
+
+      const stash = (match) => {
+        store.push(match);
         return `@@MATH${store.length - 1}@@`;
       };
 
       const protectedText = content
-        // display math \[ ... \] (may span lines, but never crosses a blank line)
-        .replace(/\\\[(?:(?!\n\s*\n)[\s\S])+?\\\]/g, stash)
-        // inline math \( ... \) (single line only)
+        // Display equations
+        .replace(
+          /\\\[(?:(?!\n\s*\n)[\s\S])+?\\\]/g,
+          stash
+        )
+        // Inline equations
         .replace(/\\\([^\n]+?\\\)/g, stash);
 
-      // 2. Markdown, then sanitize
+      // 2. Convert Markdown into HTML
       const html = window.marked.parse(protectedText, {
         gfm: true,
         breaks: false
       });
 
+      // 3. Sanitize HTML
       let safeHTML = window.DOMPurify.sanitize(html);
 
-      // 3. Put math back (HTML-escaped, so it stays safe)
+      // 4. Restore protected equations
       safeHTML = safeHTML.replace(
         /@@MATH(\d+)@@/g,
-        (_, i) => escapeHtml(store[Number(i)])
+        (_, index) => escapeHtml(store[Number(index)])
       );
 
       element.innerHTML = safeHTML;
@@ -104,6 +108,9 @@ function renderMarkdown(element, content) {
     element.textContent = content;
   }
 }
+
+// Make Markdown rendering available to other scripts
+window.renderMarkdown = renderMarkdown;
 
 
 /* =========================================
@@ -164,19 +171,29 @@ async function checkHealth() {
       );
 
     if (geminiReady || ollamaReady) {
-      statusBox.classList.add("ready");
-      statusText.textContent =
-        geminiReady ? "Gemini AI ready" : "AI ready";
+      if (statusBox) statusBox.classList.add("ready");
+
+      if (statusText) {
+        statusText.textContent =
+          geminiReady ? "Gemini AI ready" : "AI ready";
+      }
 
     } else if (data.ollama === "connected") {
-      statusText.textContent = "Model not installed";
+      if (statusText) {
+        statusText.textContent = "Model not installed";
+      }
 
     } else {
-      statusText.textContent = "AI setup needed";
+      if (statusText) {
+        statusText.textContent = "AI setup needed";
+      }
     }
 
   } catch (error) {
-    statusText.textContent = "Server unavailable";
+    if (statusText) {
+      statusText.textContent = "Server unavailable";
+    }
+
     console.error("Health check error:", error);
   }
 }
@@ -187,10 +204,10 @@ async function checkHealth() {
 ========================================= */
 
 async function sendMessage(text) {
-  const clean = text.trim();
+  const clean = String(text || "").trim();
 
   if (!clean || sendButton.disabled) {
-    return;
+    return false;
   }
 
   addMessage("user", clean);
@@ -206,6 +223,9 @@ async function sendMessage(text) {
   sendButton.disabled = true;
 
   const thinking = addMessage("assistant", "Thinking...");
+
+  let success = false;
+  let finalAnswer = "";
 
   try {
     const response = await fetch("/api/chat", {
@@ -231,10 +251,10 @@ async function sendMessage(text) {
         ? data.answer
         : String(data.answer ?? "");
 
-    // Convert Markdown into safe HTML (math is protected inside).
+    // Render Markdown
     renderMarkdown(thinking, answer);
 
-    // Render mathematical equations after Markdown.
+    // Render mathematical equations
     await renderMath(thinking);
 
     history.push({
@@ -242,9 +262,14 @@ async function sendMessage(text) {
       content: answer
     });
 
+    finalAnswer = answer;
+    success = true;
+
   } catch (error) {
-    thinking.textContent =
+    finalAnswer =
       `I couldn't answer just now. ${error.message}`;
+
+    thinking.textContent = finalAnswer;
 
     history.pop();
 
@@ -253,8 +278,22 @@ async function sendMessage(text) {
   } finally {
     sendButton.disabled = false;
     input.focus();
+
+    // Notify Voice Mode when the AI response is complete
+    if (typeof window.onDevantraAnswer === "function") {
+      window.onDevantraAnswer(finalAnswer, success);
+    }
   }
+
+  return success;
 }
+
+
+/* =========================================
+   MAKE CHAT AVAILABLE TO VOICE MODE
+========================================= */
+
+window.sendMessage = sendMessage;
 
 
 /* =========================================
@@ -297,9 +336,13 @@ document.querySelectorAll(".suggestion").forEach(button => {
 checkHealth();
 
 
-/* DEVANTRA_ASK_FROM_HOME: question sent from the homepage ask bar or the library */
+/* =========================================
+   HOMEPAGE AND LIBRARY QUESTION SUPPORT
+========================================= */
+
 (function () {
   const q = new URLSearchParams(location.search).get("q");
+
   if (q && q.trim()) {
     history.replaceState(null, "", location.pathname);
     sendMessage(q.trim());

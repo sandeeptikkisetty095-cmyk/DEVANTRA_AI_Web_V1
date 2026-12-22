@@ -1,128 +1,540 @@
+
 <!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Subject Library | DEVANTRA AI</title>
-<meta name="description" content="Browse engineering subjects, topics and verified explanations with textbook references. ECE preview edition.">
+<meta name="description" content="Explore completed ECE subjects with verified explanations, textbook references and educational videos.">
 <meta name="theme-color" content="#061826">
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+
 <style>
 :root{
-  --bg:#061826; --bg2:#08202f; --surface:#0b2a42; --surface2:#0f3556;
-  --line:rgba(88,201,243,.16); --line2:rgba(88,201,243,.30);
-  --text:#eaf6ff; --muted:#9fc6df; --dim:#6f98b3;
-  --accent:#2fa0c6; --accent2:#58c9f3; --mist:#bde5ff; --warm:#e39b52; --ink:#061826;
-  --serif:'Source Serif 4',Georgia,'Times New Roman',serif;
+  --bg:#061826;
+  --surface:#0b2a42;
+  --surface2:#0f3556;
+  --line:rgba(88,201,243,.16);
+  --line2:rgba(88,201,243,.30);
+  --text:#eaf6ff;
+  --muted:#9fc6df;
+  --dim:#6f98b3;
+  --accent:#2fa0c6;
+  --accent2:#58c9f3;
+  --mist:#bde5ff;
+  --warm:#e39b52;
+  --ink:#061826;
+  --serif:'Source Serif 4',Georgia,serif;
   --sans:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;
   --maxw:1100px;
 }
+
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
-body{background:var(--bg);color:var(--text);font-family:var(--sans);font-size:16px;line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:hidden;min-height:100vh}
-body:before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(800px 500px at 85% -5%,rgba(47,160,198,.16),transparent 62%),radial-gradient(600px 400px at 0% 30%,rgba(88,201,243,.06),transparent 60%),var(--bg)}
+body{
+  background:var(--bg);
+  color:var(--text);
+  font-family:var(--sans);
+  font-size:16px;
+  line-height:1.65;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+  min-height:100vh;
+}
+body:before{
+  content:"";
+  position:fixed;
+  inset:0;
+  z-index:-1;
+  background:
+    radial-gradient(800px 500px at 85% -5%,rgba(47,160,198,.16),transparent 62%),
+    radial-gradient(600px 400px at 0% 30%,rgba(88,201,243,.06),transparent 60%),
+    var(--bg);
+}
 a{color:inherit;text-decoration:none}
 button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
 :focus-visible{outline:2px solid var(--accent2);outline-offset:3px;border-radius:6px}
 .wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px}
 
-header.nav{position:sticky;top:0;z-index:50;background:rgba(6,24,38,.78);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
-.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:68px;gap:20px}
-.brand{display:flex;align-items:center;gap:12px;font-weight:600;letter-spacing:.2em;font-size:15px}
+header.nav{
+  position:sticky;
+  top:0;
+  z-index:50;
+  background:rgba(6,24,38,.78);
+  backdrop-filter:blur(14px);
+  -webkit-backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--line);
+}
+.nav .wrap{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  height:68px;
+  gap:20px;
+}
+.brand{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  font-weight:600;
+  letter-spacing:.2em;
+  font-size:15px;
+}
 .brand svg{width:32px;height:32px}
-.brand small{font-size:10px;letter-spacing:.14em;color:var(--accent2);margin-left:-6px;align-self:flex-start;margin-top:5px}
-.links{display:flex;gap:26px;font-size:14.5px;color:var(--muted)}
-.links a{padding:6px 0;border-bottom:1px solid transparent;transition:color .2s,border-color .2s}
-.links a:hover,.links a.on{color:var(--text);border-color:var(--accent)}
+.brand small{
+  font-size:10px;
+  letter-spacing:.14em;
+  color:var(--accent2);
+  margin-left:-6px;
+  align-self:flex-start;
+  margin-top:5px;
+}
+.links{
+  display:flex;
+  gap:22px;
+  font-size:14.5px;
+  color:var(--muted);
+  flex-wrap:wrap;
+}
+.links a{
+  padding:6px 0;
+  border-bottom:1px solid transparent;
+  transition:color .2s,border-color .2s;
+}
+.links a:hover,.links a.on{
+  color:var(--text);
+  border-color:var(--accent);
+}
 
-.btn{display:inline-flex;align-items:center;gap:9px;padding:11px 20px;border-radius:8px;font-weight:600;font-size:14.5px;transition:transform .2s,box-shadow .2s,background .2s,border-color .2s}
-.btn.primary{background:linear-gradient(180deg,#58c9f3,#2fa0c6);color:var(--ink);box-shadow:0 6px 22px rgba(47,160,198,.28)}
-.btn.primary:hover{transform:translateY(-1px);box-shadow:0 10px 28px rgba(47,160,198,.4)}
-.btn.ghost{border:1px solid var(--line2);color:var(--text);background:rgba(255,255,255,.02)}
-.btn.ghost:hover{border-color:var(--accent2);background:rgba(88,201,243,.08)}
-.btn[aria-disabled=true]{opacity:.5;cursor:not-allowed;pointer-events:none}
+.btn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:9px;
+  padding:11px 20px;
+  border-radius:8px;
+  font-weight:600;
+  font-size:14.5px;
+  transition:transform .2s,box-shadow .2s,background .2s,border-color .2s;
+}
+.btn.primary{
+  background:linear-gradient(180deg,#58c9f3,#2fa0c6);
+  color:var(--ink);
+  box-shadow:0 6px 22px rgba(47,160,198,.28);
+}
+.btn.primary:hover{
+  transform:translateY(-1px);
+  box-shadow:0 10px 28px rgba(47,160,198,.4);
+}
+.btn.ghost{
+  border:1px solid var(--line2);
+  color:var(--text);
+  background:rgba(255,255,255,.02);
+}
+.btn.ghost:hover{
+  border-color:var(--accent2);
+  background:rgba(88,201,243,.08);
+}
+.btn[aria-disabled=true]{
+  opacity:.5;
+  cursor:not-allowed;
+  pointer-events:none;
+}
 
 main{padding:46px 0 90px}
-.crumbs{display:flex;flex-wrap:wrap;gap:8px;font-size:13.5px;color:var(--dim);margin-bottom:22px}
+.crumbs{
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+  font-size:13.5px;
+  color:var(--dim);
+  margin-bottom:22px;
+}
 .crumbs a{color:var(--muted)}
 .crumbs a:hover{color:var(--accent2)}
 .crumbs span.sep{opacity:.5}
-.kicker{font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--warm);font-weight:500}
-h1{font-family:var(--serif);font-weight:600;font-size:clamp(32px,4.6vw,50px);line-height:1.1;letter-spacing:-.015em;margin:12px 0 14px}
-.sub{color:var(--muted);max-width:660px;font-size:17px}
+.kicker{
+  font-size:12px;
+  letter-spacing:.22em;
+  text-transform:uppercase;
+  color:var(--warm);
+  font-weight:500;
+}
+h1{
+  font-family:var(--serif);
+  font-weight:600;
+  font-size:clamp(32px,4.6vw,50px);
+  line-height:1.1;
+  letter-spacing:-.015em;
+  margin:12px 0 14px;
+}
+.sub{
+  color:var(--muted);
+  max-width:660px;
+  font-size:17px;
+}
 
-.tools{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin:32px 0 26px}
-.search{flex:1;min-width:220px;display:flex;align-items:center;gap:10px;padding:0 14px;border:1px solid var(--line2);border-radius:10px;background:rgba(11,42,66,.7)}
-.search svg{width:18px;height:18px;color:var(--accent2);flex:none}
-.search input{flex:1;min-width:0;background:none;border:0;color:var(--text);font:inherit;padding:12px 0}
+.tools{
+  display:flex;
+  flex-wrap:wrap;
+  gap:14px;
+  align-items:center;
+  margin:32px 0 26px;
+}
+.search{
+  flex:1;
+  min-width:220px;
+  display:flex;
+  align-items:center;
+  gap:10px;
+  padding:0 14px;
+  border:1px solid var(--line2);
+  border-radius:10px;
+  background:rgba(11,42,66,.7);
+}
+.search svg{
+  width:18px;
+  height:18px;
+  color:var(--accent2);
+  flex:none;
+}
+.search input{
+  flex:1;
+  min-width:0;
+  background:none;
+  border:0;
+  color:var(--text);
+  font:inherit;
+  padding:12px 0;
+}
 .search input:focus{outline:none}
-.search:focus-within{border-color:var(--accent2);box-shadow:0 0 0 3px rgba(88,201,243,.18)}
+.search:focus-within{
+  border-color:var(--accent2);
+  box-shadow:0 0 0 3px rgba(88,201,243,.18);
+}
 .chips{display:flex;gap:8px;flex-wrap:wrap}
-.chip{padding:9px 16px;border:1px solid var(--line2);border-radius:99px;font-size:13.5px;color:var(--muted);transition:all .2s}
-.chip:hover{color:var(--text);border-color:var(--accent2)}
-.chip.on{background:rgba(88,201,243,.14);border-color:var(--accent2);color:var(--mist)}
-.count{font-size:13.5px;color:var(--dim);margin-bottom:16px}
+.chip{
+  padding:9px 16px;
+  border:1px solid var(--line2);
+  border-radius:99px;
+  font-size:13.5px;
+  color:var(--muted);
+}
+.chip.on{
+  background:rgba(88,201,243,.14);
+  border-color:var(--accent2);
+  color:var(--mist);
+}
+.count{
+  font-size:13.5px;
+  color:var(--dim);
+  margin-bottom:16px;
+}
 
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;perspective:1100px}
-.scard{display:flex;flex-direction:column;gap:10px;padding:22px;border:1px solid var(--line);border-radius:14px;background:linear-gradient(160deg,var(--surface2),var(--surface));transition:transform .25s ease,border-color .25s,box-shadow .25s;transform-style:preserve-3d;min-height:150px}
-.scard:hover{border-color:var(--line2);box-shadow:0 20px 44px rgba(0,0,0,.45)}
-.scard.soon{background:transparent;border-style:dashed;opacity:.78}
+.grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:16px;
+  perspective:1100px;
+}
+.scard{
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+  padding:22px;
+  border:1px solid var(--line);
+  border-radius:14px;
+  background:linear-gradient(160deg,var(--surface2),var(--surface));
+  transition:transform .25s ease,border-color .25s,box-shadow .25s;
+  transform-style:preserve-3d;
+  min-height:150px;
+}
+.scard:hover{
+  border-color:var(--line2);
+  box-shadow:0 20px 44px rgba(0,0,0,.45);
+}
 .scard h3{font-size:17px;font-weight:600;line-height:1.35}
 .scard p{font-size:13.5px;color:var(--dim);margin-top:auto}
-.tag{align-self:flex-start;font-size:11px;letter-spacing:.1em;text-transform:uppercase;padding:4px 10px;border-radius:99px;border:1px solid var(--line2);color:var(--dim)}
-.tag.live{color:#8fe3b4;border-color:rgba(143,227,180,.4);background:rgba(143,227,180,.07)}
+.tag{
+  align-self:flex-start;
+  font-size:11px;
+  letter-spacing:.1em;
+  text-transform:uppercase;
+  padding:4px 10px;
+  border-radius:99px;
+  border:1px solid var(--line2);
+  color:var(--dim);
+}
+.tag.live{
+  color:#8fe3b4;
+  border-color:rgba(143,227,180,.4);
+  background:rgba(143,227,180,.07);
+}
 
 .tgroup{margin-bottom:34px}
-.tgroup h2{font-family:var(--serif);font-size:24px;font-weight:600;margin-bottom:14px;padding-bottom:10px;border-bottom:1px solid var(--line)}
-.trow{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:16px 18px;margin-bottom:10px;border:1px solid var(--line);border-radius:12px;background:var(--surface);transition:border-color .2s,transform .2s,background .2s}
-.trow:hover{border-color:var(--accent2);transform:translateX(3px);background:var(--surface2)}
+.tgroup h2{
+  font-family:var(--serif);
+  font-size:24px;
+  font-weight:600;
+  margin-bottom:14px;
+  padding-bottom:10px;
+  border-bottom:1px solid var(--line);
+}
+.trow{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:16px;
+  padding:16px 18px;
+  margin-bottom:10px;
+  border:1px solid var(--line);
+  border-radius:12px;
+  background:var(--surface);
+  transition:border-color .2s,transform .2s,background .2s;
+}
+.trow:hover{
+  border-color:var(--accent2);
+  transform:translateX(3px);
+  background:var(--surface2);
+}
 .trow b{font-weight:500;display:block}
 .trow small{color:var(--dim);font-size:13px}
 .trow svg{width:18px;height:18px;color:var(--accent2);flex:none}
 
-.empty{padding:28px;border:1px dashed var(--line2);border-radius:14px;background:rgba(11,42,66,.4);max-width:680px}
-.empty h3{font-family:var(--serif);font-size:22px;margin-bottom:8px}
+.empty{
+  padding:28px;
+  border:1px dashed var(--line2);
+  border-radius:14px;
+  background:rgba(11,42,66,.4);
+  max-width:680px;
+}
+.empty h3{
+  font-family:var(--serif);
+  font-size:22px;
+  margin-bottom:8px;
+}
 .empty p{color:var(--muted);margin-bottom:18px}
 
-.article{display:grid;grid-template-columns:minmax(0,1fr) 290px;gap:44px;align-items:start}
+.article{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) 290px;
+  gap:44px;
+  align-items:start;
+}
 .body{font-size:16.5px;color:#d6ebf8}
 .body p{margin-bottom:16px;white-space:pre-line}
-
 .body p.lead{font-size:18px;color:var(--text)}
-.srcbox{margin-top:30px;padding:16px 18px;border-left:3px solid var(--accent);background:rgba(11,42,66,.6);border-radius:0 10px 10px 0;font-size:14.5px;color:var(--muted)}
+.srcbox{
+  margin-top:30px;
+  padding:16px 18px;
+  border-left:3px solid var(--accent);
+  background:rgba(11,42,66,.6);
+  border-radius:0 10px 10px 0;
+  font-size:14.5px;
+  color:var(--muted);
+}
 .srcbox b{color:var(--mist);font-weight:500}
-.side{position:sticky;top:90px;display:grid;gap:12px}
-.side .box{padding:18px;border:1px solid var(--line);border-radius:14px;background:var(--surface)}
-.side h4{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--warm);margin-bottom:12px;font-weight:500}
-.side .btn{width:100%;justify-content:center;margin-bottom:10px}
+
+/* Reference Books */
+
+.reference-intro{margin-bottom:28px}
+
+.reference-subject{margin:34px 0}
+
+.reference-subject h2{
+  font-family:var(--serif);
+  font-size:26px;
+  margin-bottom:16px;
+  padding-bottom:10px;
+  border-bottom:1px solid var(--line);
+}
+
+.reference-group{margin-bottom:24px}
+
+.reference-group h3{
+  font-size:17px;
+  font-weight:600;
+  color:var(--mist);
+  margin-bottom:12px;
+}
+
+.reference-item{
+  display:block;
+  padding:17px 19px;
+  margin-bottom:10px;
+  border:1px solid var(--line);
+  border-radius:12px;
+  background:var(--surface);
+  transition:border-color .2s,background .2s,transform .2s;
+}
+
+.reference-item:hover{
+  border-color:var(--accent2);
+  background:var(--surface2);
+  transform:translateX(3px);
+}
+
+.reference-item b{
+  display:block;
+  font-weight:600;
+  margin-bottom:7px;
+}
+
+.reference-book{
+  color:var(--muted);
+  font-size:13.5px;
+  overflow-wrap:anywhere;
+}
+
+.reference-page{
+  color:var(--accent2);
+  font-size:13px;
+  margin-top:5px;
+}
+
+.reference-missing{
+  color:var(--dim);
+  font-size:13px;
+  margin-top:5px;
+}
+
+.reference-search{margin:25px 0 18px}
+
+.reference-count{
+  color:var(--dim);
+  font-size:13.5px;
+  margin-bottom:20px;
+}
+
+/* Video learning */
+
+.video-learning{
+  margin-top:34px;
+  padding:22px;
+  border:1px solid var(--line2);
+  border-radius:14px;
+  background:linear-gradient(160deg,var(--surface2),var(--surface));
+  scroll-margin-top:90px;
+}
+.video-section{
+  padding:18px 0;
+  border-bottom:1px solid var(--line);
+}
+.video-section:first-of-type{padding-top:8px}
+.video-section:last-child{border-bottom:0;padding-bottom:0}
+.video-learning h2{
+  font-family:var(--serif);
+  font-size:26px;
+  font-weight:600;
+  margin-bottom:8px;
+}
+.video-section h3{
+  font-family:var(--serif);
+  font-size:21px;
+  font-weight:600;
+  margin-bottom:7px;
+}
+.video-description{
+  color:var(--muted);
+  margin-bottom:16px;
+  font-size:14.5px;
+}
+.video-frame{
+  position:relative;
+  width:100%;
+  aspect-ratio:16/9;
+  overflow:hidden;
+  border-radius:12px;
+  background:#000;
+  border:1px solid var(--line);
+}
+.video-frame iframe{width:100%;height:100%;border:0}
+.video-link{
+  display:inline-flex;
+  margin-top:14px;
+  color:var(--accent2);
+  font-size:14px;
+  font-weight:600;
+}
+.video-link:hover{color:var(--mist)}
+.video-coming{
+  padding:14px;
+  border:1px dashed var(--line2);
+  border-radius:10px;
+  color:var(--muted);
+  font-size:14px;
+}
+.video-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+
+.side{
+  position:sticky;
+  top:90px;
+  display:grid;
+  gap:12px;
+}
+.side .box{
+  padding:18px;
+  border:1px solid var(--line);
+  border-radius:14px;
+  background:var(--surface);
+}
+.side h4{
+  font-size:13px;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+  color:var(--warm);
+  margin-bottom:12px;
+  font-weight:500;
+}
+.side .btn{width:100%;margin-bottom:10px}
 .side .btn:last-child{margin-bottom:0}
-.side small{display:block;color:var(--dim);font-size:12.5px;margin-top:2px}
-.rel a{display:block;padding:9px 0;border-bottom:1px solid var(--line);font-size:14.5px;color:var(--muted)}
+.rel a{
+  display:block;
+  padding:9px 0;
+  border-bottom:1px solid var(--line);
+  font-size:14.5px;
+  color:var(--muted);
+}
 .rel a:last-child{border:0}
 .rel a:hover{color:var(--accent2)}
 .note{font-size:12.5px;color:var(--dim);margin-top:10px}
-
 .state{padding:60px 0;text-align:center;color:var(--dim)}
 
-footer{border-top:1px solid var(--line);padding:30px 0;color:var(--dim);font-size:13.5px}
-footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+footer{
+  border-top:1px solid var(--line);
+  padding:30px 0;
+  color:var(--dim);
+  font-size:13.5px;
+}
+footer .wrap{
+  display:flex;
+  justify-content:space-between;
+  gap:16px;
+  flex-wrap:wrap;
+}
 
-@media (max-width:900px){
+@media(max-width:900px){
   .grid{grid-template-columns:repeat(2,1fr)}
   .article{grid-template-columns:1fr}
   .side{position:static;order:-1}
 }
-@media (max-width:560px){
+@media(max-width:560px){
   .grid{grid-template-columns:1fr}
   .wrap{padding:0 18px}
-  .links{gap:16px;font-size:13.5px}
+  .links{gap:12px;font-size:12px}
   .brand span.t{display:none}
+  .video-learning{padding:15px}
 }
-@media (prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
+@media(prefers-reduced-motion:reduce){
+  *{transition:none!important}
+  html{scroll-behavior:auto}
+}
 </style>
 </head>
+
 <body>
 
 <header class="nav">
@@ -133,16 +545,23 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
         <path d="M20 8 31 29H9L20 8Z" stroke="#bde5ff" stroke-width="1.6" stroke-linejoin="round"/>
         <circle cx="20" cy="22" r="3" fill="#58c9f3"/>
       </svg>
-      <span class="t">DEVANTRA</span><small>AI</small>
+      <span class="t">DEVANTRA</span>
+      <small>AI</small>
     </a>
+
     <nav class="links" aria-label="Primary">
-      <a href="/">Home</a><a href="/library" class="on">Library</a><a href="/chat">Assistant</a>
+      <a href="/">Home</a>
+      <a href="/library" id="libraryNav">Library</a>
+      <a href="/library?references=1" id="referencesNav">Reference Books</a>
+      <a href="/chat">Assistant</a>
     </nav>
   </div>
 </header>
 
 <main>
-  <div class="wrap" id="view"><p class="state">Loading...</p></div>
+  <div class="wrap" id="view">
+    <p class="state">Loading...</p>
+  </div>
 </main>
 
 <footer>
@@ -153,190 +572,915 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 </footer>
 
 <script>
+"use strict";
+
 var view=document.getElementById('view');
 document.getElementById('yr').textContent=new Date().getFullYear();
 
+var libraryNav=document.getElementById('libraryNav');
+var referencesNav=document.getElementById('referencesNav');
+
+/* DOM helper */
+
 function el(tag,attrs,kids){
   var n=document.createElement(tag);
-  if(attrs)Object.keys(attrs).forEach(function(k){
-    if(k==='class')n.className=attrs[k];
-    else if(k==='text')n.textContent=attrs[k];
-    else n.setAttribute(k,attrs[k]);
+
+  if(attrs){
+    Object.keys(attrs).forEach(function(k){
+      if(k==='class'){
+        n.className=attrs[k];
+      }else if(k==='text'){
+        n.textContent=attrs[k];
+      }else{
+        n.setAttribute(k,attrs[k]);
+      }
+    });
+  }
+
+  (kids||[]).forEach(function(c){
+    if(c){
+      n.appendChild(typeof c==='string'?document.createTextNode(c):c);
+    }
   });
-  (kids||[]).forEach(function(c){if(c)n.appendChild(typeof c==='string'?document.createTextNode(c):c)});
+
   return n;
 }
-var ARROW='<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 8h12M9 3l5 5-5 5"/></svg>';
-function arrow(){var s=document.createElement('span');s.innerHTML=ARROW;return s.firstChild}
 
-function go(url){history.pushState(null,'',url);route();window.scrollTo(0,0)}
+var ARROW='<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 8h12M9 3l5 5-5 5"/></svg>';
+
+function arrow(){
+  var s=document.createElement('span');
+  s.innerHTML=ARROW;
+  return s.firstChild;
+}
+
+/* Navigation */
+
+function go(url){
+  history.pushState(null,'',url);
+  route();
+  window.scrollTo(0,0);
+}
+
 document.addEventListener('click',function(e){
   var a=e.target.closest('a[data-nav]');
-  if(!a||e.metaKey||e.ctrlKey||e.shiftKey)return;
-  e.preventDefault();go(a.getAttribute('href'));
+  if(!a||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+  e.preventDefault();
+  go(a.getAttribute('href'));
 });
+
 window.addEventListener('popstate',route);
+
+/* API */
 
 function api(path){
   return fetch(path).then(function(r){
-    if(!r.ok){var e=new Error('HTTP '+r.status);e.status=r.status;throw e}
+    if(!r.ok){
+      var e=new Error('HTTP '+r.status);
+      e.status=r.status;
+      throw e;
+    }
     return r.json();
   });
 }
+
+/* Shared helpers */
+
 function crumbs(items){
   var c=el('div',{class:'crumbs'});
+
   items.forEach(function(it,i){
     if(i)c.appendChild(el('span',{class:'sep',text:'/'}));
-    c.appendChild(it.href?el('a',{href:it.href,'data-nav':'1',text:it.text}):el('span',{text:it.text}));
+
+    c.appendChild(
+      it.href
+        ?el('a',{href:it.href,'data-nav':'1',text:it.text})
+        :el('span',{text:it.text})
+    );
   });
+
   return c;
 }
-function show(nodes){view.textContent='';nodes.forEach(function(n){view.appendChild(n)})}
-function fail(msg){show([el('p',{class:'state',text:msg||'Something went wrong. Please try again.'}),
-  el('p',{class:'state'},[el('a',{class:'btn ghost',href:'/library','data-nav':'1',text:'Back to the library'})])])}
-function setTitle(t){document.title=t+' | DEVANTRA AI'}
 
-/* ---------------- subject library ---------------- */
+function show(nodes){
+  view.textContent='';
+  nodes.forEach(function(n){view.appendChild(n)});
+}
+
+function fail(msg){
+  show([
+    el('p',{class:'state',text:msg||'Something went wrong. Please try again.'}),
+    el('p',{class:'state'},[
+      el('a',{class:'btn ghost',href:'/library','data-nav':'1',text:'Back to the library'})
+    ])
+  ]);
+}
+
+function setTitle(t){
+  document.title=t+' | DEVANTRA AI';
+}
+
+function updateNavigation(active){
+
+  if(libraryNav){
+    libraryNav.classList.toggle('on',active==='library');
+  }
+
+  if(referencesNav){
+    referencesNav.classList.toggle('on',active==='references');
+  }
+}
+
+/* Subject library */
+
 function libraryView(){
+
+  updateNavigation('library');
   setTitle('Subject Library');
+
   show([el('p',{class:'state',text:'Loading subjects...'})]);
+
   api('/api/library/subjects').then(function(d){
-    var all=d.subjects,filter='all',q='';
+
+    var all=d.subjects.filter(function(s){
+      return s.status==='available'&&s.verified>0;
+    });
+
+    var q='';
+
     var head=el('div',null,[
       el('span',{class:'kicker',text:'Complete subject knowledge'}),
       el('h1',{text:'Explore the foundations.'}),
-      el('p',{class:'sub',text:'ECE subjects with explanations checked against standard textbooks. Subjects without verified content are listed honestly, and nothing is made up.'})
+      el('p',{
+        class:'sub',
+        text:'Explore completed ECE subjects with verified explanations and textbook references.'
+      })
     ]);
-    var input=el('input',{type:'search',placeholder:'Search subjects...','aria-label':'Search subjects'});
+
+    var input=el('input',{
+      type:'search',
+      placeholder:'Search subjects...',
+      'aria-label':'Search subjects'
+    });
+
     var search=el('label',{class:'search'});
+
     search.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="11" cy="11" r="6"/><path d="m20 20-4.5-4.5"/></svg>';
     search.appendChild(input);
-    var chips=el('div',{class:'chips'});
-    [['all','All'],['available','Available'],['soon','Coming soon']].forEach(function(f){
-      var b=el('button',{class:'chip'+(f[0]==='all'?' on':''),type:'button',text:f[1]});
-      b.addEventListener('click',function(){filter=f[0];[].forEach.call(chips.children,function(c){c.classList.remove('on')});b.classList.add('on');draw()});
-      chips.appendChild(b);
-    });
+
+    var chips=el('div',{class:'chips'},[
+      el('span',{class:'chip on',text:'Completed subjects'})
+    ]);
+
     var tools=el('div',{class:'tools'},[search,chips]);
     var count=el('p',{class:'count'});
     var grid=el('div',{class:'grid'});
+
     function draw(){
+
       var list=all.filter(function(s){
-        return (filter==='all'||s.status===filter)&&(!q||s.name.toLowerCase().indexOf(q)>-1);
+        return !q||s.name.toLowerCase().indexOf(q)>-1;
       });
+
       count.textContent=list.length+' subject'+(list.length===1?'':'s')+' shown';
       grid.textContent='';
-      if(!list.length){grid.appendChild(el('p',{class:'state',text:'No subjects match your search.'}));return}
+
+      if(!list.length){
+        grid.appendChild(el('p',{
+          class:'state',
+          text:'No completed subjects match your search.'
+        }));
+        return;
+      }
+
       list.forEach(function(s){
-        var card=el('a',{class:'scard tilt'+(s.status==='soon'?' soon':''),href:'/library?subject='+encodeURIComponent(s.name),'data-nav':'1'},[
-          el('span',{class:'tag'+(s.status==='available'?' live':''),text:s.status==='available'?'Available':'Content being added'}),
+
+        var card=el('a',{
+          class:'scard tilt',
+          href:'/library?subject='+encodeURIComponent(s.name),
+          'data-nav':'1'
+        },[
+          el('span',{class:'tag live',text:'Available'}),
           el('h3',{text:s.name}),
-          el('p',{text:s.status==='available'?s.verified+' verified topic'+(s.verified===1?'':'s'):'Catalog entry only'})
+          el('p',{text:s.verified+' verified records'})
         ]);
+
         grid.appendChild(card);
       });
+
       enableTilt();
     }
-    input.addEventListener('input',function(){q=input.value.trim().toLowerCase();draw()});
-    show([head,tools,count,grid]);draw();
-  }).catch(function(){fail('Could not load the subjects.')});
+
+    input.addEventListener('input',function(){
+      q=input.value.trim().toLowerCase();
+      draw();
+    });
+
+    show([head,tools,count,grid]);
+    draw();
+
+  }).catch(function(){
+    fail('Could not load the subjects.');
+  });
 }
 
-/* ---------------- one subject ---------------- */
+/* Reference Books Library */
+
+function referenceView(){
+
+  updateNavigation('references');
+  setTitle('Reference Books');
+
+  show([
+    el('p',{
+      class:'state',
+      text:'Loading reference books...'
+    })
+  ]);
+
+  api('/api/library/subjects').then(function(d){
+
+    var subjects=d.subjects.filter(function(s){
+      return s.status==='available'&&s.verified>0;
+    });
+
+    var head=el('div',{class:'reference-intro'},[
+      crumbs([
+        {text:'Library',href:'/library'},
+        {text:'Reference Books'}
+      ]),
+      el('span',{
+        class:'kicker',
+        text:'Academic sources'
+      }),
+      el('h1',{
+        text:'Reference Books.'
+      }),
+      el('p',{
+        class:'sub',
+        text:'Explore textbook references topic-wise across completed ECE subjects. Find the reference book, chapter and page range used for each verified explanation.'
+      })
+    ]);
+
+    var input=el('input',{
+      type:'search',
+      placeholder:'Search topics or reference books...',
+      'aria-label':'Search topics or reference books'
+    });
+
+    var search=el('label',{class:'search reference-search'});
+
+    search.innerHTML=
+      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="11" cy="11" r="6"/><path d="m20 20-4.5-4.5"/></svg>';
+
+    search.appendChild(input);
+
+    var count=el('p',{class:'reference-count'});
+    var content=el('div');
+
+    Promise.all(subjects.map(function(s){
+
+      return api(
+        '/api/library/subjects/'+
+        encodeURIComponent(s.name)+
+        '/topics'
+      ).then(function(data){
+
+        return {
+          name:s.name,
+          topics:data.topics||[]
+        };
+
+      });
+
+    })).then(function(results){
+
+      var records=[];
+
+      results.forEach(function(subject){
+
+        subject.topics.forEach(function(group){
+
+          group.items.forEach(function(item){
+
+            records.push({
+              subject:subject.name,
+              group:group.topic,
+              id:item.id,
+              title:item.title,
+              book:item.source_title||'Reference book not specified',
+              page:item.source_page||''
+            });
+
+          });
+
+        });
+
+      });
+
+      function draw(){
+
+        var q=input.value.trim().toLowerCase();
+
+        var filtered=records.filter(function(r){
+
+          return !q||
+            r.subject.toLowerCase().includes(q)||
+            r.group.toLowerCase().includes(q)||
+            r.title.toLowerCase().includes(q)||
+            r.book.toLowerCase().includes(q)||
+            r.page.toLowerCase().includes(q);
+
+        });
+
+        count.textContent=
+          filtered.length+' reference record'+
+          (filtered.length===1?'':'s')+' found';
+
+        content.textContent='';
+
+        if(!filtered.length){
+
+          content.appendChild(el('div',{
+            class:'empty'
+          },[
+            el('h3',{
+              text:'No references found'
+            }),
+            el('p',{
+              text:'Try searching with another topic name or reference book title.'
+            })
+          ]));
+
+          return;
+        }
+
+        subjects.forEach(function(subject){
+
+          var subjectRecords=filtered.filter(function(r){
+            return r.subject===subject.name;
+          });
+
+          if(!subjectRecords.length)return;
+
+          var section=el('section',{
+            class:'reference-subject'
+          },[
+            el('h2',{
+              text:subject.name
+            })
+          ]);
+
+          var groups={};
+
+          subjectRecords.forEach(function(r){
+
+            if(!groups[r.group]){
+              groups[r.group]=[];
+            }
+
+            groups[r.group].push(r);
+
+          });
+
+          Object.keys(groups).forEach(function(groupName){
+
+            var group=el('div',{
+              class:'reference-group'
+            },[
+              el('h3',{
+                text:groupName
+              })
+            ]);
+
+            groups[groupName].forEach(function(r){
+
+              var item=el('a',{
+                class:'reference-item',
+                href:'/library?topic='+encodeURIComponent(r.id),
+                'data-nav':'1'
+              });
+
+              item.appendChild(el('b',{
+                text:r.title
+              }));
+
+              item.appendChild(el('div',{
+                class:'reference-book'
+              },[
+                el('strong',{
+                  text:'Reference Book: '
+                }),
+                document.createTextNode(r.book)
+              ]));
+
+              if(r.page){
+
+                item.appendChild(el('div',{
+                  class:'reference-page'
+                },[
+                  el('strong',{
+                    text:'Chapter / Pages: '
+                  }),
+                  document.createTextNode(r.page)
+                ]));
+
+              }else{
+
+                item.appendChild(el('div',{
+                  class:'reference-missing',
+                  text:'Chapter / page details not available'
+                }));
+
+              }
+
+              group.appendChild(item);
+
+            });
+
+            section.appendChild(group);
+
+          });
+
+          content.appendChild(section);
+
+        });
+
+      }
+
+      input.addEventListener('input',draw);
+
+      show([
+        head,
+        search,
+        count,
+        content
+      ]);
+
+      draw();
+
+    }).catch(function(){
+
+      fail('Could not load the subject reference records.');
+
+    });
+
+  }).catch(function(){
+
+    fail('Could not load reference books.');
+
+  });
+
+}
+
+/* One subject */
+
 function subjectView(name){
+
+  updateNavigation('library');
   setTitle(name);
   show([el('p',{class:'state',text:'Loading topics...'})]);
+
   api('/api/library/subjects/'+encodeURIComponent(name)+'/topics').then(function(d){
-    var nodes=[crumbs([{text:'Library',href:'/library'},{text:name}]),
+
+    var nodes=[
+      crumbs([{text:'Library',href:'/library'},{text:name}]),
       el('span',{class:'kicker',text:d.branch+' subject'}),
       el('h1',{text:name}),
-      el('p',{class:'sub',text:d.count?d.count+' verified record'+(d.count===1?'':'s')+' in '+d.topics.length+' topic area'+(d.topics.length===1?'':'s')+'. Open any topic to read the explanation with its textbook reference.':'Verified content for this subject is on its way.'})];
+      el('p',{
+        class:'sub',
+        text:d.count
+          ?d.count+' verified records in '+d.topics.length+' topic areas. Open any topic to read the explanation with its textbook reference.'
+          :'Verified content for this subject is on its way.'
+      })
+    ];
+
     if(!d.count){
+
       nodes.push(el('div',{class:'empty',style:'margin-top:30px'},[
         el('h3',{text:'Content being added'}),
-        el('p',{text:'Detailed units, chapters, examples and references have not been curated for this subject yet. It is listed so you can see what is coming. No academic content has been made up.'}),
-        el('a',{class:'btn primary',href:'/chat?q='+encodeURIComponent('Explain the basics of '+name),text:'Ask the assistant instead'})
+        el('p',{
+          text:'Detailed units, chapters, examples and references have not been curated for this subject yet.'
+        }),
+        el('a',{
+          class:'btn primary',
+          href:'/chat?q='+encodeURIComponent('Explain the basics of '+name),
+          text:'Ask the assistant instead'
+        })
       ]));
+
     }else{
+
       var wrap=el('div',{style:'margin-top:34px'});
+
       d.topics.forEach(function(g){
-        var box=el('section',{class:'tgroup'},[el('h2',{text:g.topic})]);
+
+        var box=el('section',{class:'tgroup'},[
+          el('h2',{text:g.topic})
+        ]);
+
         g.items.forEach(function(it){
-          var row=el('a',{class:'trow',href:'/library?topic='+it.id,'data-nav':'1'},[
-            el('div',null,[el('b',{text:it.title}),it.source_page?el('small',{text:it.source_page}):null]),
+
+          var row=el('a',{
+            class:'trow',
+            href:'/library?topic='+it.id,
+            'data-nav':'1'
+          },[
+            el('div',null,[
+              el('b',{text:it.title})
+            ]),
             arrow()
           ]);
+
           box.appendChild(row);
         });
+
         wrap.appendChild(box);
       });
+
       nodes.push(wrap);
     }
+
     show(nodes);
-  }).catch(function(e){fail(e.status===404?'That subject was not found.':'Could not load this subject.')});
+
+  }).catch(function(e){
+    fail(e.status===404?'That subject was not found.':'Could not load this subject.');
+  });
 }
 
-/* ---------------- one topic ---------------- */
+/* Topic explanation */
+
 function bodyNodes(text){
+
   var out=[];
+
   (text||'').split(/\n\s*\n/).forEach(function(block,i){
-    block=block.trim();if(!block)return;
+
+    block=block.trim();
+    if(!block)return;
+
     var isList=/^\s*(\d+[\.\)]|[-*])\s/m.test(block);
-    out.push(el('p',{class:(i===0?'lead':'')+(isList?' list':''),text:block}));
+
+    out.push(el('p',{
+      class:(i===0?'lead':'')+(isList?' list':''),
+      text:block
+    }));
   });
+
   return out;
 }
+
+/* Video learning */
+
+function createVideoPanel(t){
+
+  var collections={
+
+    "Digital Electronics":{
+      description:"Supplementary Digital Electronics lectures from Neso Academy.",
+      playlists:[
+        {
+          title:"Neso Academy — Digital Electronics",
+          id:"PLBlnK6fEyqRjMH3mWf6kwqiTbT798eAOm"
+        }
+      ],
+      links:[]
+    },
+
+    "Microprocessors":{
+      description:"Learn the 8085 and 8086 microprocessors, including architecture, instruction sets and assembly-language programming.",
+      playlists:[
+        {
+          title:"Neso Academy — 8085 Microprocessor",
+          id:"PLBlnK6fEyqRjMH3mWf6kwqiTbT798eAOm"
+        }
+      ],
+      links:[
+        {
+          title:"8086 Architecture and Programming Lessons",
+          url:"https://www.youtube.com/results?search_query=8086+microprocessor+architecture+registers+memory+segmentation+instruction+set+assembly+language"
+        }
+      ]
+    },
+
+    "Microcontrollers":{
+      description:"Study the 8051 microcontroller through topic-wise video lessons.",
+      playlists:[],
+      links:[
+        {
+          title:"8051 Architecture and Basics",
+          url:"https://www.youtube.com/results?search_query=8051+microcontroller+architecture+basics+Neso+Academy"
+        },
+        {
+          title:"8051 Instruction Set and Addressing Modes",
+          url:"https://www.youtube.com/results?search_query=8051+instruction+set+addressing+modes"
+        },
+        {
+          title:"8051 Timers and Counters",
+          url:"https://www.youtube.com/results?search_query=8051+timers+counters+programming"
+        },
+        {
+          title:"8051 Serial Communication and UART",
+          url:"https://www.youtube.com/results?search_query=8051+serial+communication+UART"
+        },
+        {
+          title:"8051 Interrupts",
+          url:"https://www.youtube.com/results?search_query=8051+interrupts+explained"
+        }
+      ]
+    },
+
+    "VLSI Design":{
+      description:"Explore VLSI fundamentals, MOSFET operation, CMOS circuits, fabrication and physical design.",
+      playlists:[],
+      links:[
+        {
+          title:"VLSI Design — Complete Video Lessons",
+          url:"https://www.youtube.com/results?search_query=VLSI+design+complete+course+lectures"
+        },
+        {
+          title:"MOSFET Fundamentals",
+          url:"https://www.youtube.com/results?search_query=MOSFET+working+principle+VLSI"
+        },
+        {
+          title:"CMOS Inverter and Logic Gates",
+          url:"https://www.youtube.com/results?search_query=CMOS+inverter+CMOS+logic+gates+VLSI"
+        },
+        {
+          title:"CMOS Fabrication Process",
+          url:"https://www.youtube.com/results?search_query=CMOS+fabrication+process+VLSI"
+        },
+        {
+          title:"VLSI Physical Design",
+          url:"https://www.youtube.com/results?search_query=VLSI+physical+design+floorplanning+placement+routing"
+        },
+        {
+          title:"NPTEL — VLSI Design",
+          url:"https://nptel.ac.in/courses/117101058"
+        },
+        {
+          title:"NPTEL — VLSI Physical Design",
+          url:"https://nptel.ac.in/courses/106105161"
+        }
+      ]
+    }
+
+  };
+
+  var collection=collections[t.subject];
+
+  if(!collection){
+    return null;
+  }
+
+  var panel=el('section',{
+    class:'video-learning',
+    id:'video-learning'
+  });
+
+  panel.appendChild(el('h2',{text:'Video Learning'}));
+
+  panel.appendChild(el('p',{
+    class:'video-description',
+    text:collection.description
+  }));
+
+  (collection.playlists||[]).forEach(function(playlist){
+
+    var section=el('div',{class:'video-section'},[
+      el('h3',{text:playlist.title})
+    ]);
+
+    var frame=el('iframe',{
+      src:'https://www.youtube-nocookie.com/embed/videoseries?list='+playlist.id,
+      title:playlist.title,
+      loading:'lazy',
+      allow:'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share',
+      allowfullscreen:''
+    });
+
+    section.appendChild(el('div',{class:'video-frame'},[frame]));
+
+    section.appendChild(el('a',{
+      class:'video-link',
+      href:'https://www.youtube.com/playlist?list='+playlist.id,
+      target:'_blank',
+      rel:'noopener noreferrer',
+      text:'Open complete playlist on YouTube →'
+    }));
+
+    panel.appendChild(section);
+
+  });
+
+  (collection.links||[]).forEach(function(link){
+
+    var section=el('div',{class:'video-section'},[
+      el('h3',{text:link.title}),
+      el('div',{class:'video-actions'},[
+        el('a',{
+          class:'btn ghost',
+          href:link.url,
+          target:'_blank',
+          rel:'noopener noreferrer',
+          text:link.url.indexOf('nptel.ac.in')!==-1
+            ?'Open NPTEL course'
+            :'Find lessons on YouTube'
+        })
+      ])
+    ]);
+
+    panel.appendChild(section);
+
+  });
+
+  return panel;
+}
+
+/* One topic */
+
 function topicView(id){
+
+  updateNavigation('library');
   show([el('p',{class:'state',text:'Loading...'})]);
+
   api('/api/library/topics/'+encodeURIComponent(id)).then(function(t){
+
     setTitle(t.title);
-    var main=el('div',null,[el('span',{class:'kicker',text:t.topic+(t.subtopic?' / '+t.subtopic:'')}),el('h1',{text:t.title})]);
+
+    var main=el('div',null,[
+      el('span',{
+        class:'kicker',
+        text:t.topic+(t.subtopic?' / '+t.subtopic:'')
+      }),
+      el('h1',{text:t.title})
+    ]);
+
     var body=el('div',{class:'body'},bodyNodes(t.content));
     main.appendChild(body);
-    if(t.source_title||t.source_page){
+
+    /* Show reference book title without displaying page numbers */
+
+    if(t.source_title){
+
       main.appendChild(el('div',{class:'srcbox'},[
-        el('b',{text:'Source: '}),t.source_title||'',t.source_page?(' ('+t.source_page+')'):'',
-        el('div',{class:'note',text:'This explanation is written in our own words and checked against the book. Always confirm important details in the printed text.'})
+        el('b',{text:'Reference Book: '}),
+        t.source_title,
+        el('div',{
+          class:'note',
+          text:'This explanation is written in our own words and checked against the reference book. Always confirm important details in the printed text.'
+        })
       ]));
     }
-    var ask=el('a',{class:'btn primary',href:'/chat?q='+encodeURIComponent('Explain '+t.title),text:'Ask the assistant'});
-    var teacher=el('a',{class:'btn ghost','aria-disabled':'true',href:'#',text:'Ask an experienced teacher'});
-    var video=el('a',{class:'btn ghost','aria-disabled':'true',href:'#',text:'Watch videos'});
+
+    var videoPanel=createVideoPanel(t);
+
+    if(videoPanel){
+      main.appendChild(videoPanel);
+    }
+
+    var ask=el('a',{
+      class:'btn primary',
+      href:'/chat?q='+encodeURIComponent('Explain '+t.title),
+      text:'Ask the assistant'
+    });
+
+    var teacher=el('a',{
+      class:'btn ghost',
+      'aria-disabled':'true',
+      href:'#',
+      text:'Ask an experienced teacher'
+    });
+
+    var video;
+
+    if(videoPanel){
+
+      video=el('a',{
+        class:'btn ghost',
+        href:'#video-learning',
+        text:'Watch videos'
+      });
+
+      video.addEventListener('click',function(e){
+        e.preventDefault();
+        videoPanel.scrollIntoView({behavior:'smooth',block:'start'});
+      });
+
+    }else{
+
+      video=el('a',{
+        class:'btn ghost',
+        'aria-disabled':'true',
+        href:'#',
+        text:'Videos coming soon'
+      });
+
+    }
+
     var side=el('aside',{class:'side'},[
-      el('div',{class:'box'},[el('h4',{text:'Go further'}),ask,teacher,video,el('p',{class:'note',text:'Teacher help and videos are coming soon.'})])
+      el('div',{class:'box'},[
+        el('h4',{text:'Go further'}),
+        ask,
+        teacher,
+        video
+      ])
     ]);
+
     if(t.related&&t.related.length){
-      var rel=el('div',{class:'box rel'},[el('h4',{text:'More in this topic'})]);
-      t.related.slice(0,8).forEach(function(r){rel.appendChild(el('a',{href:'/library?topic='+r.id,'data-nav':'1',text:r.title}))});
+
+      var rel=el('div',{class:'box rel'},[
+        el('h4',{text:'More in this topic'})
+      ]);
+
+      t.related.slice(0,8).forEach(function(r){
+
+        rel.appendChild(el('a',{
+          href:'/library?topic='+r.id,
+          'data-nav':'1',
+          text:r.title
+        }));
+
+      });
+
       side.appendChild(rel);
     }
-    show([crumbs([{text:'Library',href:'/library'},{text:t.subject,href:'/library?subject='+encodeURIComponent(t.subject)},{text:t.title}]),
-      el('div',{class:'article'},[main,side])]);
-  }).catch(function(e){fail(e.status===404?'That topic was not found, or it is not verified yet.':'Could not load this topic.')});
-}
 
-/* ---------------- router ---------------- */
-function route(){
-  var p=new URLSearchParams(location.search);
-  if(p.get('topic'))topicView(p.get('topic'));
-  else if(p.get('subject'))subjectView(p.get('subject'));
-  else libraryView();
-}
+    show([
+      crumbs([
+        {text:'Library',href:'/library'},
+        {text:t.subject,href:'/library?subject='+encodeURIComponent(t.subject)},
+        {text:t.title}
+      ]),
+      el('div',{class:'article'},[main,side])
+    ]);
 
-/* ---------------- small 3D tilt on subject cards ---------------- */
-function enableTilt(){
-  if(!matchMedia('(hover:hover) and (pointer:fine)').matches||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
-  document.querySelectorAll('.tilt').forEach(function(c){
-    if(c._t)return;c._t=1;
-    c.addEventListener('pointermove',function(e){
-      var r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
-      c.style.transform='rotateX('+(-y*8)+'deg) rotateY('+(x*10)+'deg) translateZ(5px)';
-    });
-    c.addEventListener('pointerleave',function(){c.style.transform=''});
+  }).catch(function(e){
+
+    fail(
+      e.status===404
+        ?'That topic was not found, or it is not verified yet.'
+        :'Could not load this topic.'
+    );
+
   });
 }
 
+/* Router */
+
+function route(){
+
+  var p=new URLSearchParams(location.search);
+
+  if(p.get('topic')){
+    topicView(p.get('topic'));
+  }else if(p.get('subject')){
+    subjectView(p.get('subject'));
+  }else if(p.get('references')==='1'){
+    referenceView();
+  }else{
+    libraryView();
+  }
+}
+
+/* Small 3D tilt */
+
+function enableTilt(){
+
+  if(
+    !matchMedia('(hover:hover) and (pointer:fine)').matches||
+    matchMedia('(prefers-reduced-motion:reduce)').matches
+  ){
+    return;
+  }
+
+  document.querySelectorAll('.tilt').forEach(function(c){
+
+    if(c._t)return;
+    c._t=1;
+
+    c.addEventListener('pointermove',function(e){
+
+      var r=c.getBoundingClientRect();
+      var x=(e.clientX-r.left)/r.width-.5;
+      var y=(e.clientY-r.top)/r.height-.5;
+
+      c.style.transform=
+        'rotateX('+(-y*8)+'deg) rotateY('+(x*10)+'deg) translateZ(5px)';
+
+    });
+
+    c.addEventListener('pointerleave',function(){
+      c.style.transform='';
+    });
+
+  });
+}
+
+/* Start application */
+
 route();
+
 </script>
 </body>
 </html>

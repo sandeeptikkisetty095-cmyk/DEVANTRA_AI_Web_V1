@@ -693,6 +693,15 @@ def ask_ollama(messages):
         )
 
 
+LANGUAGE_RULE = """
+
+LANGUAGE RULE:
+- If the user's latest question is in Telugu (Telugu script, or Telugu written in English letters), answer in Telugu script.
+- Keep technical terms, symbols, units and equations in English/LaTeX, with the Telugu explanation around them.
+- If the question is in English, answer in English.
+"""
+
+
 @app.post("/api/chat")
 def chat(payload: ChatRequest):
 
@@ -750,6 +759,7 @@ clearly label it as additional explanation.
 
     system_message = (
         SYSTEM_PROMPT
+        + LANGUAGE_RULE
         + "\n\nRETRIEVED VERIFIED KNOWLEDGE:\n\n"
         + knowledge_context
     )
