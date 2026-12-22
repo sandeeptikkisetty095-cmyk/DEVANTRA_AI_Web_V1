@@ -295,3 +295,13 @@ document.querySelectorAll(".suggestion").forEach(button => {
 ========================================= */
 
 checkHealth();
+
+
+/* DEVANTRA_ASK_FROM_HOME: question sent from the homepage ask bar or the library */
+(function () {
+  const q = new URLSearchParams(location.search).get("q");
+  if (q && q.trim()) {
+    history.replaceState(null, "", location.pathname);
+    sendMessage(q.trim());
+  }
+})();

@@ -488,6 +488,11 @@ class ChatRequest(BaseModel):
 
 @app.get("/")
 def home():
+    return FileResponse(ROOT / "static" / "home.html")
+
+
+@app.get("/chat")
+def chat_page():
     return FileResponse(ROOT / "static" / "index.html")
 
 
