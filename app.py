@@ -13,6 +13,7 @@ from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
 from knowledge_engine import search_knowledge
+from video_api import router as video_router
 from library_api import router as library_router
 from calculation_engine import calculate_8051_uart_answer
 
@@ -502,6 +503,9 @@ app.include_router(library_router)
 @app.get("/library")
 def library_page():
     return FileResponse(ROOT / "static" / "library.html")
+
+
+app.include_router(video_router)
 
 
 @app.get("/api/health")
