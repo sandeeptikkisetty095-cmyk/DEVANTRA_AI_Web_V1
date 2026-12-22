@@ -1,0 +1,486 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DEVANTRA AI | Engineering Faculty Workspace</title>
+<meta name="description" content="DEVANTRA AI is an engineering workspace for faculty. Explore subjects, understand complex concepts, access verified academic resources and organize your teaching. ECE preview edition.">
+<meta name="theme-color" content="#061826">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#061826; --bg2:#08202f; --surface:#0b2a42; --surface2:#0f3556;
+  --line:rgba(88,201,243,.14); --line2:rgba(88,201,243,.26);
+  --text:#eaf6ff; --muted:#9fc6df; --dim:#6f98b3;
+  --accent:#2fa0c6; --accent2:#58c9f3; --gold:#e39b52;
+  --serif:'Source Serif 4',Georgia,'Times New Roman',serif;
+  --sans:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;
+  --maxw:1180px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{background:var(--bg);color:var(--text);font-family:var(--sans);font-size:16px;line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+:focus-visible{outline:2px solid var(--accent2);outline-offset:3px;border-radius:6px}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px}
+
+/* ---------- header ---------- */
+header.nav{position:fixed;inset:0 0 auto 0;z-index:50;background:rgba(6,24,38,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:72px;gap:24px}
+.brand{display:flex;align-items:center;gap:12px;font-weight:600;letter-spacing:.2em;font-size:15px}
+.brand svg{width:34px;height:34px}
+.brand small{font-size:10px;letter-spacing:.14em;color:var(--accent2);margin-left:-6px;align-self:flex-start;margin-top:6px}
+.links{display:flex;gap:30px;font-size:14.5px;color:var(--muted)}
+.links a{padding:6px 0;border-bottom:1px solid transparent;transition:color .2s,border-color .2s}
+.links a:hover{color:var(--text);border-color:var(--line2)}
+.actions{display:flex;align-items:center;gap:14px}
+.btn{display:inline-flex;align-items:center;gap:9px;padding:11px 20px;border-radius:8px;font-weight:500;font-size:14.5px;transition:transform .2s,box-shadow .2s,background .2s,border-color .2s}
+.btn svg{width:15px;height:15px}
+.btn.primary{background:linear-gradient(180deg,#58c9f3,#2fa0c6);color:#061826;font-weight:600;box-shadow:0 6px 22px rgba(47,160,198,.28)}
+.btn.primary:hover{transform:translateY(-1px);box-shadow:0 10px 28px rgba(47,160,198,.4)}
+.btn.ghost{border:1px solid var(--line2);color:var(--text);background:rgba(255,255,255,.02)}
+.btn.ghost:hover{border-color:var(--accent);background:rgba(88,201,243,.08)}
+.btn.text{color:var(--muted);padding:11px 6px}
+.btn.text:hover{color:var(--text)}
+.burger{display:none;width:42px;height:42px;border:1px solid var(--line2);border-radius:8px;align-items:center;justify-content:center}
+.burger span,.burger span:before,.burger span:after{display:block;width:18px;height:2px;background:var(--text);position:relative;content:""}
+.burger span:before{position:absolute;top:-6px}.burger span:after{position:absolute;top:6px}
+.mobile{display:none}
+
+/* ---------- hero ---------- */
+.hero{position:relative;padding:150px 0 90px;min-height:100vh;display:flex;align-items:center;
+  background:
+   radial-gradient(900px 600px at 78% 45%,rgba(47,160,198,.16),transparent 62%),
+   radial-gradient(600px 400px at 10% 0%,rgba(88,201,243,.07),transparent 60%),
+   var(--bg)}
+.hero:before{content:"";position:absolute;inset:0;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:64px 64px;opacity:.28;mask-image:radial-gradient(ellipse at 60% 40%,#000 10%,transparent 70%);-webkit-mask-image:radial-gradient(ellipse at 60% 40%,#000 10%,transparent 70%)}
+.hero .wrap{position:relative;display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--accent2);font-weight:500}
+.eyebrow:before{content:"";width:7px;height:7px;border-radius:50%;background:var(--accent);box-shadow:0 0 12px var(--accent)}
+h1{font-family:var(--serif);font-weight:600;font-size:clamp(46px,6.4vw,84px);line-height:1.04;letter-spacing:-.02em;margin:22px 0 24px}
+h1 em{font-style:normal;background:linear-gradient(95deg,#bde5ff 0%,#58c9f3 70%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{color:var(--muted);font-size:18px;max-width:540px}
+.cta{display:flex;flex-wrap:wrap;gap:14px;margin-top:34px}
+.badges{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:34px;font-size:13px;color:var(--dim)}
+.badges span{display:inline-flex;align-items:center;gap:8px}
+.badges svg{width:16px;height:16px;color:var(--accent)}
+.stage{position:relative;aspect-ratio:1/1;width:100%;max-width:560px;justify-self:center}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.stage .halo{position:absolute;inset:8%;border-radius:50%;background:radial-gradient(circle at 50% 50%,rgba(88,201,243,.22),rgba(88,201,243,0) 66%);filter:blur(10px)}
+.chip{position:absolute;padding:8px 14px;font-size:12.5px;color:var(--text);background:rgba(11,42,66,.82);border:1px solid var(--line2);border-radius:8px;backdrop-filter:blur(8px);display:flex;align-items:center;gap:8px;animation:float 6s ease-in-out infinite}
+.chip i{width:6px;height:6px;border-radius:50%;background:var(--accent2)}
+.chip.a{top:9%;right:0}.chip.b{bottom:8%;left:0;animation-delay:-3s}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.caption{display:flex;justify-content:space-between;font-size:11px;letter-spacing:.18em;color:var(--dim);text-transform:uppercase;border-top:1px solid var(--line);padding-top:12px;margin-top:10px}
+
+
+/* ask bar */
+.ask{margin-top:30px;max-width:560px}
+.askbox{display:flex;align-items:center;gap:12px;padding:8px 8px 8px 16px;border:1px solid var(--line2);border-radius:12px;background:rgba(11,42,66,.82);backdrop-filter:blur(8px);transition:border-color .2s,box-shadow .2s}
+.askbox:focus-within{border-color:var(--accent);box-shadow:0 0 0 3px rgba(88,201,243,.2)}
+.askbox>svg{width:20px;height:20px;color:var(--accent2);flex:none}
+.askbox input{flex:1;min-width:0;border:0;background:none;padding:12px 4px;font-size:15.5px;color:var(--text)}
+.askbox input:focus{outline:none;box-shadow:none}
+.askbox button{flex:none;width:44px;height:44px;border-radius:9px;background:linear-gradient(180deg,#58c9f3,#2fa0c6);color:#061826;display:grid;place-items:center;transition:transform .2s}
+.askbox button:hover{transform:translateX(2px)}
+.askbox button svg{width:18px;height:18px}
+.try{margin-top:12px;font-size:13.5px;color:var(--dim)}
+.try button{color:var(--accent2);text-align:left}
+.try button:hover{text-decoration:underline}
+
+/* ---------- sections ---------- */
+section{padding:110px 0;position:relative}
+section.alt{background:linear-gradient(180deg,var(--bg2),var(--bg))}
+.kicker{font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);font-weight:500}
+h2{font-family:var(--serif);font-weight:600;font-size:clamp(32px,4vw,48px);line-height:1.12;letter-spacing:-.015em;margin:14px 0 18px}
+.sub{color:var(--muted);max-width:620px;font-size:17px}
+.head{margin-bottom:54px}
+
+.about{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:start}
+.pillars{display:grid;gap:18px}
+.pillar{display:grid;grid-template-columns:44px 1fr;gap:18px;padding:22px;border:1px solid var(--line);border-radius:12px;background:linear-gradient(180deg,var(--surface),rgba(11,42,66,.4))}
+.pillar .n{font-family:var(--serif);font-size:26px;color:var(--gold);line-height:1}
+.pillar h3{font-size:17px;font-weight:600;margin-bottom:4px}
+.pillar p{color:var(--muted);font-size:15px}
+
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;perspective:1100px}
+.card{position:relative;padding:26px 22px 24px;border:1px solid var(--line);border-radius:14px;background:linear-gradient(160deg,var(--surface2),var(--surface));transform-style:preserve-3d;transition:transform .25s ease,border-color .25s,box-shadow .25s;will-change:transform;min-height:210px;display:flex;flex-direction:column}
+.card:hover{border-color:var(--line2);box-shadow:0 22px 50px rgba(0,0,0,.45),0 0 0 1px rgba(88,201,243,.12)}
+.card .ico{width:42px;height:42px;border-radius:10px;border:1px solid var(--line2);background:rgba(88,201,243,.08);display:grid;place-items:center;color:var(--accent2);margin-bottom:18px;transform:translateZ(26px)}
+.card .ico svg{width:21px;height:21px}
+.card h3{font-size:16.5px;font-weight:600;margin-bottom:6px;transform:translateZ(18px)}
+.card p{font-size:14px;color:var(--muted);flex:1}
+.tag{display:inline-block;margin-top:16px;font-size:11px;letter-spacing:.1em;text-transform:uppercase;padding:4px 10px;border-radius:99px;border:1px solid var(--line2);color:var(--dim);align-self:flex-start}
+.tag.live{color:#8fe3b4;border-color:rgba(143,227,180,.4);background:rgba(143,227,180,.07)}
+.card a.more{margin-top:14px;font-size:13.5px;color:var(--accent2);display:inline-flex;gap:6px;align-items:center}
+.card a.more:hover{text-decoration:underline}
+
+.subjects{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+a.subj,.subj{color:inherit}.subj:hover{border-color:var(--accent2)}.subj{padding:20px 22px;border:1px solid var(--line);border-radius:12px;background:var(--surface);display:flex;justify-content:space-between;align-items:center;gap:14px}
+.subj b{font-weight:500;font-size:16px;display:block}
+.subj small{color:var(--dim);font-size:13px}
+.subj.soon{opacity:.62;background:transparent;border-style:dashed}
+.note{margin-top:22px;color:var(--dim);font-size:14px}
+
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;counter-reset:s}
+.step{padding:28px;border-top:2px solid var(--line2);background:linear-gradient(180deg,rgba(15,53,86,.6),transparent)}
+.step:before{counter-increment:s;content:"0" counter(s);font-family:var(--serif);font-size:34px;color:var(--gold);display:block;margin-bottom:10px}
+.step h3{font-size:18px;margin-bottom:6px}
+.step p{color:var(--muted);font-size:15px}
+
+.contact{display:grid;grid-template-columns:1fr 1fr;gap:64px}
+form{display:grid;gap:14px}
+label{font-size:13px;color:var(--muted);display:grid;gap:7px}
+input,textarea{font:inherit;color:var(--text);background:var(--surface);border:1px solid var(--line2);border-radius:8px;padding:12px 14px;width:100%}
+input:focus,textarea:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px rgba(88,201,243,.2)}
+textarea{min-height:120px;resize:vertical}
+
+footer{border-top:1px solid var(--line);padding:34px 0;color:var(--dim);font-size:13.5px}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+
+/* modal */
+dialog{margin:auto;max-width:440px;width:calc(100% - 40px);padding:32px;border:1px solid var(--line2);border-radius:16px;background:var(--surface);color:var(--text);box-shadow:0 40px 90px rgba(0,0,0,.6)}
+dialog::backdrop{background:rgba(3,6,12,.72);backdrop-filter:blur(4px)}
+dialog h3{font-family:var(--serif);font-size:26px;margin-bottom:10px}
+dialog p{color:var(--muted);margin-bottom:22px;font-size:15px}
+dialog .row{display:flex;gap:12px;flex-wrap:wrap}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}
+.rv.in{opacity:1;transform:none}
+
+@media (max-width:1020px){
+  .grid{grid-template-columns:repeat(2,1fr)}
+  .subjects{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:860px){
+  .links,.actions .btn.text,.actions .btn.ghost{display:none}
+  .burger{display:inline-flex}
+  .mobile.open{display:grid;gap:4px;padding:10px 24px 22px;border-top:1px solid var(--line);background:rgba(6,24,38,.96)}
+  .mobile a{padding:12px 0;color:var(--muted);border-bottom:1px solid var(--line)}
+  .hero{padding-top:120px;min-height:auto}
+  .hero .wrap,.about,.contact{grid-template-columns:1fr;gap:44px}
+  .stage{max-width:420px}
+  .steps{grid-template-columns:1fr}
+  section{padding:80px 0}
+}
+@media (max-width:560px){
+  .grid,.subjects{grid-template-columns:1fr}
+  .wrap{padding:0 18px}
+  .chip.a{right:-4px}.chip.b{left:-4px}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+  .rv{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="#home" aria-label="DEVANTRA AI home">
+      <svg viewBox="0 0 40 40" fill="none" aria-hidden="true">
+        <circle cx="20" cy="20" r="18.5" stroke="#2fa0c6" stroke-opacity=".55"/>
+        <path d="M20 8 31 29H9L20 8Z" stroke="#bde5ff" stroke-width="1.6" stroke-linejoin="round"/>
+        <circle cx="20" cy="22" r="3" fill="#58c9f3"/>
+      </svg>
+      DEVANTRA<small>AI</small>
+    </a>
+    <nav class="links" aria-label="Primary">
+      <a href="#home">Home</a><a href="#about">About</a><a href="#features">Features</a><a href="#resources">Engineering Resources</a><a href="#contact">Contact</a>
+    </nav>
+    <div class="actions">
+      <button class="btn text" data-open="login">Faculty Login</button>
+      <button class="btn primary" data-open="register">Register
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 8h12M9 3l5 5-5 5"/></svg></button>
+      <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false"><span></span></button>
+    </div>
+  </div>
+  <div class="mobile" id="mobile">
+    <a href="#home">Home</a><a href="#about">About</a><a href="#features">Features</a><a href="#resources">Engineering Resources</a><a href="#contact">Contact</a>
+    <a href="#" data-open="login">Faculty Login</a>
+  </div>
+</header>
+
+<main>
+<section class="hero" id="home">
+  <div class="wrap">
+    <div>
+      <span class="eyebrow">A workspace for engineering faculty</span>
+      <h1>One World.<br>Unlimited <em>Knowledge.</em></h1>
+      <p class="lead">An intelligent engineering workspace designed for faculty. Explore subjects, understand complex concepts, access verified academic resources and organize your teaching with DEVANTRA AI.</p>
+      <form class="ask" id="askForm" role="search">
+        <div class="askbox">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8L12 3Z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8L19 15Z"/></svg>
+          <input id="askInput" type="text" placeholder="Ask a question about engineering..." aria-label="Ask a question about engineering" autocomplete="off">
+          <button type="submit" aria-label="Ask DEVANTRA"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 8h12M9 3l5 5-5 5"/></svg></button>
+        </div>
+        <p class="try">Try: <button type="button" id="tryBtn">&ldquo;Explain the Nyquist sampling theorem&rdquo;</button></p>
+      </form>
+      <div class="cta">
+        <a class="btn primary" href="/chat">Explore DEVANTRA
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 8h12M9 3l5 5-5 5"/></svg></a>
+        <button class="btn ghost" data-open="login">Faculty Login</button>
+      </div>
+      <div class="badges">
+        <span><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M10 2 3 5v5c0 4 3 7 7 8 4-1 7-4 7-8V5l-7-3Z"/><path d="m7 10 2 2 4-4"/></svg>Designed for faculty</span>
+        <span>ECE &middot; Preview edition</span>
+      </div>
+    </div>
+    <div>
+      <div class="stage">
+        <div class="halo"></div>
+        <canvas id="globe" role="img" aria-label="Rotating three-dimensional network of engineering subjects"></canvas>
+        <div class="chip a"><i></i>Connected knowledge</div>
+        <div class="chip b"><i></i>Ideas in motion</div>
+      </div>
+      <div class="caption"><span>ECE knowledge graph</span><span>Drag across to tilt</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="about" class="alt">
+  <div class="wrap about">
+    <div class="rv">
+      <span class="kicker">About</span>
+      <h2>Built to make complex ideas clear.</h2>
+      <p class="sub">DEVANTRA AI brings engineering concepts, academic resources, faculty notes and teaching plans into one connected workspace. It is made for teachers, so experienced faculty can share what they know and newer faculty can learn faster.</p>
+    </div>
+    <div class="pillars">
+      <div class="pillar rv"><div class="n">I</div><div><h3>Faculty first</h3><p>Version 1 is open only to approved engineering faculty, starting with Electronics and Communication Engineering.</p></div></div>
+      <div class="pillar rv"><div class="n">II</div><div><h3>Grounded in textbooks</h3><p>Answers draw on records checked against standard textbooks, with source and page references where available.</p></div></div>
+      <div class="pillar rv"><div class="n">III</div><div><h3>Honest by design</h3><p>When the knowledge base does not cover a question, the assistant says so instead of guessing.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="features">
+  <div class="wrap">
+    <div class="head rv">
+      <span class="kicker">Features</span>
+      <h2>One connected faculty workspace.</h2>
+      <p class="sub">Eight modules, built step by step. The AI Assistant and the Subject Library are available now; the rest are in development.</p>
+    </div>
+    <div class="grid" id="cards">
+      <article class="card tilt rv"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3 4 7v5c0 4.5 3.2 7.6 8 9 4.8-1.4 8-4.5 8-9V7l-8-4Z"/><path d="M9 12h6M12 9v6"/></svg></div><h3>Engineering Assistant</h3><p>Step-by-step explanations, numerical solutions, definitions and comparisons in clear English.</p><span class="tag live">Available now</span><a class="more" href="/chat">Open assistant &rarr;</a></article>
+      <article class="card tilt rv"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 5h6a2 2 0 0 1 2 2v12a2 2 0 0 0-2-2H4V5ZM20 5h-6a2 2 0 0 0-2 2v12a2 2 0 0 1 2-2h6V5Z"/></svg></div><h3>Subject Library</h3><p>Engineering subjects organized by branch, topic and textbook reference, with only verified content shown.</p><span class="tag live">Available now</span><a class="more" href="/library">Browse the library &rarr;</a></article>
+      <article class="card tilt rv"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 5h16v10H9l-5 4V5Z"/><path d="M8 9h8M8 12h5"/></svg></div><h3>Faculty Network</h3><p>Chat with other faculty, send a doubt to an experienced teacher and share notes and worksheets.</p><span class="tag">Core &middot; In development</span></article>
+      <article class="card tilt rv"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="11" cy="11" r="6"/><path d="m20 20-4.5-4.5"/></svg></div><h3>Research Hub</h3><p>Research papers and technical resources organized for quick discovery.</p><span class="tag">In development</span></article>
+      <article class="card tilt rv"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 20h4l10-10-4-4L4 16v4Z"/><path d="m13 7 4 4"/></svg></div><h3>Faculty Notes</h3><p>Create, manage and share teaching notes with other approved faculty.</p><span class="tag">In development</span></article>
+      <article class="card tilt rv"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m10 9 5 3-5 3V9Z"/></svg></div><h3>Video Learning</h3><p>Curated educational videos arranged by subject and topic.</p><span class="tag">In development</span></article>
+      <article class="card tilt rv"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg></div><h3>Academic Planner</h3><p>Organize teaching schedules and class timetables in one place.</p><span class="tag">In development</span></article>
+      <article class="card tilt rv"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/></svg></div><h3>Syllabus Tracker</h3><p>Monitor how much of each subject and syllabus has been covered.</p><span class="tag">In development</span></article>
+    </div>
+  </div>
+</section>
+
+<section id="resources" class="alt">
+  <div class="wrap">
+    <div class="head rv">
+      <span class="kicker">Engineering Resources</span>
+      <h2>Starting with ECE.</h2>
+      <p class="sub">Each available subject is built from records checked against a standard textbook. More subjects are being added.</p>
+    </div>
+    <div class="subjects">
+      <a class="subj rv" href="/library?subject=Microprocessors"><div><b>Microprocessors</b><small>8085</small></div><span class="tag live">Available</span></a>
+      <a class="subj rv" href="/library?subject=Microcontrollers"><div><b>Microcontrollers</b><small>8051</small></div><span class="tag live">Available</span></a>
+      <a class="subj rv" href="/library?subject=Digital%20Electronics"><div><b>Digital Electronics</b><small>Logic design</small></div><span class="tag live">Available</span></a>
+      <a class="subj rv" href="/library?subject=VLSI%20Design"><div><b>VLSI Design</b><small>CMOS circuits</small></div><span class="tag live">Available</span></a>
+      <a class="subj soon rv" href="/library?subject=Analog%20Circuits"><div><b>Analog Electronics</b></div><span class="tag">Coming soon</span></a>
+      <a class="subj soon rv" href="/library?subject=Communication%20Systems"><div><b>Communication</b></div><span class="tag">Coming soon</span></a>
+      <a class="subj soon rv" href="/library?subject=Digital%20Signal%20Processing"><div><b>Digital Signal Processing</b></div><span class="tag">Coming soon</span></a>
+      <a class="subj soon rv" href="/library?subject=Embedded%20Systems"><div><b>Embedded Systems</b></div><span class="tag">Coming soon</span></a>
+      <div class="subj soon rv"><div><b>EEE</b></div><span class="tag">Coming soon</span></div>
+    </div>
+    <p class="note rv">Other engineering branches will follow after the ECE platform is established. <a href="/library" style="color:var(--accent2)">Browse the full library &rarr;</a></p>
+  </div>
+</section>
+
+<section id="access">
+  <div class="wrap">
+    <div class="head rv">
+      <span class="kicker">Faculty access</span>
+      <h2>Approved faculty only.</h2>
+      <p class="sub">Registration and login are opening soon. Access to the workspace is approved by an administrator.</p>
+    </div>
+    <div class="steps">
+      <div class="step rv"><h3>Register</h3><p>Sign in with your Google account and share your institution, subjects and teaching experience.</p></div>
+      <div class="step rv"><h3>Get approved</h3><p>An administrator reviews your details to confirm you are engineering faculty.</p></div>
+      <div class="step rv"><h3>Enter the workspace</h3><p>Open your dashboard with the assistant, subject library and faculty tools.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="alt">
+  <div class="wrap contact">
+    <div class="rv">
+      <span class="kicker">Contact</span>
+      <h2>Talk to the DEVANTRA team.</h2>
+      <p class="sub">Interested in early access for your department, or have feedback on the preview? Send us a message and we will reply.</p>
+    </div>
+    <form class="rv" id="contactForm">
+      <label>Your name<input name="name" required autocomplete="name"></label>
+      <label>Email<input name="email" type="email" required autocomplete="email"></label>
+      <label>Message<textarea name="msg" required></textarea></label>
+      <button class="btn primary" type="submit" style="justify-self:start">Send message</button>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>&copy; <span id="yr">2026</span> DEVANTRA AI. Preview edition for ECE faculty.</span>
+    <span>An engineering workspace for faculty.</span>
+  </div>
+</footer>
+
+<dialog id="dlg">
+  <h3 id="dlgTitle">Faculty access opens soon</h3>
+  <p id="dlgText">Registration and login are not live yet. Faculty accounts will be approved by an administrator before the workspace opens. Meanwhile you can try the AI assistant.</p>
+  <div class="row">
+    <a class="btn primary" href="/chat">Try the assistant</a>
+    <button class="btn ghost" id="dlgClose">Close</button>
+  </div>
+</dialog>
+
+<script>
+/* ---- settings: change the email below ---- */
+var CONTACT_EMAIL = "your-email@example.com";
+
+/* ---- mobile menu ---- */
+(function(){
+  var b=document.getElementById('burger'), m=document.getElementById('mobile');
+  b.addEventListener('click',function(){var o=m.classList.toggle('open');b.setAttribute('aria-expanded',o)});
+  m.addEventListener('click',function(e){if(e.target.tagName==='A')m.classList.remove('open')});
+})();
+
+/* ---- dialog ---- */
+(function(){
+  var d=document.getElementById('dlg');
+  document.querySelectorAll('[data-open]').forEach(function(el){
+    el.addEventListener('click',function(e){
+      e.preventDefault();
+      document.getElementById('mobile').classList.remove('open');
+      document.getElementById('dlgTitle').textContent = el.dataset.open==='register' ? 'Faculty registration opens soon' : 'Faculty login opens soon';
+      if(d.showModal) d.showModal(); else d.setAttribute('open','');
+    });
+  });
+  document.getElementById('dlgClose').addEventListener('click',function(){d.close?d.close():d.removeAttribute('open')});
+  d.addEventListener('click',function(e){if(e.target===d)d.close()});
+})();
+
+/* ---- contact form (opens the visitor's email app) ---- */
+document.getElementById('contactForm').addEventListener('submit',function(e){
+  e.preventDefault();
+  var f=e.target, s=encodeURIComponent('DEVANTRA AI enquiry from '+f.name.value);
+  var body=encodeURIComponent(f.msg.value+'\n\nFrom: '+f.name.value+' ('+f.email.value+')');
+  location.href='mailto:'+CONTACT_EMAIL+'?subject='+s+'&body='+body;
+});
+document.getElementById('yr').textContent=new Date().getFullYear();
+
+
+/* ---- ask bar: send the question to the assistant ---- */
+(function(){
+  var f=document.getElementById('askForm'),i=document.getElementById('askInput');
+  function go(q){q=(q||'').trim();location.href=q?'/chat?q='+encodeURIComponent(q):'/chat'}
+  f.addEventListener('submit',function(e){e.preventDefault();go(i.value)});
+  document.getElementById('tryBtn').addEventListener('click',function(){go('Explain the Nyquist sampling theorem')});
+})();
+
+/* ---- reveal on scroll ---- */
+(function(){
+  var els=document.querySelectorAll('.rv');
+  if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in')});return}
+  var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}})},{threshold:.12});
+  els.forEach(function(e,i){e.style.transitionDelay=(i%4)*70+'ms';io.observe(e)});
+})();
+
+/* ---- 3D tilt on cards ---- */
+(function(){
+  if(!matchMedia('(hover:hover) and (pointer:fine)').matches||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+  document.querySelectorAll('.tilt').forEach(function(c){
+    c.addEventListener('pointermove',function(e){
+      var r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+      c.style.transform='rotateX('+(-y*9)+'deg) rotateY('+(x*11)+'deg) translateZ(6px)';
+    });
+    c.addEventListener('pointerleave',function(){c.style.transform=''});
+  });
+})();
+
+/* ---- rotating 3D knowledge globe (canvas, no libraries) ---- */
+(function(){
+  var cv=document.getElementById('globe'),ctx=cv.getContext('2d');
+  var reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  var W,H,dpr,R;
+  function size(){var r=cv.getBoundingClientRect();dpr=Math.min(window.devicePixelRatio||1,2);W=r.width;H=r.height;cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);R=Math.min(W,H)*.40}
+  size();addEventListener('resize',function(){size();if(reduce)draw()});
+
+  var N=170,pts=[],i,j,ga=Math.PI*(3-Math.sqrt(5));
+  for(i=0;i<N;i++){var y=1-2*i/(N-1),r=Math.sqrt(1-y*y),t=i*ga;pts.push({x:Math.cos(t)*r,y:y,z:Math.sin(t)*r,k:(i%11===0)})}
+  var edges=[];
+  for(i=0;i<N;i++)for(j=i+1;j<N;j++){var dx=pts[i].x-pts[j].x,dy=pts[i].y-pts[j].y,dz=pts[i].z-pts[j].z;if(dx*dx+dy*dy+dz*dz<.17)edges.push([i,j])}
+  var names={0:'8085',22:'Digital',44:'VLSI',66:'8051',88:'Signals',110:'Analog',132:'Comm',154:'Embedded'};
+  Object.keys(names).forEach(function(k){pts[k].label=names[k];pts[k].k=true});
+
+  var rot=0.6,tiltX=.28,tx=.28,ty=0,vy=0,drag=false,lx=0,ly=0,running=true,t0=0;
+  var stage=cv.parentNode;
+  stage.addEventListener('pointerdown',function(e){drag=true;lx=e.clientX;ly=e.clientY;stage.setPointerCapture(e.pointerId)});
+  stage.addEventListener('pointerup',function(){drag=false});
+  stage.addEventListener('pointermove',function(e){
+    if(drag){vy=(e.clientX-lx)*.0016;rot+=vy;tx=Math.max(-.7,Math.min(.9,tx+(e.clientY-ly)*.003));lx=e.clientX;ly=e.clientY}
+    else if(e.pointerType==='mouse'){var r=stage.getBoundingClientRect();ty=((e.clientX-r.left)/r.width-.5)*.35;tx=.28+((e.clientY-r.top)/r.height-.5)*.35}
+  });
+  stage.style.touchAction='pan-y';
+
+  function draw(){
+    ctx.clearRect(0,0,W,H);
+    var cx=W/2,cy=H/2,cr=Math.cos(rot+ty),sr=Math.sin(rot+ty),cxr=Math.cos(tiltX),sxr=Math.sin(tiltX),P=[],p,q;
+    for(i=0;i<N;i++){
+      p=pts[i];
+      var x1=p.x*cr+p.z*sr,z1=-p.x*sr+p.z*cr;
+      var y2=p.y*cxr-z1*sxr,z2=p.y*sxr+z1*cxr;
+      var s=1/(1-z2*.28);
+      P.push({x:cx+x1*R*s,y:cy+y2*R*s,z:z2,s:s});
+    }
+    /* edges */
+    ctx.lineWidth=1;
+    for(i=0;i<edges.length;i++){
+      var a=P[edges[i][0]],b=P[edges[i][1]],d=(a.z+b.z)/2,al=.05+.30*(d+1)/2;
+      ctx.strokeStyle='rgba(88,201,243,'+al.toFixed(3)+')';
+      ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke();
+    }
+    /* nodes, back to front */
+    var order=P.map(function(_,k){return k}).sort(function(m,n){return P[m].z-P[n].z});
+    for(var k=0;k<order.length;k++){
+      var id=order[k],o=P[id],pt=pts[id],dep=(o.z+1)/2;
+      var rad=(pt.k?2.6:1.5)*o.s*(.7+dep*.8);
+      ctx.beginPath();ctx.arc(o.x,o.y,rad,0,6.283);
+      ctx.fillStyle=pt.k?'rgba(88,201,243,'+(.45+dep*.55)+')':'rgba(120,205,245,'+(.25+dep*.6)+')';
+      ctx.fill();
+      if(pt.k){ctx.beginPath();ctx.arc(o.x,o.y,rad*2.6,0,6.283);ctx.fillStyle='rgba(88,201,243,'+(.05+dep*.10)+')';ctx.fill()}
+      if(pt.label&&o.z>.05){
+        ctx.font='500 12px Inter,system-ui,sans-serif';ctx.fillStyle='rgba(234,246,255,'+Math.min(1,(o.z+.1)*1.3)+')';
+        ctx.fillText(pt.label,o.x+9,o.y+4);
+      }
+    }
+  }
+  function loop(ts){
+    if(!running)return;
+    if(!drag){vy*=.94;rot+=.0024+vy}
+    tiltX+=(tx-tiltX)*.06;
+    draw();requestAnimationFrame(loop);
+  }
+  if(reduce){draw()}else{requestAnimationFrame(loop)}
+  if('IntersectionObserver' in window&&!reduce){
+    new IntersectionObserver(function(es){var v=es[0].isIntersecting;if(v&&!running){running=true;requestAnimationFrame(loop)}else if(!v){running=false}}).observe(cv);
+  }
+  document.addEventListener('visibilitychange',function(){if(document.hidden)running=false;else if(!reduce&&!running){running=true;requestAnimationFrame(loop)}});
+})();
+</script>
+</body>
+</html>

@@ -23,3 +23,13 @@ knowledge/*.sqlite3
 knowledge/*.pdf
 knowledge/*.txt
 knowledge/extracted_textbooks/
+
+.venv/
+.env
+__pycache__/
+*.pyc
+app_before_*.py
+patch_*.py
+static/*_before_*
+knowledge/*.txt
+knowledge/*.pdf
