@@ -9,8 +9,7 @@
   for(i=0;i<N;i++){var y=1-2*i/(N-1),r=Math.sqrt(1-y*y),t=i*ga;pts.push({x:Math.cos(t)*r,y:y,z:Math.sin(t)*r,k:(i%11===0)})}
   var edges=[];
   for(i=0;i<N;i++)for(j=i+1;j<N;j++){var dx=pts[i].x-pts[j].x,dy=pts[i].y-pts[j].y,dz=pts[i].z-pts[j].z;if(dx*dx+dy*dy+dz*dz<.17)edges.push([i,j])}
-  var names={0:'8085',22:'Digital',44:'VLSI',66:'8051',88:'Signals',110:'Analog',132:'Comm',154:'Embedded'};
-  Object.keys(names).forEach(function(k){pts[k].label=names[k];pts[k].k=true});
+
 
   var rot=0.6,tiltX=.28,tx=.28,ty=0,vy=0,drag=false,lx=0,ly=0,running=true,t0=0;
   var stage=cv.parentNode;
@@ -66,3 +65,4 @@
   }
   document.addEventListener('visibilitychange',function(){if(document.hidden)running=false;else if(!reduce&&!running){running=true;requestAnimationFrame(loop)}});
 })();
+

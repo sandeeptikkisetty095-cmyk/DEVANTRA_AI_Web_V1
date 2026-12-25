@@ -8,6 +8,7 @@ const statusBox = document.querySelector(".status");
 const statusText = document.getElementById("statusText");
 
 const history = [];
+window.devantraHistory = history;
 
 // Send message when Enter is pressed
 input.addEventListener("keydown", function (event) {
@@ -261,6 +262,9 @@ async function sendMessage(text) {
       role: "assistant",
       content: answer
     });
+    if (typeof window.saveDevantraConversation === "function") {
+      window.saveDevantraConversation(history);
+    }
 
     finalAnswer = answer;
     success = true;
@@ -348,3 +352,7 @@ checkHealth();
     sendMessage(q.trim());
   }
 })();
+
+
+
+
