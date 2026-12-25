@@ -1,0 +1,234 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Teacher community | DEVANTRA AI</title>
+<meta name="robots" content="noindex">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff;--bg2:#f5fafd;--line:rgba(28,78,117,.12);--line2:rgba(28,78,117,.24);--text:#061826;--muted:#3b627f;--dim:#6a8aa3;--teal:#2fa0c6;--teal2:#1c88ad;--steel:#1c4e75;--mist:#e3f3fa;--ok:#1f8f5f;--sans:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font:15px/1.55 var(--sans);-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none}
+:focus-visible{outline:2px solid var(--teal);outline-offset:2px;border-radius:8px}
+.app{display:grid;grid-template-columns:280px 1fr;min-height:100vh}
+aside{position:sticky;top:0;height:100vh;overflow:auto;border-right:1px solid var(--line);padding:18px 14px;display:flex;flex-direction:column;background:#fff}
+.logo{display:flex;gap:12px;align-items:center;padding:4px 8px 16px}
+.logo i{width:44px;height:44px;border-radius:13px;background:linear-gradient(135deg,#1c4e75,#2fa0c6);display:grid;place-items:center}
+.logo i svg{width:22px;height:22px;stroke:#fff}
+.logo b{display:block;letter-spacing:.14em;font-size:15px}.logo b sup{font-size:9px;color:var(--teal)}.logo small{display:block;font-size:11.5px;color:var(--dim)}
+.grp{font-size:10.5px;letter-spacing:.14em;color:var(--dim);padding:14px 10px 6px;font-weight:600}
+.nav a,.nav span{display:flex;align-items:center;gap:12px;padding:9px 10px;border-radius:10px;color:var(--muted);font-weight:500;font-size:14.5px}
+.nav a:hover{background:var(--bg2);color:var(--text)}.nav .on{background:var(--mist);color:var(--steel);font-weight:600}
+.nav span{opacity:.6}.nav svg{width:19px;height:19px;flex:none;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.nav em{margin-left:auto;font-style:normal;font-size:10px;letter-spacing:.05em;text-transform:uppercase;color:var(--dim);border:1px solid var(--line2);border-radius:99px;padding:1px 7px}
+.spacer{flex:1}.foot{font-size:12px;color:var(--dim);padding:12px 10px 0;border-top:1px solid var(--line);margin-top:10px}
+main{min-width:0;display:flex;flex-direction:column;height:100vh}
+.top{height:74px;flex:none;display:flex;align-items:center;justify-content:space-between;padding:0 28px;border-bottom:1px solid var(--line);background:#fff}
+.crumb{color:var(--dim);font-size:14px}.crumb b{color:var(--text);font-weight:600;margin-left:6px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border-radius:12px;font-weight:600;font-size:14px;background:var(--steel);color:#fff;transition:.2s}.btn:hover{background:#163f5f}
+.btn.sm{padding:7px 14px;font-size:13px}.btn.ghost{background:#fff;color:var(--text);border:1px solid var(--line2)}.btn.ghost:hover{background:var(--bg2)}.btn.ok{background:var(--ok)}.btn[disabled]{opacity:.55;cursor:default}
+.burger{display:none;width:40px;height:40px;border:1px solid var(--line2);border-radius:10px;background:#fff;align-items:center;justify-content:center;font-size:20px;margin-right:12px}
+.cols{flex:1;min-height:0;display:grid;grid-template-columns:380px 1fr}
+.left{border-right:1px solid var(--line);display:flex;flex-direction:column;min-height:0}
+.tabs{display:flex;gap:6px;padding:14px 16px 8px;flex-wrap:wrap}
+.tabs button{padding:7px 14px;border-radius:99px;border:1px solid var(--line2);font-size:13px;color:var(--muted);background:#fff}.tabs .on{background:var(--steel);border-color:var(--steel);color:#fff}
+.tools{padding:0 16px 8px;display:flex;justify-content:space-between;gap:8px;align-items:center;font-size:13px;color:var(--dim)}
+.tools label{display:flex;gap:6px;align-items:center;cursor:pointer}
+.list{flex:1;overflow:auto;padding:4px 12px 16px}
+.item{display:block;width:100%;text-align:left;border:1px solid var(--line);border-radius:14px;padding:13px 14px;margin-bottom:10px;background:#fff;transition:.15s}
+.item:hover{border-color:var(--line2);box-shadow:0 8px 20px rgba(28,78,117,.08)}.item.on{border-color:var(--teal);background:var(--mist)}
+.item b{display:block;font-size:14.5px;line-height:1.35;margin:4px 0 2px}.item small{color:var(--dim)}
+.tag{display:inline-block;font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;padding:2px 9px;border-radius:99px;border:1px solid var(--line2);color:var(--dim);margin-right:6px}
+.tag.ok{color:var(--ok);border-color:rgba(31,143,95,.35);background:rgba(31,143,95,.07)}.tag.sub{color:var(--steel);background:var(--mist);border-color:transparent}
+.right{display:flex;flex-direction:column;min-height:0;min-width:0}
+.empty{margin:auto;text-align:center;color:var(--dim);max-width:340px;padding:20px}.empty b{display:block;color:var(--text);font-size:17px;margin-bottom:6px}
+.dh{padding:18px 26px 12px;border-bottom:1px solid var(--line)}.dh h2{font-size:19px;line-height:1.3;margin:6px 0}
+.dh p{color:var(--muted);font-size:14px;white-space:pre-wrap}.dh details{margin-top:8px;font-size:13.5px}.dh summary{cursor:pointer;color:var(--teal2);font-weight:600}
+.dh details div{margin-top:6px;padding:10px 12px;background:var(--bg2);border-radius:10px;white-space:pre-wrap;max-height:220px;overflow:auto;color:var(--muted)}
+.acts{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap;align-items:center}
+.msgs{flex:1;overflow:auto;padding:18px 26px;display:flex;flex-direction:column;gap:10px;background:var(--bg2)}
+.m{max-width:76%;padding:9px 13px;border-radius:14px;background:#fff;border:1px solid var(--line);white-space:pre-wrap;overflow-wrap:anywhere;font-size:14.5px}
+.m.me{align-self:flex-end;background:var(--steel);color:#fff;border-color:var(--steel)}
+.m small{display:block;font-size:11px;opacity:.65;margin-top:3px}.m a.file{display:flex;gap:8px;align-items:center;font-weight:600;text-decoration:underline}
+.sys{align-self:center;font-size:12.5px;color:var(--dim)}
+.send{flex:none;display:flex;gap:8px;padding:12px 18px;border-top:1px solid var(--line);align-items:flex-end;background:#fff}
+.send textarea{flex:1;border:1px solid var(--line2);border-radius:14px;padding:11px 14px;resize:none;max-height:120px;outline:0}
+.send .clip{width:44px;height:44px;border:1px solid var(--line2);border-radius:12px;font-size:19px}
+.back{display:none}
+dialog{border:0;border-radius:20px;padding:0;max-width:520px;width:calc(100% - 32px);box-shadow:0 30px 80px rgba(6,24,38,.3)}dialog::backdrop{background:rgba(6,24,38,.45)}
+.fm{padding:24px}.fm h3{font-size:20px;margin-bottom:4px}.fm p{color:var(--muted);font-size:14px;margin-bottom:14px}
+.fm label{display:block;font-size:13px;font-weight:600;margin:10px 0 4px}.fm input,.fm select,.fm textarea{width:100%;border:1px solid var(--line2);border-radius:12px;padding:10px 12px;background:#fff}
+.fm textarea{min-height:90px;resize:vertical}.fm .row{display:flex;gap:8px;justify-content:flex-end;margin-top:16px}.err{color:#b3261e;font-size:13px;margin-top:8px;min-height:18px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--text);color:#fff;padding:10px 18px;border-radius:12px;font-size:14px;z-index:60;display:none}
+@media(max-width:900px){.app{grid-template-columns:1fr}aside{position:fixed;left:0;top:0;z-index:40;width:290px;transform:translateX(-100%);transition:.25s;box-shadow:0 0 60px rgba(6,24,38,.25)}aside.open{transform:none}.burger{display:flex}.top{padding:0 14px}
+.cols{grid-template-columns:1fr}.right{display:none}.cols.detail .left{display:none}.cols.detail .right{display:flex}.back{display:inline-flex;margin-bottom:6px;color:var(--teal2);font-weight:600;font-size:14px}.m{max-width:90%}}
+</style></head><body>
+<div class="app">
+<aside id="side"><a class="logo" href="/"><i><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linejoin="round"><path d="M12 4 20 19H4L12 4Z"/><circle cx="12" cy="14" r="1.6" fill="#fff"/></svg></i><span><b>DEVANTRA<sup> AI</sup></b><small>One World, Unlimited Knowledge.</small></span></a>
+<div class="nav" id="nav"></div><div class="spacer"></div><div class="foot">Be kind. Share what you know.</div></aside>
+<main>
+<div class="top"><div style="display:flex;align-items:center"><button class="burger" id="burger" aria-label="Menu">&#9776;</button><div class="crumb">DEVANTRA AI &nbsp;&rsaquo;<b>Teacher community</b></div></div><button class="btn" id="askBtn" type="button">Ask a doubt</button></div>
+<div class="cols" id="cols">
+ <section class="left"><div class="tabs" id="tabs"></div><div class="tools" id="tools"></div><div class="list" id="list"><p style="color:var(--dim);padding:16px">Loading...</p></div></section>
+ <section class="right" id="right"><div class="empty"><b>Pick a doubt</b>Open questions that match your subjects appear on the left. Accept one to start helping.</div></section>
+</div></main></div>
+<dialog id="dlg"><form class="fm" id="askForm" method="dialog"><h3>Ask an experienced teacher</h3><p>Teachers who teach this subject will see your question. The first one to accept can chat with you here.</p>
+<label for="fs">Subject</label><select id="fs" required></select>
+<label for="ft">Your question (one line)</label><input id="ft" maxlength="200" required>
+<label for="fb">More detail (optional)</label><textarea id="fb" maxlength="3000"></textarea>
+<div class="err" id="ferr"></div><div class="row"><button class="btn ghost" type="button" id="fc">Cancel</button><button class="btn" id="fgo" type="submit">Send to teachers</button></div></form></dialog>
+<div class="toast" id="toast"></div>
+<input type="file" id="pick" hidden accept=".pdf,.png,.jpg,.jpeg,.webp,.docx,.pptx,.txt">
+<script src="/static/config.js"></script><script src="/static/session.js"></script>
+<script>
+(async function(){
+var $=function(i){return document.getElementById(i)};
+function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+var IC={ov:'<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>',ai:'<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/>',bk:'<path d="M5 4h10a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h10"/>',cp:'<circle cx="12" cy="12" r="9"/><path d="m15 9-2 5-5 1 2-5z"/>',tc:'<path d="M20 12a8 8 0 1 1-3-6.2L20 4v5h-5"/>',x:'<circle cx="12" cy="12" r="8"/>'};
+function svg(k){return '<svg viewBox="0 0 24 24">'+IC[k]+'</svg>'}
+var NAV=[["WORKSPACE"],["ov","Overview","/"],["ai","AI learning assistant","/chat"],["bk","Knowledge library","/library"],["cp","Syllabus explorer","/syllabus"],["EXPLORE"],["x","Visual learning studio"],["x","Notes & documents"],["tc","Teacher community","/network",1],["x","Research assistant"]];
+$("nav").innerHTML=NAV.map(function(n){if(n.length===1)return '<div class="grp">'+n[0]+'</div>';
+  if(n[2])return '<a href="'+n[2]+'"'+(n[3]?' class="on"':'')+'>'+svg(n[0])+n[1]+'</a>';return '<span>'+svg(n[0])+n[1]+'<em>Soon</em></span>'}).join("");
+$("burger").onclick=function(){$("side").classList.toggle("open")};
+function toast(t){var e=$("toast");e.textContent=t;e.style.display="block";clearTimeout(toast.t);toast.t=setTimeout(function(){e.style.display="none"},3200)}
+
+var A=window.DevantraAuth;
+if(!A||!A.ON){document.body.innerHTML='<p style="padding:40px;font-family:system-ui">Login is not switched on yet, so the teacher community is unavailable.</p>';return}
+var st=await A.guard(), c=st.client, me=st.session.user.id;
+var prof=(await c.from("profiles").select("*").eq("id",me).single()).data||{};
+var mySubs=String(prof.subjects||"").split(/[,;\n]/).map(function(s){return s.trim().toLowerCase()}).filter(Boolean);
+
+var SUBJECTS=["Electronic Devices and Circuits","Digital Electronics","Network Analysis","Signals and Systems","Analog Communications","Digital Communications","Analog Circuits","Microprocessors","Microcontrollers","Embedded Systems","VLSI Design","Digital Signal Processing","Control Systems","Electromagnetic Waves and Transmission Lines","Linear and Digital IC Applications","Communication Systems","Antennas and Wave Propagation","Computer Architecture and Organization","Other"];
+function matches(subject){ if(!mySubs.length)return true; var s=String(subject).toLowerCase();
+  return mySubs.some(function(m){return s.indexOf(m)>-1||m.indexOf(s)>-1||m.split(/\s+/).some(function(w){return w.length>3&&s.indexOf(w)>-1})}) }
+
+var tab="open",showAll=false,rows=[],cur=null,people={},chan=null,seen={};
+var TABS=[["open","Open for me"],["mine","My doubts"],["help","Helping"]];
+function drawTabs(){$("tabs").innerHTML=TABS.map(function(t){return '<button type="button" data-t="'+t[0]+'" class="'+(tab===t[0]?"on":"")+'">'+t[1]+'</button>'}).join("")}
+function ago(d){var s=(Date.now()-new Date(d))/1000;if(s<60)return"just now";if(s<3600)return Math.floor(s/60)+" min ago";if(s<86400)return Math.floor(s/3600)+" h ago";return Math.floor(s/86400)+" d ago"}
+
+async function load(){
+  var q=c.from("doubts").select("*").order("created_at",{ascending:false}).limit(100);
+  if(tab==="open")q=q.eq("status","open").neq("asker_id",me);
+  else if(tab==="mine")q=q.eq("asker_id",me);
+  else q=q.eq("accepted_by",me);
+  var r=await q; rows=r.data||[]; if(r.error)toast("Could not load: "+r.error.message);
+  drawList();
+}
+function drawList(){
+  drawTabs();
+  var list=rows;
+  if(tab==="open"&&!showAll)list=rows.filter(function(d){return matches(d.subject)});
+  $("tools").innerHTML=tab==="open"?'<span>'+list.length+' question'+(list.length===1?"":"s")+'</span><label><input type="checkbox" id="all"'+(showAll?" checked":"")+'> Show all subjects</label>':'<span>'+list.length+' doubt'+(list.length===1?"":"s")+'</span>';
+  $("list").innerHTML=list.length?list.map(function(d){
+    var tag=d.status==="open"?'<span class="tag">Open</span>':d.status==="accepted"?'<span class="tag ok">Being answered</span>':'<span class="tag">Solved</span>';
+    return '<button type="button" class="item'+(cur&&cur.id===d.id?" on":"")+'" data-id="'+d.id+'"><span class="tag sub">'+esc(d.subject)+'</span>'+tag+'<b>'+esc(d.title)+'</b><small>'+ago(d.created_at)+'</small></button>'}).join(""):
+    '<p style="color:var(--dim);padding:16px">'+(tab==="open"?(mySubs.length&&!showAll?"No open questions match your subjects right now. Tick \u201cShow all subjects\u201d to see everything.":"No open questions right now."):tab==="mine"?"You have not asked a doubt yet. Press \u201cAsk a doubt\u201d.":"You are not helping with a doubt yet. Accept one from \u201cOpen for me\u201d.")+'</p>';
+}
+$("tabs").onclick=function(e){var b=e.target.closest("[data-t]");if(!b)return;tab=b.getAttribute("data-t");load()};
+$("tools").onchange=function(e){if(e.target.id==="all"){showAll=e.target.checked;drawList()}};
+$("list").onclick=function(e){var b=e.target.closest("[data-id]");if(!b)return;open(b.getAttribute("data-id"))};
+
+function leave(){ if(chan){c.removeChannel(chan);chan=null} }
+async function open(id){
+  var r=await c.from("doubts").select("*").eq("id",id).single(); if(r.error||!r.data){toast("That doubt is no longer available.");load();return}
+  cur=r.data; people={}; seen={}; leave(); drawList(); $("cols").classList.add("detail");
+  if(cur.status!=="open"){var p=await c.rpc("thread_people",{d:cur.id}); (p.data||[]).forEach(function(x){people[x.id]=x})}
+  render();
+  if(cur.status!=="open")await loadMsgs();
+  sub();
+}
+function who(id){var p=people[id];return p?(p.full_name||"Faculty")+(p.college?", "+p.college:""):"Faculty member"}
+function render(){
+  var d=cur,isAsker=d.asker_id===me,isHelper=d.accepted_by===me;
+  var head='<div class="dh"><button class="btn ghost sm back" type="button" id="bk">&larr; Back</button><div><span class="tag sub">'+esc(d.subject)+'</span><span class="tag'+(d.status==="accepted"?" ok":"")+'">'+(d.status==="open"?"Open":d.status==="accepted"?"Being answered":"Solved")+'</span></div><h2>'+esc(d.title)+'</h2>'+(d.body?'<p>'+esc(d.body)+'</p>':"")+
+   (d.ai_answer?'<details><summary>What the AI answered</summary><div>'+esc(d.ai_answer)+'</div></details>':"");
+  var acts="";
+  if(d.status==="open"&&!isAsker)acts='<button class="btn ok" id="acc" type="button">Accept and help</button>';
+  if(d.status==="open"&&isAsker)acts='<span style="color:var(--dim);font-size:13.5px">Waiting for a teacher who teaches '+esc(d.subject)+' to accept.</span> <button class="btn ghost sm" id="cls" type="button">Withdraw</button>';
+  if(d.status==="accepted"){acts='<span style="color:var(--muted);font-size:13.5px">'+(isAsker?"Helping you: "+esc(who(d.accepted_by)):"Asked by "+esc(who(d.asker_id)))+'</span>'+(isAsker?' <button class="btn ghost sm" id="cls" type="button">Mark as solved</button>':"")}
+  if(d.status==="closed")acts='<span style="color:var(--dim);font-size:13.5px">This doubt is closed.</span>';
+  head+='<div class="acts">'+acts+'</div></div>';
+  var body="";
+  if(d.status==="open")body='<div class="empty"><b>'+(isAsker?"Your doubt is out":"A teacher is needed")+'</b>'+(isAsker?"You will see the chat here as soon as a teacher accepts.":"Read the question and the AI's answer above, then accept if you can help.")+'</div>';
+  else body='<div class="msgs" id="msgs"></div>'+(d.status==="accepted"?'<div class="send"><button class="clip" type="button" id="clip" title="Send notes or a worksheet" aria-label="Attach a file">&#128206;</button><textarea id="tx" rows="1" placeholder="Write a message..." maxlength="4000"></textarea><button class="btn" id="go" type="button">Send</button></div>':"");
+  $("right").innerHTML=head+body;
+  var b=$("bk");if(b)b.onclick=function(){$("cols").classList.remove("detail")};
+  if($("acc"))$("acc").onclick=accept; if($("cls"))$("cls").onclick=closeIt;
+  if($("go")){$("go").onclick=function(){send()};$("tx").addEventListener("keydown",function(e){if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();send()}});$("clip").onclick=function(){$("pick").click()}}
+}
+async function accept(){
+  var b=$("acc");b.disabled=true;
+  var r=await c.rpc("accept_doubt",{p_doubt:cur.id});
+  if(r.error){toast(r.error.message);b.disabled=false;return}
+  if(!r.data){toast("Another teacher accepted it first.");load();open(cur.id);return}
+  toast("You are now helping with this doubt."); tab="help"; await load(); open(cur.id);
+}
+async function closeIt(){
+  var r=await c.from("doubts").update({status:"closed"}).eq("id",cur.id);
+  if(r.error){toast(r.error.message);return} toast("Doubt closed."); await load(); open(cur.id);
+}
+async function loadMsgs(){
+  var r=await c.from("messages").select("*").eq("doubt_id",cur.id).order("created_at",{ascending:true}).limit(500);
+  var box=$("msgs");if(!box)return; box.innerHTML="";
+  var n=0;(r.data||[]).forEach(function(m){add(m);n++});
+  if(!n)box.insertAdjacentHTML("beforeend",'<div class="sys" id="nomsg">You are connected. Say hello and start the discussion.</div>');
+}
+function add(m){
+  if(seen[m.id])return; seen[m.id]=1; var box=$("msgs");if(!box)return; var e=$("nomsg");if(e)e.remove();
+  var mine=m.sender_id===me,t=new Date(m.created_at).toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"});
+  var d=document.createElement("div");d.className="m"+(mine?" me":"");
+  if(m.file_path){d.innerHTML='<a class="file" href="#" data-f="'+esc(m.file_path)+'">&#128196; '+esc(m.file_name||"file")+'</a><small>'+esc(mine?"You":who(m.sender_id))+' &middot; '+t+'</small>'}
+  else d.innerHTML=esc(m.body)+'<small>'+esc(mine?"You":who(m.sender_id))+' &middot; '+t+'</small>';
+  box.appendChild(d);box.scrollTop=box.scrollHeight;
+}
+document.addEventListener("click",async function(e){var a=e.target.closest("[data-f]");if(!a)return;e.preventDefault();
+  var r=await c.storage.from("doubt-files").createSignedUrl(a.getAttribute("data-f"),300);
+  if(r.error){toast("Could not open the file.");return} window.open(r.data.signedUrl,"_blank","noopener")});
+function sub(){
+  chan=c.channel("doubt-"+cur.id)
+   .on("postgres_changes",{event:"INSERT",schema:"public",table:"messages",filter:"doubt_id=eq."+cur.id},function(p){add(p.new)})
+   .on("postgres_changes",{event:"UPDATE",schema:"public",table:"doubts",filter:"id=eq."+cur.id},async function(p){var was=cur.status;cur=p.new;
+      if(cur.status!=="open"){var pp=await c.rpc("thread_people",{d:cur.id});(pp.data||[]).forEach(function(x){people[x.id]=x})}
+      render();if(cur.status!=="open"){seen={};await loadMsgs()}if(was==="open"&&cur.status==="accepted")toast("A teacher accepted your doubt.")})
+   .subscribe();
+}
+async function send(){
+  var t=$("tx"),v=t.value.trim();if(!v)return; t.value="";
+  var r=await c.from("messages").insert({doubt_id:cur.id,sender_id:me,body:v}).select().single();
+  if(r.error){toast("Could not send: "+r.error.message);t.value=v;return} add(r.data);
+}
+$("pick").onchange=async function(){
+  var f=this.files[0];this.value="";if(!f)return;
+  if(f.size>10*1024*1024){toast("Files can be up to 10 MB.");return}
+  toast("Uploading...");
+  var path=cur.id+"/"+Date.now()+"-"+f.name.replace(/[^A-Za-z0-9._-]/g,"_");
+  var u=await c.storage.from("doubt-files").upload(path,f,{contentType:f.type||"application/octet-stream"});
+  if(u.error){toast("Upload failed: "+u.error.message);return}
+  var r=await c.from("messages").insert({doubt_id:cur.id,sender_id:me,body:"File: "+f.name,file_path:path,file_name:f.name}).select().single();
+  if(r.error){toast("Could not send: "+r.error.message);return} add(r.data);toast("Sent.");
+};
+
+/* ask a doubt */
+$("fs").innerHTML='<option value="">Choose a subject</option>'+SUBJECTS.map(function(s){return '<option>'+esc(s)+'</option>'}).join("");
+function openAsk(pre){pre=pre||{};$("fs").value=pre.subject||"";$("ft").value=pre.title||"";$("fb").value=pre.body||"";$("ferr").textContent="";$("dlg").showModal()}
+$("askBtn").onclick=function(){openAsk()};$("fc").onclick=function(){$("dlg").close()};
+$("askForm").addEventListener("submit",async function(e){
+  e.preventDefault();var s=$("fs").value,t=$("ft").value.trim();
+  if(!s||!t){$("ferr").textContent="Please choose a subject and write your question.";return}
+  $("fgo").disabled=true;
+  var ai=""; try{ai=sessionStorage.getItem("devantra_doubt_ai")||""}catch(x){}
+  var r=await c.from("doubts").insert({asker_id:me,subject:s,title:t,body:$("fb").value.trim()||null,ai_answer:ai||null,status:"open"}).select().single();
+  $("fgo").disabled=false;
+  if(r.error){$("ferr").textContent="Could not send: "+r.error.message;return}
+  try{sessionStorage.removeItem("devantra_doubt_ai")}catch(x){}
+  $("dlg").close();toast("Your question was sent to teachers.");tab="mine";await load();open(r.data.id);
+});
+/* from the chat page: /network?ask=...&subject=... (answer passed through sessionStorage) */
+var qs=new URLSearchParams(location.search);
+await load();
+if(qs.get("ask")){var guess=qs.get("subject")||"";tab="mine";await load();openAsk({title:qs.get("ask").slice(0,200),subject:SUBJECTS.indexOf(guess)>-1?guess:""})}
+
+/* live: new doubts and changes while the page is open */
+c.channel("doubts-feed").on("postgres_changes",{event:"*",schema:"public",table:"doubts"},function(){load()}).subscribe();
+})();
+</script><script src="/static/analytics.js"></script>
+</body></html>

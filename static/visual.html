@@ -1,0 +1,179 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Visual learning studio | DEVANTRA AI</title>
+<meta name="robots" content="noindex">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff;--bg2:#f5fafd;--line:rgba(28,78,117,.12);--line2:rgba(28,78,117,.24);--text:#061826;--muted:#3b627f;--dim:#6a8aa3;--teal:#2fa0c6;--teal2:#1c88ad;--steel:#1c4e75;--mist:#e3f3fa;--ok:#1f8f5f;--sans:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font:15px/1.55 var(--sans);-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none}
+:focus-visible{outline:2px solid var(--teal);outline-offset:2px;border-radius:8px}
+.app{display:grid;grid-template-columns:280px 1fr;min-height:100vh}
+aside{position:sticky;top:0;height:100vh;overflow:auto;border-right:1px solid var(--line);padding:18px 14px;display:flex;flex-direction:column;background:#fff}
+.logo{display:flex;gap:12px;align-items:center;padding:4px 8px 16px}
+.logo i{width:44px;height:44px;border-radius:13px;background:linear-gradient(135deg,#1c4e75,#2fa0c6);display:grid;place-items:center}
+.logo i svg{width:22px;height:22px;stroke:#fff}
+.logo b{display:block;letter-spacing:.14em;font-size:15px}.logo b sup{font-size:9px;color:var(--teal)}.logo small{display:block;font-size:11.5px;color:var(--dim)}
+.grp{font-size:10.5px;letter-spacing:.14em;color:var(--dim);padding:14px 10px 6px;font-weight:600}
+.nav a,.nav span{display:flex;align-items:center;gap:12px;padding:9px 10px;border-radius:10px;color:var(--muted);font-weight:500;font-size:14.5px}
+.nav a:hover{background:var(--bg2);color:var(--text)}.nav .on{background:var(--mist);color:var(--steel);font-weight:600}
+.nav span{opacity:.6}.nav svg{width:19px;height:19px;flex:none;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.nav em{margin-left:auto;font-style:normal;font-size:10px;letter-spacing:.05em;text-transform:uppercase;color:var(--dim);border:1px solid var(--line2);border-radius:99px;padding:1px 7px}
+.spacer{flex:1}.foot{font-size:12px;color:var(--dim);padding:12px 10px 0;border-top:1px solid var(--line);margin-top:10px}
+main{min-width:0;display:flex;flex-direction:column;height:100vh}
+.top{height:74px;flex:none;display:flex;align-items:center;justify-content:space-between;padding:0 28px;border-bottom:1px solid var(--line);background:#fff}
+.crumb{color:var(--dim);font-size:14px}.crumb b{color:var(--text);font-weight:600;margin-left:6px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border-radius:12px;font-weight:600;font-size:14px;background:var(--steel);color:#fff;transition:.2s}.btn:hover{background:#163f5f}
+.btn.sm{padding:7px 14px;font-size:13px}.btn.ghost{background:#fff;color:var(--text);border:1px solid var(--line2)}.btn.ghost:hover{background:var(--bg2)}.btn.ok{background:var(--ok)}.btn[disabled]{opacity:.55;cursor:default}
+.burger{display:none;width:40px;height:40px;border:1px solid var(--line2);border-radius:10px;background:#fff;align-items:center;justify-content:center;font-size:20px;margin-right:12px}
+.cols{flex:1;min-height:0;display:grid;grid-template-columns:380px 1fr}
+.left{border-right:1px solid var(--line);display:flex;flex-direction:column;min-height:0}
+.tabs{display:flex;gap:6px;padding:14px 16px 8px;flex-wrap:wrap}
+.tabs button{padding:7px 14px;border-radius:99px;border:1px solid var(--line2);font-size:13px;color:var(--muted);background:#fff}.tabs .on{background:var(--steel);border-color:var(--steel);color:#fff}
+.tools{padding:0 16px 8px;display:flex;justify-content:space-between;gap:8px;align-items:center;font-size:13px;color:var(--dim)}
+.tools label{display:flex;gap:6px;align-items:center;cursor:pointer}
+.list{flex:1;overflow:auto;padding:4px 12px 16px}
+.item{display:block;width:100%;text-align:left;border:1px solid var(--line);border-radius:14px;padding:13px 14px;margin-bottom:10px;background:#fff;transition:.15s}
+.item:hover{border-color:var(--line2);box-shadow:0 8px 20px rgba(28,78,117,.08)}.item.on{border-color:var(--teal);background:var(--mist)}
+.item b{display:block;font-size:14.5px;line-height:1.35;margin:4px 0 2px}.item small{color:var(--dim)}
+.tag{display:inline-block;font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;padding:2px 9px;border-radius:99px;border:1px solid var(--line2);color:var(--dim);margin-right:6px}
+.tag.ok{color:var(--ok);border-color:rgba(31,143,95,.35);background:rgba(31,143,95,.07)}.tag.sub{color:var(--steel);background:var(--mist);border-color:transparent}
+.right{display:flex;flex-direction:column;min-height:0;min-width:0}
+.empty{margin:auto;text-align:center;color:var(--dim);max-width:340px;padding:20px}.empty b{display:block;color:var(--text);font-size:17px;margin-bottom:6px}
+.dh{padding:18px 26px 12px;border-bottom:1px solid var(--line)}.dh h2{font-size:19px;line-height:1.3;margin:6px 0}
+.dh p{color:var(--muted);font-size:14px;white-space:pre-wrap}.dh details{margin-top:8px;font-size:13.5px}.dh summary{cursor:pointer;color:var(--teal2);font-weight:600}
+.dh details div{margin-top:6px;padding:10px 12px;background:var(--bg2);border-radius:10px;white-space:pre-wrap;max-height:220px;overflow:auto;color:var(--muted)}
+.acts{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap;align-items:center}
+.msgs{flex:1;overflow:auto;padding:18px 26px;display:flex;flex-direction:column;gap:10px;background:var(--bg2)}
+.m{max-width:76%;padding:9px 13px;border-radius:14px;background:#fff;border:1px solid var(--line);white-space:pre-wrap;overflow-wrap:anywhere;font-size:14.5px}
+.m.me{align-self:flex-end;background:var(--steel);color:#fff;border-color:var(--steel)}
+.m small{display:block;font-size:11px;opacity:.65;margin-top:3px}.m a.file{display:flex;gap:8px;align-items:center;font-weight:600;text-decoration:underline}
+.sys{align-self:center;font-size:12.5px;color:var(--dim)}
+.send{flex:none;display:flex;gap:8px;padding:12px 18px;border-top:1px solid var(--line);align-items:flex-end;background:#fff}
+.send textarea{flex:1;border:1px solid var(--line2);border-radius:14px;padding:11px 14px;resize:none;max-height:120px;outline:0}
+.send .clip{width:44px;height:44px;border:1px solid var(--line2);border-radius:12px;font-size:19px}
+.back{display:none}
+dialog{border:0;border-radius:20px;padding:0;max-width:520px;width:calc(100% - 32px);box-shadow:0 30px 80px rgba(6,24,38,.3)}dialog::backdrop{background:rgba(6,24,38,.45)}
+.fm{padding:24px}.fm h3{font-size:20px;margin-bottom:4px}.fm p{color:var(--muted);font-size:14px;margin-bottom:14px}
+.fm label{display:block;font-size:13px;font-weight:600;margin:10px 0 4px}.fm input,.fm select,.fm textarea{width:100%;border:1px solid var(--line2);border-radius:12px;padding:10px 12px;background:#fff}
+.fm textarea{min-height:90px;resize:vertical}.fm .row{display:flex;gap:8px;justify-content:flex-end;margin-top:16px}.err{color:#b3261e;font-size:13px;margin-top:8px;min-height:18px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--text);color:#fff;padding:10px 18px;border-radius:12px;font-size:14px;z-index:60;display:none}
+@media(max-width:900px){.app{grid-template-columns:1fr}aside{position:fixed;left:0;top:0;z-index:40;width:290px;transform:translateX(-100%);transition:.25s;box-shadow:0 0 60px rgba(6,24,38,.25)}aside.open{transform:none}.burger{display:flex}.top{padding:0 14px}
+.cols{grid-template-columns:1fr}.right{display:none}.cols.detail .left{display:none}.cols.detail .right{display:flex}.back{display:inline-flex;margin-bottom:6px;color:var(--teal2);font-weight:600;font-size:14px}.m{max-width:90%}}
+
+.page{flex:1;overflow:auto;padding:26px 32px 60px}
+.card{border:1px solid var(--line);border-radius:18px;padding:20px;background:linear-gradient(180deg,#f7fbfe,#fff);max-width:980px}
+.card h1{font-size:26px;letter-spacing:-.02em}.card p.lead{color:var(--muted);margin:4px 0 14px}
+.g{display:grid;grid-template-columns:2fr 1.3fr 1fr 1fr;gap:12px}.g label{display:block;font-size:13px;font-weight:600;margin-bottom:4px}
+.g input,.g select{width:100%;border:1px solid var(--line2);border-radius:12px;padding:11px 12px;background:#fff}
+.kinds{display:flex;gap:6px;flex-wrap:wrap;margin:14px 0 4px}.kinds button{padding:7px 14px;border-radius:99px;border:1px solid var(--line2);font-size:13px;color:var(--muted);background:#fff}.kinds .on{background:var(--steel);border-color:var(--steel);color:#fff}
+.hint{font-size:13px;color:var(--dim);margin:6px 0 12px}
+.out{max-width:980px;margin-top:22px}
+.bar2{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+#doc{border:1px solid var(--line);border-radius:18px;padding:30px 36px;background:#fff;line-height:1.7;overflow-wrap:anywhere}
+#doc h1{font-size:26px;margin:0 0 14px;letter-spacing:-.02em}#doc h2{font-size:19px;margin:22px 0 8px;color:var(--steel);border-bottom:1px solid var(--line);padding-bottom:4px}#doc h3{font-size:16px;margin:16px 0 6px}
+#doc p{margin:8px 0}#doc ul,#doc ol{margin:8px 0 8px 22px}#doc table{border-collapse:collapse;margin:12px 0;width:100%}#doc th,#doc td{border:1px solid var(--line2);padding:7px 10px;text-align:left;font-size:14px}#doc th{background:var(--mist)}
+#doc code{background:var(--bg2);padding:1px 5px;border-radius:5px;font-size:13.5px}#doc pre{background:var(--bg2);padding:12px;border-radius:10px;overflow:auto}
+.pdfhead,.pdffoot{display:none}
+.busy{color:var(--dim);padding:20px 0}
+@media(max-width:900px){.g{grid-template-columns:1fr 1fr}.page{padding:18px 14px 50px}#doc{padding:20px 16px}}
+@media print{
+ @page{size:A4;margin:16mm}
+ body{background:#fff}.app{display:block}aside,.top,.card,.bar2,.toast,.busy{display:none!important}main{height:auto;display:block}.page{overflow:visible;padding:0}
+ .out{max-width:none;margin:0}#doc{border:0;padding:0;border-radius:0}
+ .pdfhead{display:flex;justify-content:space-between;border-bottom:2px solid #1c4e75;padding-bottom:6px;margin-bottom:14px;font-size:12px;color:#1c4e75;font-weight:700;letter-spacing:.12em}
+ .pdffoot{display:block;margin-top:22px;border-top:1px solid #9bbbd0;padding-top:6px;font-size:11px;color:#3b627f}
+ #doc h2,#doc h3{break-after:avoid}#doc table,#doc pre{break-inside:avoid}
+}
+
+.page{flex:1;overflow:auto;padding:26px 32px 60px}
+.wrap{max-width:1100px}
+h1{font-size:28px;letter-spacing:-.02em}.lead{color:var(--muted);margin:4px 0 16px;max-width:64ch}
+.tabs2{display:flex;gap:6px;margin:14px 0}.tabs2 button{padding:9px 18px;border-radius:99px;border:1px solid var(--line2);background:#fff;font-weight:600;font-size:14px;color:var(--muted)}.tabs2 .on{background:var(--steel);border-color:var(--steel);color:#fff}
+.srch{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:14px}.srch input{flex:1;min-width:220px;border:1px solid var(--line2);border-radius:14px;padding:12px 14px}
+.chips{display:flex;gap:6px;flex-wrap:wrap}.chips button{padding:6px 13px;border-radius:99px;border:1px solid var(--line2);background:#fff;font-size:13px;color:var(--muted)}.chips .on{background:var(--mist);border-color:var(--teal);color:var(--steel);font-weight:600}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:6px}
+.dc{border:1px solid var(--line);border-radius:16px;background:#fff;text-align:left;overflow:hidden;transition:.15s;display:flex;flex-direction:column}
+.dc:hover{border-color:var(--line2);box-shadow:0 12px 28px rgba(28,78,117,.1)}
+.dc .th{height:170px;display:grid;place-items:center;padding:10px;background:var(--bg2);border-bottom:1px solid var(--line)}.dc .th svg{max-height:150px;width:auto;max-width:100%;background:transparent!important}
+.dc .tt{padding:12px 14px}.dc b{display:block;font-size:14.5px}.dc small{color:var(--dim);font-size:12px}
+.ai{max-width:760px;border:1px solid var(--line);border-radius:18px;padding:20px;background:linear-gradient(180deg,#f7fbfe,#fff)}
+.ai label{display:block;font-size:13px;font-weight:600;margin:10px 0 4px}.ai input,.ai select{width:100%;border:1px solid var(--line2);border-radius:12px;padding:11px 12px;background:#fff}
+.warn{font-size:13px;color:#7a5a00;background:#fff7dd;border:1px solid #f0dc9a;border-radius:10px;padding:9px 12px;margin-top:12px}
+.res{margin-top:16px}.res img{max-width:100%;border:1px solid var(--line);border-radius:14px;background:#fff}
+dialog{border:0;border-radius:20px;padding:0;max-width:860px;width:calc(100% - 28px);box-shadow:0 30px 80px rgba(6,24,38,.3)}dialog::backdrop{background:rgba(6,24,38,.45)}
+.dlg{padding:22px}.dlg h3{font-size:20px}.dlg p{color:var(--muted);margin:4px 0 12px}.big{border:1px solid var(--line);border-radius:14px;padding:10px;background:#fff;overflow:auto}.big svg{width:100%;height:auto}
+.dlg .row{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+@media(max-width:900px){.page{padding:18px 14px 50px}.cards{grid-template-columns:1fr 1fr}}@media(max-width:560px){.cards{grid-template-columns:1fr}}
+@media print{@page{size:A4 landscape;margin:12mm}aside,.top,.page>.wrap{display:none!important}body.pr dialog{position:static;box-shadow:none;max-width:none;width:100%}body.pr .dlg .row,body.pr dialog::backdrop{display:none}}
+</style></head><body>
+<div class="app">
+<aside id="side"><a class="logo" href="/"><i><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linejoin="round"><path d="M12 4 20 19H4L12 4Z"/><circle cx="12" cy="14" r="1.6" fill="#fff"/></svg></i><span><b>DEVANTRA<sup> AI</sup></b><small>One World, Unlimited Knowledge.</small></span></a>
+<div class="nav" id="nav"></div><div class="spacer"></div><div class="foot">Be kind. Share what you know.</div></aside>
+<main>
+<div class="top"><div style="display:flex;align-items:center"><button class="burger" id="burger" aria-label="Menu">&#9776;</button><div class="crumb">DEVANTRA AI &nbsp;&rsaquo;<b>Visual learning studio</b></div></div><a class="btn" href="/notes">Notes &amp; PDF</a></div>
+<div class="page"><div class="wrap">
+<h1>Visual learning studio</h1><p class="lead">Exact circuit and block diagrams for ECE, drawn by the site so the connections are correct. For other topics, ask for an AI illustration.</p>
+<div class="tabs2"><button type="button" data-t="c" class="on">Circuit diagrams</button><button type="button" data-t="a">AI concept image</button></div>
+<section id="pc"><div class="srch"><input id="q" type="search" placeholder="Search: inverter, op-amp, flip-flop, rectifier..." aria-label="Search diagrams"></div><div class="chips" id="cats"></div><div class="cards" id="cards"></div></section>
+<section id="pa" hidden><div class="ai"><form id="af"><label for="at">Topic</label><input id="at" maxlength="200" placeholder="e.g. Depletion region of a PN junction, How a Yagi antenna radiates" required>
+<label for="as">Style</label><select id="as"><option value="illustration">Illustration</option><option value="diagram">Concept diagram</option><option value="photo">Photo-style</option></select>
+<div style="margin-top:14px"><button class="btn" id="ago" type="submit">Create image</button></div></form>
+<div class="warn">AI images are illustrations. They can contain mistakes, so do not use them for circuit connections, values or formulas. Use the exact diagrams for circuits. Each new image uses Gemini quota; images already made for the same topic are reused.</div>
+<div class="res" id="res"></div></div></section>
+</div></div></main></div>
+<dialog id="dlg"><div class="dlg"><h3 id="dt"></h3><p id="dd"></p><div class="big" id="db"></div>
+<div class="row"><button class="btn" id="dsvg" type="button">Download SVG</button><button class="btn ghost" id="dpng" type="button">Download PNG</button><button class="btn ghost" id="dpr" type="button">Print / PDF</button><button class="btn ghost" id="dcl" type="button" style="margin-left:auto">Close</button></div></div></dialog>
+<div class="toast" id="toast"></div>
+<script src="/static/config.js"></script><script src="/static/session.js"></script><script src="/static/circuits.js"></script>
+<script>
+(async function(){
+var $=function(i){return document.getElementById(i)};
+function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+var IC={ov:'<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>',ai:'<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/>',bk:'<path d="M5 4h10a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h10"/>',cp:'<circle cx="12" cy="12" r="9"/><path d="m15 9-2 5-5 1 2-5z"/>',tc:'<path d="M20 12a8 8 0 1 1-3-6.2L20 4v5h-5"/>',nd:'<path d="M7 3h7l4 4v14H7z"/><path d="M14 3v5h4"/>',vs:'<rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2"/><path d="m21 16-5-4-8 7"/>',x:'<circle cx="12" cy="12" r="8"/>'};
+function svg(k){return '<svg viewBox="0 0 24 24">'+IC[k]+'</svg>'}
+var NAV=[["WORKSPACE"],["ov","Overview","/"],["ai","AI learning assistant","/chat"],["bk","Knowledge library","/library"],["cp","Syllabus explorer","/syllabus"],["EXPLORE"],["vs","Visual learning studio","/visual",1],["nd","Notes & documents","/notes"],["tc","Teacher community","/network"],["x","Research assistant"]];
+$("nav").innerHTML=NAV.map(function(n){if(n.length===1)return '<div class="grp">'+n[0]+'</div>';
+  if(n[2])return '<a href="'+n[2]+'"'+(n[3]?' class="on"':'')+'>'+svg(n[0])+n[1]+'</a>';return '<span>'+svg(n[0])+n[1]+'<em>Soon</em></span>'}).join("");
+$("burger").onclick=function(){$("side").classList.toggle("open")};
+function toast(t){var e=$("toast");e.textContent=t;e.style.display="block";clearTimeout(toast.t);toast.t=setTimeout(function(){e.style.display="none"},3200)}
+var A=window.DevantraAuth; if(A&&A.ON){await A.guard()}
+
+/* tabs */
+document.querySelector(".tabs2").onclick=function(e){var b=e.target.closest("[data-t]");if(!b)return;
+  document.querySelectorAll(".tabs2 button").forEach(function(x){x.classList.toggle("on",x===b)});$("pc").hidden=b.dataset.t!=="c";$("pa").hidden=b.dataset.t!=="a"};
+
+/* catalogue */
+var DD=window.DevantraDiagrams,list=DD.list,cat="All",cur=null;
+var cats=["All"].concat(list.map(function(d){return d.cat}).filter(function(c,i,a){return a.indexOf(c)===i}));
+function draw(){
+  $("cats").innerHTML=cats.map(function(c){return '<button type="button" data-c="'+esc(c)+'" class="'+(c===cat?"on":"")+'">'+esc(c)+'</button>'}).join("");
+  var t=$("q").value.trim().toLowerCase();
+  var rows=list.filter(function(d){return (cat==="All"||d.cat===cat)&&(!t||(d.title+" "+d.desc+" "+d.cat).toLowerCase().indexOf(t)>-1)});
+  $("cards").innerHTML=rows.length?rows.map(function(d){return '<button type="button" class="dc" data-id="'+d.id+'"><div class="th">'+DD.svg(d.id)+'</div><div class="tt"><b>'+esc(d.title)+'</b><small>'+esc(d.cat)+'</small></div></button>'}).join(""):'<p style="color:var(--dim)">No diagram matches. Try the AI concept image tab.</p>';
+}
+$("q").oninput=draw;$("cats").onclick=function(e){var b=e.target.closest("[data-c]");if(!b)return;cat=b.getAttribute("data-c");draw()};
+$("cards").onclick=function(e){var b=e.target.closest("[data-id]");if(b)openD(b.getAttribute("data-id"))};
+function openD(id){var d=DD.get(id);if(!d)return;cur=id;$("dt").textContent=d.title;$("dd").textContent=d.desc;$("db").innerHTML=DD.svg(id);$("dlg").showModal()}
+$("dcl").onclick=function(){$("dlg").close()};
+function save(name,blob){var a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;a.click();setTimeout(function(){URL.revokeObjectURL(a.href)},2000)}
+function svgText(){var s=$("db").querySelector("svg").cloneNode(true);s.setAttribute("xmlns","http://www.w3.org/2000/svg");var vb=s.getAttribute("viewBox").split(" ");s.setAttribute("width",vb[2]);s.setAttribute("height",vb[3]);s.removeAttribute("style");return new XMLSerializer().serializeToString(s)}
+$("dsvg").onclick=function(){save(cur+".svg",new Blob([svgText()],{type:"image/svg+xml"}))};
+$("dpng").onclick=function(){var t=svgText(),vb=$("db").querySelector("svg").getAttribute("viewBox").split(" "),w=+vb[2],h=+vb[3],img=new Image();
+  img.onload=function(){var c=document.createElement("canvas");c.width=w*2;c.height=h*2;var x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,c.width,c.height);x.drawImage(img,0,0,c.width,c.height);c.toBlob(function(b){save(cur+".png",b)})};
+  img.onerror=function(){toast("Could not make the PNG. Use SVG instead.")};img.src="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(t)};
+$("dpr").onclick=function(){document.body.classList.add("pr");setTimeout(function(){window.print();document.body.classList.remove("pr")},300)};
+draw();var qs=new URLSearchParams(location.search);if(qs.get("d"))openD(qs.get("d"));
+
+/* AI image */
+$("af").addEventListener("submit",async function(e){
+  e.preventDefault();var t=$("at").value.trim();if(!t)return;$("ago").disabled=true;$("res").innerHTML='<p style="color:var(--dim)">Creating your image. This takes 10 to 40 seconds...</p>';
+  var h={"Content-Type":"application/json"};try{var tk=A&&A.ON?await A.token():"";if(tk)h.Authorization="Bearer "+tk}catch(x){}
+  try{var r=await fetch("/api/images/generate",{method:"POST",headers:h,body:JSON.stringify({topic:t,style:$("as").value})});var d=await r.json();if(!r.ok)throw new Error(d.detail||"Something went wrong.");
+    $("res").innerHTML='<img alt="AI illustration: '+esc(t)+'" src="'+d.image+'"><div style="margin-top:8px"><a class="btn sm ghost" download="devantra-'+esc(t.slice(0,40).replace(/[^A-Za-z0-9]+/g,"-"))+'.png" href="'+d.image+'">Download</a> <span style="color:var(--dim);font-size:13px">'+(d.cached?"Reused an image made earlier":"AI illustration, check before use")+'</span></div>';
+  }catch(err){$("res").innerHTML='<p style="color:#b3261e">'+esc(err.message)+'</p>'}
+  $("ago").disabled=false;
+});
+})();
+</script><script src="/static/analytics.js"></script>
+</body></html>

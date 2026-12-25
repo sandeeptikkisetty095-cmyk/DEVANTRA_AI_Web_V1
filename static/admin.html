@@ -1,0 +1,36 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DEVANTRA AI | Admin workspace</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}body{font:15px/1.5 Inter,system-ui,sans-serif;color:#061826;background:#fff}
+header{display:flex;justify-content:space-between;align-items:center;padding:16px 28px;border-bottom:1px solid rgba(28,78,117,.12)}
+header b{letter-spacing:.14em}header a{color:#1c88ad;font-weight:600}
+main{max-width:1100px;margin:0 auto;padding:28px 20px 70px}h1{font-size:28px;letter-spacing:-.02em}p.s{color:#3b627f;margin:4px 0 18px}
+.tabs{display:flex;gap:8px;margin-bottom:16px}.tabs button{padding:7px 16px;border-radius:99px;border:1px solid rgba(28,78,117,.24);background:#fff;cursor:pointer;font:inherit;color:#3b627f}.tabs .on{background:#1c4e75;color:#fff;border-color:#1c4e75}
+.row{display:grid;grid-template-columns:1.2fr 1.3fr 1fr auto;gap:14px;align-items:center;padding:14px 16px;border:1px solid rgba(28,78,117,.12);border-radius:14px;margin-bottom:10px;background:#f7fbfe}
+.row small{color:#6a8aa3;display:block}.acts{display:flex;gap:8px}
+.b{padding:8px 14px;border-radius:9px;border:1px solid rgba(28,78,117,.24);background:#fff;cursor:pointer;font:600 13px Inter,sans-serif}.b.ok{background:#2fa0c6;border-color:transparent}.b.no{color:#c0392b}
+.empty{color:#6a8aa3;padding:24px 0}.st{font-size:11px;text-transform:uppercase;letter-spacing:.06em;padding:2px 9px;border-radius:99px;border:1px solid rgba(28,78,117,.24);color:#6a8aa3}
+@media(max-width:760px){.row{grid-template-columns:1fr}}
+</style></head><body>
+<header><b>DEVANTRA AI &middot; ADMIN</b><a href="/">Back to workspace</a></header>
+<main><h1>Faculty approvals</h1><p class="s">Check name, college, subjects and experience, then approve or reject.</p>
+<div class="tabs" id="tabs"></div><div id="list"><div class="empty">Loading...</div></div></main>
+<script src="/static/config.js"></script><script src="/static/session.js"></script>
+<script>
+(async function(){
+  var A=window.DevantraAuth,$=function(i){return document.getElementById(i)};
+  function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+  if(!A.ON){document.querySelector("main").innerHTML="<h1>Admin workspace</h1><p class='s'>Login is not switched on yet.</p>";return}
+  var st=await A.guard();
+  if(!st.profile||st.profile.role!=="admin"){document.querySelector("main").innerHTML="<h1>Admins only</h1><p class='s'>Your account is not an admin.</p>";return}
+  var c=st.client,view="pending",rows=[];
+  function tabs(){$("tabs").innerHTML=["pending","approved","rejected"].map(function(k){var n=rows.filter(function(r){return r.status===k}).length;return '<button class="'+(k===view?"on":"")+'" data-k="'+k+'">'+k[0].toUpperCase()+k.slice(1)+' ('+n+')</button>'}).join("");
+    Array.prototype.forEach.call($("tabs").children,function(b){b.onclick=function(){view=b.dataset.k;draw()}})}
+  function draw(){tabs();var L=rows.filter(function(r){return r.status===view});
+    $("list").innerHTML=L.length?L.map(function(r){return '<div class="row"><div><b>'+esc(r.full_name)+'</b><small>'+esc(r.email)+(r.phone?' &middot; '+esc(r.phone):'')+'</small></div><div>'+esc(r.college)+'<small>'+esc(r.department)+' &middot; '+esc(r.subjects)+'</small></div><div><span class="st">'+esc(r.role)+'</span><small>'+new Date(r.created_at).toLocaleDateString()+'</small></div><div class="acts">'+
+      (r.status!=="approved"?'<button class="b ok" data-id="'+r.id+'" data-s="approved">Approve</button>':'')+(r.status!=="rejected"&&r.id!==st.session.user.id?'<button class="b no" data-id="'+r.id+'" data-s="rejected">Reject</button>':'')+'</div></div>'}).join(""):'<div class="empty">Nobody here.</div>';
+    Array.prototype.forEach.call($("list").querySelectorAll("button[data-id]"),function(b){b.onclick=async function(){b.disabled=true;var r=await c.from("profiles").update({status:b.dataset.s}).eq("id",b.dataset.id);if(r.error){alert(r.error.message);b.disabled=false}else{rows.forEach(function(x){if(x.id===b.dataset.id)x.status=b.dataset.s});draw()}}})}
+  var r=await c.from("profiles").select("*").order("created_at",{ascending:false});rows=r.data||[];draw();
+})();
+</script></body></html>

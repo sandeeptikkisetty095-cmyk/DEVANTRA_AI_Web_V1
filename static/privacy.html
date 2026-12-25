@@ -1,0 +1,44 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Privacy | DEVANTRA AI</title>
+<style>
+:root{--text:#061826;--muted:#3b627f;--line:rgba(28,78,117,.14);--steel:#1c4e75;--teal:#2fa0c6}
+*{box-sizing:border-box}body{margin:0;background:#fff;color:var(--text);font:16px/1.7 Inter,system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
+main{max-width:760px;margin:0 auto;padding:40px 20px 80px}a{color:var(--steel)}
+h1{font-size:32px;letter-spacing:-.02em;margin:8px 0}h2{font-size:19px;margin:28px 0 6px;color:var(--steel)}p,li{color:#254a66}ul{padding-left:20px}
+.back{display:inline-block;margin-bottom:10px;text-decoration:none;font-weight:600}.meta{color:var(--muted);font-size:14px}
+</style></head><body><main>
+<a class="back" href="/">&larr; DEVANTRA AI</a>
+<h1>Privacy</h1>
+<p class="meta">Plain-language summary of how DEVANTRA AI handles data. Last updated 25 December 2026.</p>
+
+<h2>What we collect</h2>
+<ul>
+<li><b>Your account:</b> email address, and the name, college, department, subjects and optional phone number you give when you sign up.</li>
+<li><b>What you do on the site:</b> questions you ask the AI, doubts you post to other teachers, messages and files you send in a doubt chat.</li>
+<li><b>Analytics, only if you accept:</b> anonymous page and feature counts through Google Analytics. We never send your questions or personal details to it.</li>
+</ul>
+
+<h2>How it is used</h2>
+<ul>
+<li>To sign you in with an email code and to show your name to the teacher you are chatting with.</li>
+<li>Your questions are sent to Google's Gemini service to write the answer. For YouTube questions, the video link is sent to Gemini as well.</li>
+<li>A doubt you post can be read by approved teachers whose subjects match it. Once a teacher accepts, only you and that teacher can read the chat and files.</li>
+</ul>
+
+<h2>Where it is stored</h2>
+<p>Account data, doubts, messages and shared files are stored with Supabase. Sign-in emails are sent through our email provider. Gemini processes your questions under Google's terms. We do not sell your data and do not show advertising.</p>
+
+<h2>Your choices</h2>
+<ul>
+<li>Say no to the analytics banner and no analytics runs. You can change this later in your browser by clearing this site's data.</li>
+<li>Ask us to see, correct or delete your account and the doubts and messages linked to it.</li>
+</ul>
+
+<h2>Contact</h2>
+<p id="contact">Please contact the DEVANTRA team through the site.</p>
+<p class="meta">This page is a plain summary and not legal advice. It should be reviewed by the site owner before a public launch.</p>
+</main>
+<script src="/static/config.js"></script>
+<script>(function(){var c=window.DEVANTRA_CONFIG||{},m=String(c.CONTACT_EMAIL||"").trim();if(/^[^@\s<>"]+@[^@\s<>"]+\.[^@\s<>"]+$/.test(m)){var p=document.getElementById("contact");p.textContent="Write to us at ";var a=document.createElement("a");a.href="mailto:"+m;a.textContent=m;p.appendChild(a);p.appendChild(document.createTextNode("."))}})();</script>
+<script src="/static/analytics.js"></script>
+</body></html>

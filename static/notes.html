@@ -1,0 +1,165 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Notes and PDF generator | DEVANTRA AI</title>
+<meta name="robots" content="noindex">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff;--bg2:#f5fafd;--line:rgba(28,78,117,.12);--line2:rgba(28,78,117,.24);--text:#061826;--muted:#3b627f;--dim:#6a8aa3;--teal:#2fa0c6;--teal2:#1c88ad;--steel:#1c4e75;--mist:#e3f3fa;--ok:#1f8f5f;--sans:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font:15px/1.55 var(--sans);-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none}
+:focus-visible{outline:2px solid var(--teal);outline-offset:2px;border-radius:8px}
+.app{display:grid;grid-template-columns:280px 1fr;min-height:100vh}
+aside{position:sticky;top:0;height:100vh;overflow:auto;border-right:1px solid var(--line);padding:18px 14px;display:flex;flex-direction:column;background:#fff}
+.logo{display:flex;gap:12px;align-items:center;padding:4px 8px 16px}
+.logo i{width:44px;height:44px;border-radius:13px;background:linear-gradient(135deg,#1c4e75,#2fa0c6);display:grid;place-items:center}
+.logo i svg{width:22px;height:22px;stroke:#fff}
+.logo b{display:block;letter-spacing:.14em;font-size:15px}.logo b sup{font-size:9px;color:var(--teal)}.logo small{display:block;font-size:11.5px;color:var(--dim)}
+.grp{font-size:10.5px;letter-spacing:.14em;color:var(--dim);padding:14px 10px 6px;font-weight:600}
+.nav a,.nav span{display:flex;align-items:center;gap:12px;padding:9px 10px;border-radius:10px;color:var(--muted);font-weight:500;font-size:14.5px}
+.nav a:hover{background:var(--bg2);color:var(--text)}.nav .on{background:var(--mist);color:var(--steel);font-weight:600}
+.nav span{opacity:.6}.nav svg{width:19px;height:19px;flex:none;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.nav em{margin-left:auto;font-style:normal;font-size:10px;letter-spacing:.05em;text-transform:uppercase;color:var(--dim);border:1px solid var(--line2);border-radius:99px;padding:1px 7px}
+.spacer{flex:1}.foot{font-size:12px;color:var(--dim);padding:12px 10px 0;border-top:1px solid var(--line);margin-top:10px}
+main{min-width:0;display:flex;flex-direction:column;height:100vh}
+.top{height:74px;flex:none;display:flex;align-items:center;justify-content:space-between;padding:0 28px;border-bottom:1px solid var(--line);background:#fff}
+.crumb{color:var(--dim);font-size:14px}.crumb b{color:var(--text);font-weight:600;margin-left:6px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border-radius:12px;font-weight:600;font-size:14px;background:var(--steel);color:#fff;transition:.2s}.btn:hover{background:#163f5f}
+.btn.sm{padding:7px 14px;font-size:13px}.btn.ghost{background:#fff;color:var(--text);border:1px solid var(--line2)}.btn.ghost:hover{background:var(--bg2)}.btn.ok{background:var(--ok)}.btn[disabled]{opacity:.55;cursor:default}
+.burger{display:none;width:40px;height:40px;border:1px solid var(--line2);border-radius:10px;background:#fff;align-items:center;justify-content:center;font-size:20px;margin-right:12px}
+.cols{flex:1;min-height:0;display:grid;grid-template-columns:380px 1fr}
+.left{border-right:1px solid var(--line);display:flex;flex-direction:column;min-height:0}
+.tabs{display:flex;gap:6px;padding:14px 16px 8px;flex-wrap:wrap}
+.tabs button{padding:7px 14px;border-radius:99px;border:1px solid var(--line2);font-size:13px;color:var(--muted);background:#fff}.tabs .on{background:var(--steel);border-color:var(--steel);color:#fff}
+.tools{padding:0 16px 8px;display:flex;justify-content:space-between;gap:8px;align-items:center;font-size:13px;color:var(--dim)}
+.tools label{display:flex;gap:6px;align-items:center;cursor:pointer}
+.list{flex:1;overflow:auto;padding:4px 12px 16px}
+.item{display:block;width:100%;text-align:left;border:1px solid var(--line);border-radius:14px;padding:13px 14px;margin-bottom:10px;background:#fff;transition:.15s}
+.item:hover{border-color:var(--line2);box-shadow:0 8px 20px rgba(28,78,117,.08)}.item.on{border-color:var(--teal);background:var(--mist)}
+.item b{display:block;font-size:14.5px;line-height:1.35;margin:4px 0 2px}.item small{color:var(--dim)}
+.tag{display:inline-block;font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;padding:2px 9px;border-radius:99px;border:1px solid var(--line2);color:var(--dim);margin-right:6px}
+.tag.ok{color:var(--ok);border-color:rgba(31,143,95,.35);background:rgba(31,143,95,.07)}.tag.sub{color:var(--steel);background:var(--mist);border-color:transparent}
+.right{display:flex;flex-direction:column;min-height:0;min-width:0}
+.empty{margin:auto;text-align:center;color:var(--dim);max-width:340px;padding:20px}.empty b{display:block;color:var(--text);font-size:17px;margin-bottom:6px}
+.dh{padding:18px 26px 12px;border-bottom:1px solid var(--line)}.dh h2{font-size:19px;line-height:1.3;margin:6px 0}
+.dh p{color:var(--muted);font-size:14px;white-space:pre-wrap}.dh details{margin-top:8px;font-size:13.5px}.dh summary{cursor:pointer;color:var(--teal2);font-weight:600}
+.dh details div{margin-top:6px;padding:10px 12px;background:var(--bg2);border-radius:10px;white-space:pre-wrap;max-height:220px;overflow:auto;color:var(--muted)}
+.acts{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap;align-items:center}
+.msgs{flex:1;overflow:auto;padding:18px 26px;display:flex;flex-direction:column;gap:10px;background:var(--bg2)}
+.m{max-width:76%;padding:9px 13px;border-radius:14px;background:#fff;border:1px solid var(--line);white-space:pre-wrap;overflow-wrap:anywhere;font-size:14.5px}
+.m.me{align-self:flex-end;background:var(--steel);color:#fff;border-color:var(--steel)}
+.m small{display:block;font-size:11px;opacity:.65;margin-top:3px}.m a.file{display:flex;gap:8px;align-items:center;font-weight:600;text-decoration:underline}
+.sys{align-self:center;font-size:12.5px;color:var(--dim)}
+.send{flex:none;display:flex;gap:8px;padding:12px 18px;border-top:1px solid var(--line);align-items:flex-end;background:#fff}
+.send textarea{flex:1;border:1px solid var(--line2);border-radius:14px;padding:11px 14px;resize:none;max-height:120px;outline:0}
+.send .clip{width:44px;height:44px;border:1px solid var(--line2);border-radius:12px;font-size:19px}
+.back{display:none}
+dialog{border:0;border-radius:20px;padding:0;max-width:520px;width:calc(100% - 32px);box-shadow:0 30px 80px rgba(6,24,38,.3)}dialog::backdrop{background:rgba(6,24,38,.45)}
+.fm{padding:24px}.fm h3{font-size:20px;margin-bottom:4px}.fm p{color:var(--muted);font-size:14px;margin-bottom:14px}
+.fm label{display:block;font-size:13px;font-weight:600;margin:10px 0 4px}.fm input,.fm select,.fm textarea{width:100%;border:1px solid var(--line2);border-radius:12px;padding:10px 12px;background:#fff}
+.fm textarea{min-height:90px;resize:vertical}.fm .row{display:flex;gap:8px;justify-content:flex-end;margin-top:16px}.err{color:#b3261e;font-size:13px;margin-top:8px;min-height:18px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--text);color:#fff;padding:10px 18px;border-radius:12px;font-size:14px;z-index:60;display:none}
+@media(max-width:900px){.app{grid-template-columns:1fr}aside{position:fixed;left:0;top:0;z-index:40;width:290px;transform:translateX(-100%);transition:.25s;box-shadow:0 0 60px rgba(6,24,38,.25)}aside.open{transform:none}.burger{display:flex}.top{padding:0 14px}
+.cols{grid-template-columns:1fr}.right{display:none}.cols.detail .left{display:none}.cols.detail .right{display:flex}.back{display:inline-flex;margin-bottom:6px;color:var(--teal2);font-weight:600;font-size:14px}.m{max-width:90%}}
+
+.page{flex:1;overflow:auto;padding:26px 32px 60px}
+.card{border:1px solid var(--line);border-radius:18px;padding:20px;background:linear-gradient(180deg,#f7fbfe,#fff);max-width:980px}
+.card h1{font-size:26px;letter-spacing:-.02em}.card p.lead{color:var(--muted);margin:4px 0 14px}
+.g{display:grid;grid-template-columns:2fr 1.3fr 1fr 1fr;gap:12px}.g label{display:block;font-size:13px;font-weight:600;margin-bottom:4px}
+.g input,.g select{width:100%;border:1px solid var(--line2);border-radius:12px;padding:11px 12px;background:#fff}
+.kinds{display:flex;gap:6px;flex-wrap:wrap;margin:14px 0 4px}.kinds button{padding:7px 14px;border-radius:99px;border:1px solid var(--line2);font-size:13px;color:var(--muted);background:#fff}.kinds .on{background:var(--steel);border-color:var(--steel);color:#fff}
+.hint{font-size:13px;color:var(--dim);margin:6px 0 12px}
+.out{max-width:980px;margin-top:22px}
+.bar2{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+#doc{border:1px solid var(--line);border-radius:18px;padding:30px 36px;background:#fff;line-height:1.7;overflow-wrap:anywhere}
+#doc h1{font-size:26px;margin:0 0 14px;letter-spacing:-.02em}#doc h2{font-size:19px;margin:22px 0 8px;color:var(--steel);border-bottom:1px solid var(--line);padding-bottom:4px}#doc h3{font-size:16px;margin:16px 0 6px}
+#doc p{margin:8px 0}#doc ul,#doc ol{margin:8px 0 8px 22px}#doc table{border-collapse:collapse;margin:12px 0;width:100%}#doc th,#doc td{border:1px solid var(--line2);padding:7px 10px;text-align:left;font-size:14px}#doc th{background:var(--mist)}
+#doc code{background:var(--bg2);padding:1px 5px;border-radius:5px;font-size:13.5px}#doc pre{background:var(--bg2);padding:12px;border-radius:10px;overflow:auto}
+.pdfhead,.pdffoot{display:none}
+.busy{color:var(--dim);padding:20px 0}
+@media(max-width:900px){.g{grid-template-columns:1fr 1fr}.page{padding:18px 14px 50px}#doc{padding:20px 16px}}
+@media print{
+ @page{size:A4;margin:16mm}
+ body{background:#fff}.app{display:block}aside,.top,.card,.bar2,.toast,.busy{display:none!important}main{height:auto;display:block}.page{overflow:visible;padding:0}
+ .out{max-width:none;margin:0}#doc{border:0;padding:0;border-radius:0}
+ .pdfhead{display:flex;justify-content:space-between;border-bottom:2px solid #1c4e75;padding-bottom:6px;margin-bottom:14px;font-size:12px;color:#1c4e75;font-weight:700;letter-spacing:.12em}
+ .pdffoot{display:block;margin-top:22px;border-top:1px solid #9bbbd0;padding-top:6px;font-size:11px;color:#3b627f}
+ #doc h2,#doc h3{break-after:avoid}#doc table,#doc pre{break-inside:avoid}
+}
+</style></head><body>
+<div class="app">
+<aside id="side"><a class="logo" href="/"><i><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linejoin="round"><path d="M12 4 20 19H4L12 4Z"/><circle cx="12" cy="14" r="1.6" fill="#fff"/></svg></i><span><b>DEVANTRA<sup> AI</sup></b><small>One World, Unlimited Knowledge.</small></span></a>
+<div class="nav" id="nav"></div><div class="spacer"></div><div class="foot">Be kind. Share what you know.</div></aside>
+<main>
+<div class="top"><div style="display:flex;align-items:center"><button class="burger" id="burger" aria-label="Menu">&#9776;</button><div class="crumb">DEVANTRA AI &nbsp;&rsaquo;<b>Notes &amp; documents</b></div></div><a class="btn" href="/chat">Ask DEVANTRA</a></div>
+<div class="page">
+<div class="card"><h1>Notes and PDF generator</h1><p class="lead">Type a topic. DEVANTRA AI writes the document using the verified library where it has the topic, and you can save it as a PDF.</p>
+<form id="f"><div class="g"><div><label for="topic">Topic</label><input id="topic" maxlength="300" placeholder="e.g. Nyquist sampling theorem, 8085 addressing modes" required></div>
+<div><label for="subject">Subject (optional)</label><select id="subject"></select></div>
+<div><label for="level">Level</label><select id="level"><option>B.Tech</option><option>Diploma</option></select></div>
+<div style="align-self:end"><button class="btn" id="go" type="submit" style="width:100%;justify-content:center">Generate</button></div></div>
+<div class="kinds" id="kinds"></div><div class="hint" id="kh"></div></form></div>
+<div class="out" id="out" hidden><div class="bar2"><button class="btn" id="pdf" type="button">Download PDF</button><button class="btn ghost" id="cp" type="button">Copy text</button><button class="btn ghost" id="md" type="button">Download .md</button><span id="meta" style="align-self:center;color:var(--dim);font-size:13px"></span></div>
+<div class="busy" id="busy" hidden>Writing your document. This takes 10 to 30 seconds...</div>
+<article id="doc"><div class="pdfhead"><span>DEVANTRA AI</span><span id="dt"></span></div><div id="docbody"></div><div class="pdffoot">Generated by DEVANTRA AI. Please check against your prescribed textbook before use.</div></article></div>
+</div></main></div><div class="toast" id="toast"></div>
+<script src="/static/config.js"></script><script src="/static/session.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/dompurify@3.1.6/dist/purify.min.js"></script>
+<script>window.MathJax={tex:{inlineMath:[["\\(","\\)"]],displayMath:[["\\[","\\]"]]},options:{skipHtmlTags:["script","noscript","style","textarea","pre"]}};</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
+<script>
+(async function(){
+var $=function(i){return document.getElementById(i)};
+function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+var IC={ov:'<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>',ai:'<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/>',bk:'<path d="M5 4h10a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h10"/>',cp:'<circle cx="12" cy="12" r="9"/><path d="m15 9-2 5-5 1 2-5z"/>',tc:'<path d="M20 12a8 8 0 1 1-3-6.2L20 4v5h-5"/>',nd:'<path d="M7 3h7l4 4v14H7z"/><path d="M14 3v5h4"/>',vs:'<rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2"/><path d="m21 16-5-4-8 7"/>',x:'<circle cx="12" cy="12" r="8"/>'};
+function svg(k){return '<svg viewBox="0 0 24 24">'+IC[k]+'</svg>'}
+var NAV=[["WORKSPACE"],["ov","Overview","/"],["ai","AI learning assistant","/chat"],["bk","Knowledge library","/library"],["cp","Syllabus explorer","/syllabus"],["EXPLORE"],["vs","Visual learning studio","/visual"],["nd","Notes & documents","/notes",1],["tc","Teacher community","/network"],["x","Research assistant"]];
+$("nav").innerHTML=NAV.map(function(n){if(n.length===1)return '<div class="grp">'+n[0]+'</div>';
+  if(n[2])return '<a href="'+n[2]+'"'+(n[3]?' class="on"':'')+'>'+svg(n[0])+n[1]+'</a>';return '<span>'+svg(n[0])+n[1]+'<em>Soon</em></span>'}).join("");
+$("burger").onclick=function(){$("side").classList.toggle("open")};
+function toast(t){var e=$("toast");e.textContent=t;e.style.display="block";clearTimeout(toast.t);toast.t=setTimeout(function(){e.style.display="none"},3200)}
+
+var A=window.DevantraAuth; if(A&&A.ON){await A.guard()}
+var SUBJECTS=["Electronic Devices and Circuits","Digital Electronics","Network Analysis","Signals and Systems","Analog Communications","Digital Communications","Analog Circuits","Microprocessors","Microcontrollers","Embedded Systems","VLSI Design","Digital Signal Processing","Control Systems","Electromagnetic Waves and Transmission Lines","Linear and Digital IC Applications","Communication Systems","Antennas and Wave Propagation","Computer Architecture and Organization"];
+$("subject").innerHTML='<option value="">Any</option>'+SUBJECTS.map(function(s){return '<option>'+esc(s)+'</option>'}).join("");
+var KINDS=[["notes","Study notes","Concise notes with formulas and one solved example."],["detailed","Detailed notes","Chapter-style notes with derivations and two numericals."],["revision","Revision sheet","One page of bullet points and formulas for last-minute study."],["worksheet","Worksheet","Questions and numericals, plus a separate answer key."],["viva","Viva questions","15 likely viva questions with short answers."]];
+var kind="notes",md="";
+function drawKinds(){$("kinds").innerHTML=KINDS.map(function(k){return '<button type="button" data-k="'+k[0]+'" class="'+(kind===k[0]?"on":"")+'">'+k[1]+'</button>'}).join("");$("kh").textContent=KINDS.filter(function(k){return k[0]===kind})[0][2]}
+$("kinds").onclick=function(e){var b=e.target.closest("[data-k]");if(!b)return;kind=b.getAttribute("data-k");drawKinds()};drawKinds();
+
+function show(text){
+  md=text;var box=$("docbody");
+  if(window.marked&&window.DOMPurify){
+    var store=[],stash=function(m){store.push(m);return "@@MATH"+(store.length-1)+"@@"};
+    var p=text.replace(/\\\[[\s\S]+?\\\]/g,stash).replace(/\\\([\s\S]+?\\\)/g,stash);
+    var html=window.DOMPurify.sanitize(window.marked.parse(p,{gfm:true}));
+    html=html.replace(/@@MATH(\d+)@@/g,function(_,i){return esc(store[+i])});
+    box.innerHTML=html;
+  }else{box.innerHTML='<pre style="white-space:pre-wrap">'+esc(text)+'</pre>'}
+  if(window.MathJax&&MathJax.typesetPromise)MathJax.typesetPromise([box]).catch(function(){});
+  var h=box.querySelector("h1");document.title=(h?h.textContent+" | ":"")+"DEVANTRA AI";
+  $("dt").textContent=new Date().toLocaleDateString("en-IN",{day:"numeric",month:"long",year:"numeric"});
+  $("out").hidden=false;
+}
+$("f").addEventListener("submit",async function(e){
+  e.preventDefault();var topic=$("topic").value.trim();if(!topic)return;
+  $("go").disabled=true;$("out").hidden=false;$("docbody").innerHTML="";$("busy").hidden=false;$("meta").textContent="";
+  var h={"Content-Type":"application/json"};try{var t=A&&A.ON?await A.token():"";if(t)h.Authorization="Bearer "+t}catch(x){}
+  try{
+    var r=await fetch("/api/notes/generate",{method:"POST",headers:h,body:JSON.stringify({topic:topic,subject:$("subject").value,kind:kind,level:$("level").value})});
+    var d=await r.json();if(!r.ok)throw new Error(d.detail||"Something went wrong.");
+    $("busy").hidden=true;show(d.markdown);$("meta").textContent=d.used_library?"Used verified library records":"Written from general textbook knowledge";
+  }catch(err){$("busy").hidden=true;$("docbody").innerHTML='<p style="color:#b3261e">'+esc(err.message)+'</p>';}
+  $("go").disabled=false;
+});
+$("pdf").onclick=function(){toast("In the print window, choose \u201cSave as PDF\u201d as the printer.");setTimeout(function(){window.print()},600)};
+$("cp").onclick=function(){if(!md)return;(navigator.clipboard?navigator.clipboard.writeText(md):Promise.reject()).then(function(){toast("Copied.")},function(){toast("Could not copy.")})};
+$("md").onclick=function(){if(!md)return;var a=document.createElement("a");a.href=URL.createObjectURL(new Blob([md],{type:"text/markdown"}));var h=$("docbody").querySelector("h1");a.download=((h?h.textContent:"notes").replace(/[^A-Za-z0-9 _-]/g,"").trim().replace(/\s+/g,"-")||"notes")+".md";a.click()};
+
+/* from the chat: "Save as PDF" under an answer */
+var qs=new URLSearchParams(location.search);
+if(qs.get("from")==="chat"){var src="";try{src=sessionStorage.getItem("devantra_pdf_md")||""}catch(x){}
+  if(src){var q=qs.get("title")||"DEVANTRA AI answer";show("# "+q.replace(/[#\n]/g," ")+"\n\n"+src);$("meta").textContent="Saved from your chat";setTimeout(function(){$("pdf").click()},900)}}
+})();
+</script><script src="/static/analytics.js"></script>
+</body></html>

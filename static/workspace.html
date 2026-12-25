@@ -1,0 +1,135 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DEVANTRA AI | Overview</title>
+<meta name="description" content="DEVANTRA AI is a learning workspace for engineering faculty: ask doubts, explore verified subjects and connect with teachers.">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff;--bg2:#f5fafd;--line:rgba(28,78,117,.12);--line2:rgba(28,78,117,.24);--text:#061826;--muted:#3b627f;--dim:#6a8aa3;--teal:#2fa0c6;--teal2:#1c88ad;--steel:#1c4e75;--mist:#e3f3fa;--sans:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font:15px/1.55 var(--sans);-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+:focus-visible{outline:2px solid var(--teal);outline-offset:2px;border-radius:8px}
+.app{display:grid;grid-template-columns:280px 1fr;min-height:100vh}
+aside{position:sticky;top:0;height:100vh;overflow:auto;border-right:1px solid var(--line);padding:18px 14px;display:flex;flex-direction:column;background:#fff}
+.logo{display:flex;gap:12px;align-items:center;padding:4px 8px 16px}
+.logo i{width:44px;height:44px;border-radius:13px;background:linear-gradient(135deg,#1c4e75,#2fa0c6);display:grid;place-items:center}
+.logo i svg{width:22px;height:22px;stroke:#fff}
+.logo b{display:block;letter-spacing:.14em;font-size:15px}.logo b sup{font-size:9px;color:var(--teal);letter-spacing:.1em}.logo small{display:block;font-size:11.5px;color:var(--dim)}
+.grp{font-size:10.5px;letter-spacing:.14em;color:var(--dim);padding:14px 10px 6px;font-weight:600}
+.nav a,.nav button{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:9px 10px;border-radius:10px;color:var(--muted);font-weight:500;font-size:14.5px;transition:.15s}
+.nav a:hover,.nav button:hover{background:var(--bg2);color:var(--text)}
+.nav .on{background:var(--mist);color:var(--steel);font-weight:600}
+.nav svg{width:19px;height:19px;flex:none;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.nav .soon{margin-left:auto;font-size:10px;letter-spacing:.05em;text-transform:uppercase;color:var(--dim);border:1px solid var(--line2);border-radius:99px;padding:1px 7px}
+.spacer{flex:1}.foot{font-size:12px;color:var(--dim);padding:12px 10px 0;border-top:1px solid var(--line);margin-top:10px;display:flex;gap:8px;align-items:center}.foot:before{content:"";width:8px;height:8px;border-radius:50%;background:#2fb67e}
+main{min-width:0}
+.top{height:74px;display:flex;align-items:center;justify-content:space-between;padding:0 32px;border-bottom:1px solid var(--line);position:sticky;top:0;background:rgba(255,255,255,.9);backdrop-filter:blur(10px);z-index:10}
+.crumb{color:var(--dim);font-size:14px}.crumb b{color:var(--text);font-weight:600;margin-left:6px}
+.tr{display:flex;gap:12px;align-items:center}
+.pill{font-size:12px;color:var(--muted);background:var(--bg2);border:1px solid var(--line);border-radius:99px;padding:7px 14px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:10px 20px;border-radius:12px;font-weight:600;font-size:14px;background:var(--steel);color:#fff;transition:.2s}
+.btn:hover{background:#163f5f;transform:translateY(-1px)}.btn.ghost{background:#fff;color:var(--text);border:1px solid var(--line2)}.btn.ghost:hover{background:var(--bg2)}
+.burger{display:none;width:40px;height:40px;border:1px solid var(--line2);border-radius:10px;background:#fff;align-items:center;justify-content:center;font-size:20px}
+.page{padding:28px 32px 80px;max-width:1300px}
+.banner{display:none;margin-bottom:16px;padding:12px 16px;border-radius:12px;background:#fff7e6;border:1px solid #f3d9a4;color:#7a5a12;font-size:14px}
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:20px;align-items:center;padding:38px 40px;border:1px solid var(--line);border-radius:26px;background:radial-gradient(700px 360px at 85% 40%,rgba(47,160,198,.12),transparent 65%),linear-gradient(180deg,#f7fbfe,#fff);overflow:hidden}
+.eyebrow{font-size:11.5px;letter-spacing:.16em;font-weight:600;color:var(--steel);display:flex;gap:8px;align-items:center}.eyebrow:before{content:"";width:8px;height:8px;border-radius:50%;background:var(--teal)}
+h1{font-size:clamp(40px,5.4vw,66px);line-height:1.02;letter-spacing:-.035em;font-weight:700;margin:14px 0 14px}h1 em{font-style:normal;color:var(--teal2)}
+.lead{color:var(--muted);font-size:16.5px;max-width:46ch}
+.ask{display:flex;gap:8px;align-items:center;margin-top:24px;max-width:560px;border:1px solid var(--line2);border-radius:16px;padding:7px 7px 7px 16px;background:#fff;box-shadow:0 10px 30px rgba(28,78,117,.08)}
+.ask input{flex:1;min-width:0;border:0;outline:0;font-size:15.5px;background:transparent}.ask button{width:46px;height:46px;border-radius:12px;background:linear-gradient(180deg,#58c9f3,#2fa0c6);font-size:20px}
+.try{font-size:13px;color:var(--dim);margin-top:12px}.try a{color:var(--teal2)}
+.stage{position:relative;aspect-ratio:1;width:100%;max-width:420px;justify-self:center}.stage canvas{position:absolute;inset:0;width:100%;height:100%}
+.chip{position:absolute;right:0;bottom:6%;background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 14px;box-shadow:0 12px 30px rgba(28,78,117,.12);font-size:12.5px}.chip b{display:block;font-size:13px}.chip span{color:var(--dim)}
+.sec{margin-top:44px}.sec .k{font-size:11.5px;letter-spacing:.16em;font-weight:600;color:var(--steel)}.sec h2{font-size:clamp(26px,3vw,34px);letter-spacing:-.02em;margin-top:6px}
+.sh{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap}.sh a{color:var(--teal2);font-weight:600;font-size:14px}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:20px}
+.card{position:relative;display:flex;flex-direction:column;gap:6px;padding:20px;border:1px solid var(--line);border-radius:18px;min-height:190px;text-align:left;transition:transform .25s,box-shadow .25s,border-color .25s}
+.card:nth-child(1){background:#eef9fc}.card:nth-child(2){background:#f1f4fc}.card:nth-child(3){background:#f4f3fb}.card:nth-child(4){background:#fbf6ee}
+.card:hover{transform:translateY(-4px);box-shadow:0 20px 44px rgba(28,78,117,.13);border-color:var(--line2)}
+.card .ic{width:42px;height:42px;border-radius:12px;background:#fff;display:grid;place-items:center;color:var(--teal2);margin-bottom:8px;border:1px solid var(--line)}.card .ic svg{width:21px;height:21px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.card .t{position:absolute;right:18px;top:20px;font-size:10.5px;letter-spacing:.12em;color:var(--dim);font-weight:600}
+.card h3{font-size:16px}.card p{font-size:13.5px;color:var(--muted)}.card .go{margin-top:auto;align-self:flex-end;color:var(--teal2);font-size:18px}
+.dept{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0 6px}.dept button{padding:7px 16px;border-radius:99px;border:1px solid var(--line2);font-size:13.5px;color:var(--muted);background:#fff}.dept .on{background:var(--steel);border-color:var(--steel);color:#fff}.dept button[disabled]{opacity:.5;cursor:not-allowed}
+.subs{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:12px}
+.sub{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:16px 18px;border:1px solid var(--line);border-radius:14px;background:#fff;transition:.2s}
+.sub:hover{border-color:var(--teal);box-shadow:0 12px 28px rgba(28,78,117,.1);transform:translateY(-2px)}.sub b{font-weight:600}
+.tag{font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;padding:2px 9px;border-radius:99px;border:1px solid var(--line2);color:var(--dim);white-space:nowrap}.tag.ok{color:#1f8f5f;border-color:rgba(31,143,95,.35);background:rgba(31,143,95,.07)}
+@media(max-width:1100px){.cards{grid-template-columns:1fr 1fr}.subs{grid-template-columns:1fr 1fr}}
+@media(max-width:900px){.app{grid-template-columns:1fr}aside{position:fixed;left:0;top:0;z-index:40;width:290px;transform:translateX(-100%);transition:.25s;box-shadow:0 0 60px rgba(6,24,38,.25)}aside.open{transform:none}.burger{display:flex}.hero{grid-template-columns:1fr;padding:26px 22px}.stage{max-width:300px}.page{padding:20px 16px 60px}.top{padding:0 16px}.pill{display:none}}
+@media(max-width:560px){.cards,.subs{grid-template-columns:1fr}}
+</style></head><body>
+<div class="app">
+<aside id="side"><a class="logo" href="/"><i><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linejoin="round"><path d="M12 4 20 19H4L12 4Z"/><circle cx="12" cy="14" r="1.6" fill="#fff"/></svg></i><span><b>DEVANTRA<sup> AI</sup></b><small>One World, Unlimited Knowledge.</small></span></a>
+<div class="nav" id="nav"></div><div class="spacer"></div><div class="nav" id="adminLink"></div><div class="foot">Academic sources are clearly labeled</div></aside>
+<main>
+<div class="top"><div style="display:flex;gap:12px;align-items:center"><button class="burger" id="burger" aria-label="Menu">&#9776;</button><div class="crumb">DEVANTRA AI &nbsp;&rsaquo;<b>Overview</b></div></div>
+<div class="tr"><span class="pill">&#9889; Phase 1 &middot; Preview</span><span id="who" style="font-size:14px;color:var(--muted)"></span><button class="btn" id="signBtn" type="button">Sign in</button></div></div>
+<div class="page">
+<div class="banner" id="banner"></div>
+<section class="hero"><div><div class="eyebrow">YOUR LEARNING WORKSPACE</div><h1>Make the complex <em>clear.</em></h1>
+<p class="lead">One place to understand a concept, explore a subject, and learn with context.</p>
+<form class="ask" id="askForm"><input id="askInput" placeholder="Ask a question about engineering..." aria-label="Ask a question" autocomplete="off"><button aria-label="Ask">&rarr;</button></form>
+<div class="try">Try: <a href="#" id="tryQ">&ldquo;Explain the Nyquist sampling theorem&rdquo;</a></div></div>
+<div class="stage"><canvas id="globe" role="img" aria-label="Rotating three-dimensional network of engineering subjects"></canvas><div class="chip"><b>Built for clarity</b><span>Unverified sources stay labeled</span></div></div></section>
+<section class="sec"><div class="sh"><div><div class="k">A BETTER PLACE TO BEGIN</div><h2>What would help today?</h2></div><span style="color:var(--dim);font-size:13px">One workspace. Your whole learning day.</span></div>
+<div class="cards" id="cards"></div></section>
+<section class="sec" id="subjects"><div class="sh"><div><div class="k">A WORLD OF ENGINEERING, IN ONE PLACE</div><h2>Start with a subject.</h2></div><a href="/library">Browse the library &rarr;</a></div>
+<div class="dept" id="dept"></div><div class="subs" id="subs"><span style="color:var(--dim)">Loading subjects...</span></div></section>
+</div></main></div>
+<script src="/static/config.js"></script><script src="/static/session.js"></script><script src="/static/loginmodal.js"></script><script src="/static/globe.js"></script>
+<script>
+(function(){
+var A=window.DevantraAuth,L=window.DevantraLogin,$=function(i){return document.getElementById(i)};
+var IC={ov:'<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>',ai:'<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/>',bk:'<path d="M5 4h10a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h10"/>',cp:'<circle cx="12" cy="12" r="9"/><path d="m15 9-2 5-5 1 2-5z"/>',vs:'<path d="M12 3a6 6 0 0 0-4 10.4V16h8v-2.6A6 6 0 0 0 12 3zM9 20h6"/>',nd:'<path d="M7 3h7l4 4v14H7z"/><path d="M14 3v5h4"/>',tc:'<path d="M20 12a8 8 0 0 1-11.6 7.1L4 20l1-4A8 8 0 1 1 20 12z"/>',rs:'<path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.8 3h10.4a2 2 0 0 0 1.8-3l-5-9V3"/>',pr:'<path d="M3 9l9-5 9 5-9 5z"/><path d="M7 11.5V16c0 1.5 2.2 3 5 3s5-1.5 5-3v-4.5"/>',mb:'<path d="M6 4h12v17l-6-4-6 4z"/>',nt:'<path d="M6 9a6 6 0 0 1 12 0c0 6 2 7 2 7H4s2-1 2-7zM10 20h4"/>',ad:'<path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/>'};
+function svg(k){return '<svg viewBox="0 0 24 24">'+IC[k]+'</svg>'}
+var NAV=[["WORKSPACE"],["ov","Overview","/",0,1],["ai","AI learning assistant","/chat",1],["bk","Knowledge library","/library"],["cp","Syllabus explorer","/syllabus"],
+ ["EXPLORE"],["vs","Visual learning studio","/visual"],["nd","Notes & documents","/notes"],["tc","Teacher community","/network",1],["rs","Research assistant",0,0,0,"soon"],
+ ["ACCOUNT"],["pr","Your profile",0,1,0,"soon"],["mb","Membership",0,0,0,"soon"],["nt","Notifications",0,0,0,"soon"]];
+$("nav").innerHTML=NAV.map(function(n){
+  if(n.length===1)return '<div class="grp">'+n[0]+'</div>';
+  var tag=n[5]?'<span class="soon">Soon</span>':'';
+  if(n[2]) return '<a href="'+n[2]+'"'+(n[3]?' data-login="1"':'')+(n[4]?' class="on"':'')+'>'+svg(n[0])+n[1]+tag+'</a>';
+  return '<button type="button" disabled style="opacity:.62;cursor:default">'+svg(n[0])+n[1]+tag+'</button>';
+}).join("");
+var CARDS=[["ai","AI Learning Assistant","Ask a doubt and get a clear, step-by-step answer.","/chat",1,"EXPLORE"],["bk","Complete Knowledge","Verified topics with their reference books.","/knowledge",0,"EXPLORE"],["cp","Syllabus Explorer","Browse units and topics subject by subject.","/syllabus",0,"EXPLORE"],["tc","Teacher Community","Chat with faculty, send a doubt, share notes.","/network",1,"EXPLORE"]];
+$("cards").innerHTML=CARDS.map(function(c){return (c[3]?'<a class="card" href="'+c[3]+'"'+(c[4]?' data-login="1"':'')+'>':'<div class="card" style="opacity:.8">')+'<span class="t">'+c[5]+'</span><span class="ic">'+svg(c[0])+'</span><h3>'+c[1]+'</h3><p>'+c[2]+'</p>'+(c[3]?'<span class="go">&#8599;</span></a>':'</div>')}).join("");
+
+var user=null;
+function needLogin(reason,next){ if(!A.ON) return false; if(user&&user.profile&&user.profile.status==="approved") return false;
+  if(user&&user.session){var b=$("banner");b.style.display="block";window.scrollTo({top:0,behavior:"smooth"});return true}
+  try{ if(next) sessionStorage.setItem("devantra_next",next) }catch(e){}
+  L.open(reason); return true; }
+document.addEventListener("click",function(e){var a=e.target.closest("[data-login]"); if(!a) return;
+  if(needLogin("Sign in to use the AI learning assistant.",a.getAttribute("href"))) e.preventDefault()});
+$("askForm").addEventListener("submit",function(e){e.preventDefault();var q=$("askInput").value.trim();if(!q)return;
+  try{sessionStorage.setItem("devantra_pending_q",q)}catch(er){}
+  if(needLogin("Sign in to get your answer. It will appear right after you log in."))return;
+  location.href="/chat?q="+encodeURIComponent(q)});
+$("tryQ").onclick=function(e){e.preventDefault();$("askInput").value="Explain the Nyquist sampling theorem";$("askInput").focus()};
+$("burger").onclick=function(){$("side").classList.toggle("open")};
+$("signBtn").onclick=function(){ if(user&&user.session){A.signOut().then(function(){location.reload()})} else if(!A.ON){alert("Login is not switched on yet.")} else L.open() };
+
+/* subjects */
+var cur="ECE",subs=[];
+var DEPTS=[["ECE","ECE",1],["EEE","EEE"],["MECH","Mechanical"],["CSE","CSE"],["CIVIL","Civil"]];
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function tabs(){$("dept").innerHTML=DEPTS.map(function(d){return '<button type="button" data-k="'+d[0]+'" class="'+(d[0]===cur?"on":"")+'"'+(d[2]?"":" disabled")+'>'+d[1]+(d[2]?"":" &middot; soon")+'</button>'}).join("")}
+function list(){ $("subs").innerHTML=subs.length?subs.map(function(s){return '<a class="sub" href="/library?subject='+encodeURIComponent(s.name)+'"><b>'+esc(s.name)+'</b>'+(s.status==="available"?'<span class="tag ok">Available</span>':'<span class="tag">Being added</span>')+'</a>'}).join(""):'<span style="color:var(--dim)">Could not load subjects. Please refresh.</span>'}
+tabs();
+fetch("/api/library/subjects").then(function(r){return r.json()}).then(function(d){subs=d.subjects||[];list()}).catch(function(){list()});
+
+/* session state */
+(async function(){
+  if(!A.ON){ if(new URLSearchParams(location.search).get("login")) alert("Login is not switched on yet."); return }
+  try{ user=await A.current() }catch(e){ user={session:null} }
+  if(user.session){
+    var n=(user.profile&&user.profile.full_name||"").split(/\s+/)[0];
+    $("who").textContent=n?("Hi "+n):""; $("signBtn").textContent="Sign out"; $("signBtn").className="btn ghost";
+    if(user.profile&&user.profile.status!=="approved"){var b=$("banner");b.style.display="block";b.textContent=user.profile.status==="rejected"?"Your registration was not approved. Please contact the DEVANTRA team.":"Thanks for registering. An admin will approve your access soon. You can browse everything meanwhile."}
+    if(user.profile&&user.profile.role==="admin"&&user.profile.status==="approved") $("adminLink").innerHTML='<a href="/admin">'+svg("ad")+'Admin workspace</a>';
+    var q="";try{q=sessionStorage.getItem("devantra_pending_q")||""}catch(e){}
+  } else if(new URLSearchParams(location.search).get("login")){ L.open("Sign in to continue.") }
+})();
+})();
+</script><script src="/static/analytics.js"></script>
+</body></html>

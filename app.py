@@ -1,3 +1,5 @@
+from fastapi.responses import RedirectResponse
+from auth_guard import auth_middleware
 import os
 import re
 import json
@@ -13,8 +15,11 @@ from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
 from knowledge_engine import search_knowledge
+from images_api import router as images_router
+from notes_api import router as notes_router
 from video_api import router as video_router
 from library_api import router as library_router
+from ppt_api import router as ppt_router
 from calculation_engine import calculate_8051_uart_answer
 
 ROOT = Path(__file__).resolve().parent
@@ -489,7 +494,7 @@ class ChatRequest(BaseModel):
 
 @app.get("/")
 def home():
-    return FileResponse(ROOT / "static" / "home.html")
+    return FileResponse(ROOT / "static" / "workspace.html")
 
 
 @app.get("/chat")
@@ -506,6 +511,74 @@ def library_page():
 
 
 app.include_router(video_router)
+app.include_router(ppt_router)
+
+
+def _page(name):
+    return FileResponse(Path(__file__).parent / "static" / name)
+
+
+@app.get("/login")
+def login_page():
+    return RedirectResponse("/?login=1")
+
+
+@app.get("/begin")
+def begin_page():
+    return _page("begin.html")
+
+
+@app.get("/subjects")
+def subjects_page():
+    return _page("subjects.html")
+
+
+@app.get("/about")
+def about_page():
+    return _page("home.html")
+
+
+@app.get("/admin")
+def admin_page():
+    return _page("admin.html")
+
+
+app.middleware("http")(auth_middleware)
+
+
+@app.get("/syllabus")
+def syllabus_page():
+    return FileResponse(Path(__file__).parent / "static" / "explore.html")
+
+
+@app.get("/knowledge")
+def knowledge_page():
+    return FileResponse(Path(__file__).parent / "static" / "explore.html")
+
+
+@app.get("/network")
+def network_page():
+    return FileResponse(Path(__file__).parent / "static" / "network.html")
+
+
+app.include_router(notes_router)
+
+
+@app.get("/notes")
+def notes_page():
+    return FileResponse(Path(__file__).parent / "static" / "notes.html")
+
+
+app.include_router(images_router)
+
+
+@app.get("/visual")
+def visual_page():
+    return FileResponse(Path(__file__).parent / "static" / "visual.html")
+
+
+from seo import install as install_seo
+install_seo(app)
 
 
 @app.get("/api/health")

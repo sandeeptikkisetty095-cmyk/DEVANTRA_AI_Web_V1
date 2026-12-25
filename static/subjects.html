@@ -1,0 +1,65 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DEVANTRA AI | Start with a subject</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/light.css">
+<style>
+.hero{padding:44px 0 14px}.hero h1{font-size:clamp(20px,2.4vw,26px)}.hero p{color:var(--muted);font-size:14.5px;margin-top:4px}
+.dept{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}
+.dept button{padding:7px 16px;border-radius:99px;border:1px solid var(--line2);background:#fff;font-size:14px;color:var(--muted)}
+.dept button.on{background:var(--steel);border-color:var(--steel);color:#fff}.dept button[disabled]{opacity:.5;cursor:not-allowed}
+.cols{display:grid;grid-template-columns:1fr 360px;gap:22px;padding-bottom:70px;align-items:start}
+.list{display:grid;gap:10px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;text-align:left;padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:var(--bg2);transition:.2s}
+.row:hover{border-color:var(--accent2);background:#fff;box-shadow:0 10px 26px rgba(28,78,117,.1);transform:translateY(-2px)}
+.row.on{border-color:var(--accent2);background:#fff;box-shadow:0 0 0 2px rgba(47,160,198,.2)}.row b{font-weight:600}
+.panel{position:sticky;top:84px;border:1px solid var(--line);border-radius:14px;padding:20px;background:var(--bg2);max-height:calc(100vh - 110px);overflow:auto}
+.panel h2{font-size:21px}.panel .st{margin:6px 0 12px}.panel .empty{color:var(--muted);font-size:14.5px}
+.panel h4{font:600 12px var(--sans);letter-spacing:.06em;text-transform:uppercase;color:var(--dim);margin:14px 0 6px}
+.panel ul{list-style:none;display:grid;gap:2px}.panel li a{display:block;padding:6px 8px;border-radius:7px;font-size:14.5px;color:var(--steel)}.panel li a:hover{background:#fff}
+.acts{display:grid;gap:8px;margin-top:14px}
+@media(max-width:900px){.cols{grid-template-columns:1fr}.panel{position:static;max-height:none}}
+</style></head><body>
+<header class="nav"><div class="in"><a class="brand" href="/">DEVANTRA<small>AI</small></a><nav><a href="/">Home</a><a href="/begin">Start</a><a class="on" href="/subjects">Subjects</a><a href="/chat">Assistant</a></nav><a class="btn" href="/chat">Ask the assistant</a></div></header>
+<main class="wrap">
+  <section class="hero"><h1>A world of engineering in one place. Start with a subject.</h1><p>Pick your department, then a subject.</p></section>
+  <div class="dept" id="dept" role="tablist"></div>
+  <div class="cols"><div class="list" id="list"></div>
+  <aside class="panel" id="panel" aria-live="polite"><div class="empty">Select a subject to see its topics.</div></aside></div>
+</main>
+<script src="/static/config.js"></script><script src="/static/session.js"></script>
+<script>
+(async function(){
+  await window.DevantraAuth.guard();
+  var DEPTS=[{k:"ECE",label:"ECE",live:true},{k:"EEE",label:"EEE"},{k:"MECH",label:"Mechanical"},{k:"CSE",label:"CSE"},{k:"CIVIL",label:"Civil"}];
+  var cur="ECE",subs=[],sel="";
+  function $(i){return document.getElementById(i)}
+  function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+  function tabs(){
+    $("dept").innerHTML=DEPTS.map(function(d){return '<button type="button" role="tab" data-k="'+d.k+'" class="'+(d.k===cur?"on":"")+'"'+(d.live?"":" disabled")+'>'+d.label+(d.live?"":" · soon")+'</button>'}).join("");
+    Array.prototype.forEach.call($("dept").querySelectorAll("button:not([disabled])"),function(b){b.onclick=function(){cur=b.dataset.k;tabs();list()}});
+  }
+  function list(){
+    var L=$("list");
+    if(cur!=="ECE"){L.innerHTML='<div class="empty">Coming soon.</div>';return}
+    if(!subs.length){L.innerHTML='<div class="empty" style="color:var(--muted)">Loading subjects...</div>';return}
+    L.innerHTML=subs.map(function(s){return '<button class="row'+(s.name===sel?" on":"")+'" type="button" data-n="'+esc(s.name)+'"><b>'+esc(s.name)+'</b>'+(s.status==="available"?'<span class="tag ok">Available</span>':'<span class="tag">Being added</span>')+'</button>'}).join("");
+    Array.prototype.forEach.call(L.querySelectorAll(".row"),function(b){b.onclick=function(){pick(b.dataset.n)}});
+  }
+  async function pick(name){
+    sel=name;list();var P=$("panel"),s=subs.filter(function(x){return x.name===name})[0]||{};
+    P.innerHTML='<h2>'+esc(name)+'</h2><div class="st">'+(s.status==="available"?'<span class="tag ok">Available</span>':'<span class="tag">Content being added</span>')+'</div><div class="empty">Loading topics...</div>';
+    var html='';
+    try{
+      var r=await fetch("/api/library/subjects/"+encodeURIComponent(name)+"/topics");var d=await r.json();
+      (d.topics||[]).forEach(function(g){html+='<h4>'+esc(g.topic)+'</h4><ul>'+(g.items||[]).map(function(i){return '<li><a href="/library?topic='+i.id+'">'+esc(i.title)+'</a></li>'}).join("")+'</ul>'});
+    }catch(e){}
+    if(!html)html='<div class="empty">No verified topics yet. Content is being added, and nothing is made up.</div>';
+    P.innerHTML='<h2>'+esc(name)+'</h2><div class="st">'+(s.status==="available"?'<span class="tag ok">Available</span>':'<span class="tag">Content being added</span>')+'</div>'+html+
+      '<div class="acts"><a class="btn primary" href="/chat?q='+encodeURIComponent("Explain "+name)+'">Ask the assistant</a><a class="btn" href="/library?subject='+encodeURIComponent(name)+'">Open in library</a></div>';
+  }
+  tabs();list();
+  try{var r=await fetch("/api/library/subjects");var d=await r.json();subs=d.subjects||[]}catch(e){subs=[]}
+  if(!subs.length)$("list").innerHTML='<div class="empty">Could not load subjects. Please refresh.</div>';else list();
+})();
+</script><script src="/static/analytics.js"></script>
+</body></html>

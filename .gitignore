@@ -37,3 +37,12 @@ knowledge/*.pdf
 knowledge/reference_books/
 static/*.backup*
 *.backup
+
+*_before_*.py
+static/*.before_*
+static/*_before_*.html
+app_before_*.py
+
+static/*.before-*
+static/*.before_*
+*_before_*.py
