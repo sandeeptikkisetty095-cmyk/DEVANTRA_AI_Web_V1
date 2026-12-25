@@ -5,7 +5,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Subject Library | DEVANTRA AI</title>
-<meta name="description" content="Explore completed ECE subjects with verified explanations, textbook references and educational videos.">
+<meta name="description" content="Explore ECE subjects, learning topics, textbook references and educational videos.">
 <meta name="theme-color" content="#061826">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -532,6 +532,201 @@ footer .wrap{
   *{transition:none!important}
   html{scroll-behavior:auto}
 }
+
+/* DEVANTRA KNOWLEDGE LIBRARY — WHITE THEME */
+:root{
+  --bg:#FFFFFF;
+  --surface:#FFFFFF;
+  --surface2:#F8FAFC;
+  --line:#E5E7EB;
+  --line2:#CBD5E1;
+  --text:#172033;
+  --muted:#64748B;
+  --dim:#8491A3;
+  --accent:#2563EB;
+  --accent2:#3B82F6;
+  --mist:#1D4ED8;
+  --warm:#2563EB;
+  --ink:#FFFFFF;
+}
+
+body{
+  background:#FFFFFF !important;
+  color:#172033 !important;
+}
+
+body:before{
+  display:none !important;
+}
+
+header.nav{
+  background:#FFFFFF !important;
+  border-bottom:1px solid #E5E7EB;
+  backdrop-filter:none;
+}
+
+.brand small{color:#2563EB}
+.brand svg{color:#2563EB}
+
+.links{color:#64748B}
+.links a:hover,.links a.on{
+  color:#1D4ED8;
+  border-color:#2563EB;
+}
+
+.btn.primary{
+  background:#2563EB;
+  color:#FFFFFF;
+  box-shadow:none;
+}
+.btn.primary:hover{background:#1D4ED8}
+.btn.ghost{
+  background:#FFFFFF;
+  color:#1D4ED8;
+  border:1px solid #CBD5E1;
+}
+.btn.ghost:hover{background:#F1F5F9}
+
+:focus-visible{
+  outline-color:#3B82F6;
+}
+
+.crumbs,.crumbs a{color:#64748B}
+.crumbs a:hover{color:#2563EB}
+
+.kicker{color:#2563EB}
+h1,h2,h3,h4{color:#172033}
+.sub{color:#64748B}
+
+.search{
+  background:#FFFFFF;
+  border-color:#CBD5E1;
+}
+.search svg{color:#64748B}
+.search input{color:#172033}
+.search input::placeholder{color:#94A3B8}
+.search:focus-within{
+  border-color:#3B82F6;
+  box-shadow:0 0 0 3px rgba(59,130,246,.10);
+}
+
+.chip{
+  color:#475569;
+  border-color:#CBD5E1;
+  background:#FFFFFF;
+}
+.chip.on{
+  background:#EFF6FF;
+  border-color:#93C5FD;
+  color:#1D4ED8;
+}
+
+.count,.reference-count{color:#64748B}
+
+.scard{
+  background:#FFFFFF;
+  border:1px solid #E5E7EB;
+  box-shadow:0 2px 8px rgba(15,23,42,.035);
+}
+.scard:hover{
+  background:#FFFFFF;
+  border-color:#93C5FD;
+  box-shadow:0 8px 24px rgba(15,23,42,.07);
+}
+.scard h3{color:#172033}
+.scard p{color:#64748B}
+.tag{
+  color:#64748B;
+  border-color:#E2E8F0;
+  background:#F8FAFC;
+}
+.tag.live{
+  color:#2563EB;
+  border-color:#BFDBFE;
+  background:#EFF6FF;
+}
+
+.tgroup h2,.reference-subject h2{
+  color:#172033;
+  border-color:#E5E7EB;
+}
+
+.trow{
+  background:#FFFFFF;
+  border-color:#E5E7EB;
+}
+.trow:hover{
+  background:#F8FAFC;
+  border-color:#93C5FD;
+}
+.trow b{color:#172033}
+.trow small{color:#64748B}
+.trow svg{color:#2563EB}
+
+.empty{
+  background:#F8FAFC;
+  border-color:#CBD5E1;
+}
+.empty h3{color:#172033}
+.empty p{color:#64748B}
+
+.article{color:#334155}
+.body{color:#334155}
+.body p.lead{color:#172033}
+
+.srcbox{
+  background:#F8FAFC;
+  border-left-color:#2563EB;
+  color:#475569;
+}
+.srcbox b{color:#172033}
+
+.reference-group h3{color:#334155}
+.reference-item{
+  background:#FFFFFF;
+  border-color:#E5E7EB;
+}
+.reference-item:hover{
+  background:#F8FAFC;
+  border-color:#93C5FD;
+}
+.reference-item b{color:#172033}
+.reference-book{color:#64748B}
+.reference-page{color:#2563EB}
+.reference-missing{color:#8491A3}
+
+.video-learning{
+  background:#FFFFFF;
+  border-color:#E5E7EB;
+}
+.video-section{border-color:#E5E7EB}
+.video-description{color:#64748B}
+.video-link{color:#2563EB}
+.video-link:hover{color:#1D4ED8}
+.video-coming{
+  color:#64748B;
+  border-color:#CBD5E1;
+  background:#F8FAFC;
+}
+
+.side .box{
+  background:#FFFFFF;
+  border-color:#E5E7EB;
+}
+.side h4{color:#2563EB}
+.rel a{color:#475569}
+.rel a:hover{color:#2563EB}
+.note,.state{color:#64748B}
+
+footer{
+  background:#FFFFFF;
+  border-color:#E5E7EB;
+  color:#64748B;
+}
+
+@media(max-width:560px){
+  .nav .wrap{height:auto;min-height:68px}
+}
 </style>
 </head>
 
@@ -567,7 +762,7 @@ footer .wrap{
 <footer>
   <div class="wrap">
     <span>&copy; <span id="yr">2026</span> DEVANTRA AI. Preview edition for ECE faculty.</span>
-    <span>Only verified records are shown.</span>
+    <span>Explore and learn engineering subjects.</span>
   </div>
 </footer>
 
@@ -713,7 +908,7 @@ function libraryView(){
       el('h1',{text:'Explore the foundations.'}),
       el('p',{
         class:'sub',
-        text:'Explore completed ECE subjects with verified explanations and textbook references.'
+        text:'Explore engineering subjects, topics and textbook references.'
       })
     ]);
 
@@ -760,9 +955,8 @@ function libraryView(){
           href:'/library?subject='+encodeURIComponent(s.name),
           'data-nav':'1'
         },[
-          el('span',{class:'tag live',text:'Available'}),
           el('h3',{text:s.name}),
-          el('p',{text:s.verified+' verified records'})
+          el('p',{text:'Explore topics and references'})
         ]);
 
         grid.appendChild(card);
@@ -818,7 +1012,7 @@ function referenceView(){
       }),
       el('p',{
         class:'sub',
-        text:'Explore textbook references topic-wise across completed ECE subjects. Find the reference book, chapter and page range used for each verified explanation.'
+        text:'Explore textbook references topic-wise across ECE subjects. Find the reference book, chapter and page range for each topic.'
       })
     ]);
 
@@ -1050,8 +1244,8 @@ function subjectView(name){
       el('p',{
         class:'sub',
         text:d.count
-          ?d.count+' verified records in '+d.topics.length+' topic areas. Open any topic to read the explanation with its textbook reference.'
-          :'Verified content for this subject is on its way.'
+          ?d.topics.length+' topic areas. Open any topic to read the explanation with its textbook reference.'
+          :'Content for this subject is being prepared.'
       })
     ];
 
@@ -1419,7 +1613,7 @@ function topicView(id){
 
     fail(
       e.status===404
-        ?'That topic was not found, or it is not verified yet.'
+        ?'That topic was not found.'
         :'Could not load this topic.'
     );
 
