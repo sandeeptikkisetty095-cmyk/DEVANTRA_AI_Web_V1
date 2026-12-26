@@ -34,6 +34,7 @@ PAGES = {
     "/chat": ("AI learning assistant | DEVANTRA AI", "", False, None),
     "/network": ("Teacher community | DEVANTRA AI", "", False, None),
     "/notes": ("Notes and PDF generator | DEVANTRA AI", "", False, None),
+    "/slides": ("Slides and presentations | DEVANTRA AI", "", False, None),
     "/visual": ("Visual learning studio | DEVANTRA AI", "", False, None),
     "/admin": ("Admin | DEVANTRA AI", "", False, None),
     "/login": ("Sign in | DEVANTRA AI", "", False, None),

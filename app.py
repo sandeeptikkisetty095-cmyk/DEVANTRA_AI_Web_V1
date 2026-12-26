@@ -17,6 +17,7 @@ from pydantic import BaseModel, Field
 from knowledge_engine import search_knowledge
 from images_api import router as images_router
 from notes_api import router as notes_router
+from slides_api import router as slides_router
 from video_api import router as video_router
 from library_api import router as library_router
 from ppt_api import router as ppt_router
@@ -562,11 +563,31 @@ def network_page():
 
 
 app.include_router(notes_router)
+app.include_router(slides_router)
+
+
+@app.get("/slides")
+def slides_page():
+    return FileResponse(Path(__file__).parent / "static" / "slides.html")
+
+
 
 
 @app.get("/notes")
 def notes_page():
     return FileResponse(Path(__file__).parent / "static" / "notes.html")
+
+@app.get("/ppt")
+def ppt_page():
+    return _page("ppt.html")
+
+@app.get("/files")
+def files_page():
+    return _page("files.html")
+
+@app.get("/saved-images")
+def saved_images_page():
+    return _page("saved_images.html")
 
 
 app.include_router(images_router)
@@ -929,3 +950,4 @@ clearly label it as additional explanation.
         "knowledge_used": bool(sources),
         "sources": sources
     }
+

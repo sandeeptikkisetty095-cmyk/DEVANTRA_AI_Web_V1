@@ -1,0 +1,319 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Saved Images | DEVANTRA AI</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--text:#061826;--muted:#3b627f;--dim:#6a8aa3;--line:rgba(28,78,117,.14);--steel:#1c4e75;--teal:#2fa0c6;--soft:#f7fbfe}
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:var(--text);font-family:Inter,Arial,sans-serif}
+.app{min-height:100vh}
+#side{position:fixed;inset:0 auto 0 0;width:260px;padding:25px 18px;background:#fff;border-right:1px solid var(--line);overflow:auto;z-index:5}
+.logo{display:flex;gap:11px;align-items:center;text-decoration:none;color:var(--text);margin:0 0 35px}
+.logo i{width:38px;height:38px;border-radius:12px;background:#e8f6fb;color:var(--steel);display:grid;place-items:center;font-size:25px;font-style:normal}
+.logo b{display:block;font-size:15px;letter-spacing:.5px}
+.logo small{display:block;color:var(--dim);font-size:10px;margin-top:4px}
+.grp{font-size:10px;font-weight:800;letter-spacing:1.4px;color:#91a8b9;margin:24px 10px 10px}
+.nav a{display:block;padding:11px 12px;margin:3px 0;border-radius:9px;text-decoration:none;color:var(--muted);font-size:13px;font-weight:500}
+.nav a:hover,.nav a.on{background:#edf7fb;color:var(--steel)}
+main{margin-left:260px;min-height:100vh}
+.top{height:72px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 38px}
+.top span{font-size:13px;color:var(--muted)}
+.top a{font-size:12px;text-decoration:none;color:var(--steel);font-weight:700}
+.page{max-width:1100px;margin:0 auto;padding:38px}
+h1{font-size:30px;letter-spacing:-1px;margin:0 0 9px}
+.lead{font-size:14px;color:var(--muted);line-height:1.7;margin:0 0 28px}
+.upload{border:1px solid var(--line);border-radius:15px;padding:22px;background:#fff;margin-bottom:32px}
+.upload h2,.sectionhead h2{font-size:16px;margin:0 0 7px}
+.upload p{font-size:12px;color:var(--muted);margin:0 0 18px}
+.uploadrow{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+input[type=file]{max-width:100%;font-size:12px;color:var(--muted)}
+.btn{border:0;border-radius:9px;background:var(--steel);color:white;padding:10px 16px;font-size:12px;font-weight:700;cursor:pointer}
+.btn:hover{background:#123d60}
+.btn:disabled{opacity:.55;cursor:not-allowed}
+.btn.ghost{background:#edf5f9;color:var(--steel)}
+.btn.danger{background:#fff0f0;color:#a43b3b}
+.note{font-size:11px;color:var(--dim);margin-top:12px}
+.sectionhead{display:flex;align-items:center;justify-content:space-between;margin-bottom:15px}
+.status{font-size:12px;color:var(--muted);margin:0 0 16px}
+.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:18px}
+.imagecard{border:1px solid var(--line);border-radius:13px;overflow:hidden;background:white;min-width:0}
+.preview{height:175px;background:var(--soft);display:grid;place-items:center;overflow:hidden}
+.preview img{width:100%;height:100%;object-fit:cover}
+.imageinfo{padding:12px}
+.filename{font-size:12px;font-weight:700;overflow-wrap:anywhere;margin-bottom:6px}
+.meta{font-size:10px;color:var(--dim);margin-bottom:12px}
+.actions{display:flex;gap:7px}
+.actions .btn{padding:8px 10px;flex:1}
+.empty{padding:38px 18px;text-align:center;border:1px dashed var(--line);border-radius:13px;color:var(--dim);font-size:13px;grid-column:1/-1}
+.toast{display:none;position:fixed;bottom:22px;right:22px;background:#123d60;color:#fff;padding:13px 18px;border-radius:10px;font-size:12px;z-index:20;max-width:calc(100vw - 40px)}
+#burger{display:none;border:0;background:#edf5f9;border-radius:8px;padding:8px 11px;color:var(--steel)}
+@media(max-width:850px){
+#side{transform:translateX(-100%);transition:transform .2s}
+#side.open{transform:translateX(0)}
+main{margin-left:0}
+#burger{display:block}
+.top{padding:0 18px}
+.page{padding:28px 18px}
+}
+</style>
+</head>
+<body>
+<div class="app">
+<aside id="side">
+<a class="logo" href="/">
+<i>◇</i>
+<span><b>DEVANTRA AI</b><small>One World, Unlimited Knowledge.</small></span>
+</a>
+<div class="grp">WORKSPACE</div>
+<nav class="nav">
+<a href="/">Overview</a>
+<a href="/chat">AI learning assistant</a>
+<a href="/library">Knowledge library</a>
+<a href="/syllabus">Syllabus explorer</a>
+<div class="grp">EXPLORE</div>
+<a href="/visual">Visual learning studio</a>
+<a href="/notes">Notes &amp; documents</a>
+<a href="/files">My Files</a>
+<a href="/saved-images" class="on">Saved Images</a>
+<a href="/network">Teacher community</a>
+</nav>
+</aside>
+
+<main>
+<header class="top">
+<div style="display:flex;align-items:center;gap:12px">
+<button id="burger" type="button">☰</button>
+<span>Saved Images</span>
+</div>
+<a href="/visual">Open Visual Learning Studio →</a>
+</header>
+
+<div class="page">
+<h1>Saved Images</h1>
+<p class="lead">Your private collection of teaching illustrations, diagrams and AI-generated images. Only your account can access these images.</p>
+
+<section class="upload">
+<h2>Upload an image</h2>
+<p>Add an image from your computer to your private collection.</p>
+<div class="uploadrow">
+<input id="pick" type="file" accept=".png,.jpg,.jpeg,.webp,image/png,image/jpeg,image/webp">
+<button class="btn" id="upload" type="button">Upload image</button>
+</div>
+<div class="note">Supported: PNG, JPG, JPEG and WEBP · Maximum size: 10 MB per image.</div>
+</section>
+
+<div class="sectionhead">
+<h2>Your image collection</h2>
+<button class="btn ghost" id="refresh" type="button">Refresh</button>
+</div>
+<div class="status" id="status">Connecting to your private image storage...</div>
+<div class="gallery" id="gallery">
+<div class="empty">Loading your images...</div>
+</div>
+</div>
+</main>
+</div>
+
+<div class="toast" id="toast"></div>
+<script src="/static/config.js"></script>
+<script src="/static/session.js"></script>
+<script>
+(async function(){
+"use strict";
+
+var $=function(id){return document.getElementById(id)};
+var A=window.DevantraAuth;
+var client=null,userId=null;
+var bucket="faculty-images",folder="";
+
+function say(message){$("status").textContent=message}
+function toast(message){
+ var el=$("toast");
+ el.textContent=message;
+ el.style.display="block";
+ setTimeout(function(){el.style.display="none"},3000);
+}
+function esc(value){
+ return String(value||"").replace(/[&<>"']/g,function(c){
+  return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];
+ });
+}
+function size(bytes){
+ if(!bytes)return "Size unavailable";
+ if(bytes<1024)return bytes+" B";
+ if(bytes<1048576)return (bytes/1024).toFixed(1)+" KB";
+ return (bytes/1048576).toFixed(2)+" MB";
+}
+function date(value){
+ if(!value)return "";
+ var d=new Date(value);
+ return isNaN(d)?"":d.toLocaleDateString();
+}
+function cleanName(name){
+ return name.replace(/[^a-zA-Z0-9._-]/g,"_").slice(0,110);
+}
+function originalName(name){
+ return name.replace(/^\d+_/,"");
+}
+function validImage(file){
+ var ext=(file.name.split(".").pop()||"").toLowerCase();
+ return ["png","jpg","jpeg","webp"].includes(ext);
+}
+
+$("burger").onclick=function(){
+ $("side").classList.toggle("open");
+};
+
+try{
+ if(!A||!A.ON){
+  throw new Error("Sign-in is required. Configure Supabase to use private image storage.");
+ }
+ await A.guard();
+
+ var state=await A.current();
+ if(!state||!state.session||!state.session.user){
+  throw new Error("Please sign in with your approved faculty account.");
+ }
+
+ userId=state.session.user.id;
+ client=await A.getClient();
+ folder=userId+"/images";
+
+ await loadImages();
+}catch(error){
+ say(error.message||"Unable to connect to private storage.");
+ $("gallery").innerHTML='<div class="empty">'+esc(error.message)+'</div>';
+}
+
+async function loadImages(){
+ if(!client)return;
+
+ say("Loading your saved images...");
+ $("gallery").innerHTML='<div class="empty">Loading images...</div>';
+
+ var result=await client.storage.from(bucket).list(folder,{
+  limit:100,
+  sortBy:{column:"created_at",order:"desc"}
+ });
+
+ if(result.error)throw result.error;
+
+ var images=(result.data||[]).filter(function(item){
+  return item.name&&item.name!==".emptyFolderPlaceholder"&&validImage({name:item.name});
+ });
+
+ if(!images.length){
+  $("gallery").innerHTML='<div class="empty">No saved images yet. Upload an image or save one from Visual Learning Studio.</div>';
+  say("Your private image storage is ready.");
+  return;
+ }
+
+ var cards=await Promise.all(images.map(async function(item){
+  var path=folder+"/"+item.name;
+  var signed=await client.storage.from(bucket).createSignedUrl(path,60);
+  var imageUrl=signed.error?"":signed.data.signedUrl;
+  var original=originalName(item.name);
+
+  return '<article class="imagecard">'+
+   '<div class="preview">'+
+   (imageUrl?'<img loading="lazy" src="'+esc(imageUrl)+'" alt="'+esc(original)+'">':'<span>Preview unavailable</span>')+
+   '</div>'+
+   '<div class="imageinfo">'+
+   '<div class="filename">'+esc(original)+'</div>'+
+   '<div class="meta">'+esc(size(item.metadata&&item.metadata.size))+' · '+esc(date(item.created_at))+'</div>'+
+   '<div class="actions">'+
+   '<button class="btn ghost" type="button" data-download="'+esc(path)+'">Download</button>'+
+   '<button class="btn danger" type="button" data-delete="'+esc(path)+'">Delete</button>'+
+   '</div></div></article>';
+ }));
+
+ $("gallery").innerHTML=cards.join("");
+ say(images.length+" image(s) in your private collection.");
+}
+
+$("upload").onclick=async function(){
+ if(!client||!userId){toast("Please sign in first.");return}
+
+ var file=$("pick").files[0];
+ if(!file){toast("Choose an image first.");return}
+ if(!validImage(file)){toast("Only PNG, JPG, JPEG and WEBP images are supported.");return}
+ if(file.size>10*1024*1024){toast("The image exceeds the 10 MB limit.");return}
+
+ var path=folder+"/"+Date.now()+"_"+cleanName(file.name);
+ $("upload").disabled=true;
+ $("upload").textContent="Uploading...";
+
+ try{
+  var result=await client.storage.from(bucket).upload(path,file,{
+   contentType:file.type,
+   upsert:false
+  });
+  if(result.error)throw result.error;
+
+  $("pick").value="";
+  toast("Image uploaded successfully.");
+  await loadImages();
+ }catch(error){
+  toast(error.message||"Image upload failed.");
+ }finally{
+  $("upload").disabled=false;
+  $("upload").textContent="Upload image";
+ }
+};
+
+$("refresh").onclick=async function(){
+ try{await loadImages()}
+ catch(error){toast(error.message||"Refresh failed.")}
+};
+
+$("gallery").onclick=async function(event){
+ var down=event.target.closest("[data-download]");
+ var del=event.target.closest("[data-delete]");
+
+ if(down){
+  try{
+   down.disabled=true;
+   var path=down.getAttribute("data-download");
+   var result=await client.storage.from(bucket).download(path);
+   if(result.error)throw result.error;
+
+   var url=URL.createObjectURL(result.data);
+   var a=document.createElement("a");
+   a.href=url;
+   a.download=originalName(path.split("/").pop());
+   document.body.appendChild(a);
+   a.click();
+   a.remove();
+   setTimeout(function(){URL.revokeObjectURL(url)},3000);
+  }catch(error){
+   toast(error.message||"Download failed.");
+  }finally{
+   down.disabled=false;
+  }
+ }
+
+ if(del){
+  var path=del.getAttribute("data-delete");
+  if(!confirm("Delete this image permanently?"))return;
+
+  try{
+   del.disabled=true;
+   var result=await client.storage.from(bucket).remove([path]);
+   if(result.error)throw result.error;
+   toast("Image deleted.");
+   await loadImages();
+  }catch(error){
+   toast(error.message||"Delete failed.");
+   del.disabled=false;
+  }
+ }
+};
+
+})();
+</script>
+</body>
+</html>

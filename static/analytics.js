@@ -23,7 +23,7 @@
 
   /* count feature use only (no question text is ever sent) */
   function trackApi() {
-    var map = { "/api/chat": "ask_question", "/api/video/ask": "video_question", "/api/notes/generate": "generate_notes", "/api/images/generate": "generate_image" };
+    var map = { "/api/chat": "ask_question", "/api/video/ask": "video_question", "/api/notes/generate": "generate_notes", "/api/slides/outline": "generate_slides", "/api/images/generate": "generate_image" };
     var orig = window.fetch; if (!orig || window.__gaFetch) return; window.__gaFetch = true;
     window.fetch = function (u) {
       try { var p = typeof u === "string" ? u : (u && u.url) || ""; p = p.split("?")[0].replace(/^https?:\/\/[^/]+/, ""); if (map[p]) track(map[p]); } catch (e) {}

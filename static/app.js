@@ -6,6 +6,43 @@ const intro = document.getElementById("intro");
 const sendButton = document.getElementById("sendButton");
 const statusBox = document.querySelector(".status");
 const statusText = document.getElementById("statusText");
+// DEVANTRA sidebar toggle
+const appShell = document.querySelector(".app-shell");
+const sidebarToggle = document.getElementById("sidebarToggle");
+const sidebarBackdrop = document.getElementById("sidebarBackdrop");
+const mobileSidebarQuery = window.matchMedia("(max-width: 900px)");
+
+function setSidebarOpen(open) {
+  if (!appShell) return;
+
+  appShell.classList.toggle("sidebar-open", mobileSidebarQuery.matches && open);
+  appShell.classList.toggle("sidebar-collapsed", !mobileSidebarQuery.matches && !open);
+
+  if (sidebarToggle) {
+    sidebarToggle.setAttribute("aria-expanded", String(open));
+    sidebarToggle.setAttribute("aria-label", open ? "Close sidebar" : "Open sidebar");
+  }
+}
+
+function toggleSidebar() {
+  const isOpen = mobileSidebarQuery.matches
+    ? appShell?.classList.contains("sidebar-open")
+    : !appShell?.classList.contains("sidebar-collapsed");
+
+  setSidebarOpen(!isOpen);
+}
+
+sidebarToggle?.addEventListener("click", toggleSidebar);
+sidebarBackdrop?.addEventListener("click", () => setSidebarOpen(false));
+
+document.addEventListener("keydown", event => {
+  if (event.key === "Escape") setSidebarOpen(false);
+});
+
+mobileSidebarQuery.addEventListener("change", () => setSidebarOpen(!mobileSidebarQuery.matches));
+
+setSidebarOpen(!mobileSidebarQuery.matches);
+
 
 const history = [];
 window.devantraHistory = history;
@@ -121,19 +158,16 @@ window.renderMarkdown = renderMarkdown;
 function addMessage(role, content) {
   chat.classList.add("active");
   intro.style.display = "none";
+  document.querySelector(".assistant-main")?.classList.add("chat-started");
 
   const row = document.createElement("div");
   row.className = `message ${role}`;
-
-  const avatar = document.createElement("div");
-  avatar.className = "avatar";
-  avatar.textContent = role === "assistant" ? "D" : "You";
 
   const bubble = document.createElement("div");
   bubble.className = "bubble";
   bubble.textContent = content;
 
-  row.append(avatar, bubble);
+  row.append(bubble);
 
   chat.appendChild(row);
 
@@ -143,6 +177,104 @@ function addMessage(role, content) {
   });
 
   return bubble;
+}
+
+
+/* =========================================
+   ACTIONS UNDER COMPLETED AI ANSWERS
+========================================= */
+
+function addAnswerToolbar(bubble, answer) {
+  const row = bubble.closest(".message");
+  if (!row || row.querySelector(".answer-toolbar")) return;
+
+  const bar = document.createElement("div");
+  bar.className = "answer-toolbar";
+
+  const icons = {
+    copy: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg>',
+    like: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 10v11H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3Z"/><path d="M7 10 12 3a2 2 0 0 1 2 2v5h5a2 2 0 0 1 2 2l-2 7a2 2 0 0 1-2 2H7"/></svg>',
+    share: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.7 10.7 6.6-4.4M8.7 13.3l6.6 4.4"/></svg>'
+  };
+
+  function makeButton(name, icon) {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "answer-action";
+    button.title = name;
+    button.setAttribute("aria-label", name);
+    button.innerHTML = icon;
+    bar.appendChild(button);
+    return button;
+  }
+
+  async function copyAnswer() {
+    try {
+      if (navigator.clipboard && window.isSecureContext) {
+        await navigator.clipboard.writeText(answer);
+      } else {
+        const field = document.createElement("textarea");
+        field.value = answer;
+        field.style.position = "fixed";
+        field.style.opacity = "0";
+        document.body.appendChild(field);
+        field.select();
+        const copied = document.execCommand("copy");
+        field.remove();
+        if (!copied) throw new Error("Copy was not successful.");
+      }
+      return true;
+    } catch (error) {
+      console.error("DEVANTRA copy error:", error);
+      return false;
+    }
+  }
+
+  const copyButton = makeButton("Copy", icons.copy);
+  copyButton.addEventListener("click", async () => {
+    const copied = await copyAnswer();
+    copyButton.title = copied ? "Copied" : "Copy failed";
+    copyButton.setAttribute("aria-label", copyButton.title);
+  });
+
+  const likeButton = makeButton("Like", icons.like);
+  likeButton.setAttribute("aria-pressed", "false");
+  likeButton.addEventListener("click", () => {
+    const liked = likeButton.getAttribute("aria-pressed") !== "true";
+    likeButton.setAttribute("aria-pressed", String(liked));
+    likeButton.classList.toggle("is-active", liked);
+    likeButton.title = liked ? "Liked" : "Like";
+    likeButton.setAttribute("aria-label", likeButton.title);
+  });
+
+  const shareButton = makeButton("Share", icons.share);
+  shareButton.addEventListener("click", async () => {
+    if (navigator.share) {
+      try {
+        await navigator.share({
+          title: "DEVANTRA AI answer",
+          text: answer
+        });
+        shareButton.title = "Shared";
+        return;
+      } catch (error) {
+        if (error.name === "AbortError") return;
+      }
+    }
+
+    const copied = await copyAnswer();
+    shareButton.title = copied ? "Copied to share" : "Share failed";
+  });
+
+  const readButton = bubble.__devantraReadButton;
+  if (readButton) bar.appendChild(readButton);
+
+  row.appendChild(bar);
+
+  if (readButton && readButton.dataset.autoRead === "true") {
+    readButton.dataset.autoRead = "false";
+    readButton.click();
+  }
 }
 
 
@@ -258,6 +390,8 @@ async function sendMessage(text) {
     // Render mathematical equations
     await renderMath(thinking);
 
+    addAnswerToolbar(thinking, answer);
+
     history.push({
       role: "assistant",
       content: answer
@@ -352,6 +486,10 @@ checkHealth();
     sendMessage(q.trim());
   }
 })();
+
+
+
+
 
 
 

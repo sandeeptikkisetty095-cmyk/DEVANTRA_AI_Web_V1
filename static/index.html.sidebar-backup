@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DEVANTRA AI</title>
+
+  <link rel="stylesheet" href="/static/style.css">
+  <link rel="stylesheet" href="/static/assistant-redesign.css">
+
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['\\(', '\\)']],
+        displayMath: [['\\[', '\\]']]
+      }
+    };
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+</head>
+
+<body>
+  <main class="app-shell">
+  <aside class="assistant-sidebar">
+    <div class="sidebar-brand">D <span>DEVANTRA AI</span></div>
+    <button class="sidebar-new-chat" type="button" onclick="window.location.href='/chat'">+ New Chat</button>
+    <div class="sidebar-section-title">Recent Chats</div>
+    <div class="sidebar-recent-list" id="recentChatList">
+      <p>Your recent conversations will appear here.</p>
+    </div>
+  </aside>
+  <div class="assistant-main">
+
+    <header class="assistant-topbar">
+      <div class="assistant-brand">
+        <div class="assistant-brand-mark">D</div>
+        <span>DEVANTRA AI</span>
+      </div>
+
+      <div class="status">
+        <span class="status-dot"></span>
+        <span id="statusText">Checking AI...</span>
+      </div>
+    </header>
+
+    <section class="intro assistant-intro" id="intro">
+
+      <div class="assistant-center">
+        <div class="assistant-kicker">A CLEARER WAY TO LEARN</div>
+        <h1>What are you exploring?</h1>
+        <p>Ask a question. Explore an idea. Build your understanding.</p>
+      </div>
+
+    </section>
+
+    <section class="chat" id="chat" aria-live="polite"></section>
+
+    <form class="composer" id="chatForm">
+      <textarea
+        id="messageInput"
+        rows="1"
+        maxlength="8000"
+        placeholder="Ask DEVANTRA AI anything..."
+        aria-label="Your question"
+      ></textarea>
+
+      <button class="send-button" id="sendButton" type="submit" aria-label="Send message">
+        ➤
+      </button>
+
+      <div class="composer-note">
+        AI can make mistakes. Verify important academic information.
+      </div>
+    </form>
+
+  </div>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/marked@18.4.2/lib/marked.umd.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/dompurify@3.5.1/dist/purify.min.js"></script>
+
+  <script src="/static/config.js"></script>
+  <script src="/static/session.js"></script>
+  <script src="/static/chatgate.js"></script>
+  <script src="/static/app.js"></script>
+  <script src="/static/recent-chats.js"></script>
+  <script src="/static/voice.js"></script>
+  <script src="/static/video.js"></script>
+  <script src="/static/plus.js"></script>
+  <script src="/static/ask_teacher.js"></script>
+  <script src="/static/analytics.js"></script>
+</body>
+</html>
+
+
+
+
+

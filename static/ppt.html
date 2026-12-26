@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PPT Generator | DEVANTRA AI</title>
+<meta name="robots" content="noindex">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff;--bg2:#f5fafd;--line:rgba(28,78,117,.12);--line2:rgba(28,78,117,.24);--text:#061826;--muted:#3b627f;--dim:#6a8aa3;--teal:#2fa0c6;--steel:#1c4e75;--mist:#e3f3fa;--ok:#1f8f5f;--sans:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#fff;color:var(--text);font:15px/1.55 var(--sans);-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}button,input,select{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none}
+:focus-visible{outline:2px solid var(--teal);outline-offset:2px;border-radius:8px}
+.app{display:grid;grid-template-columns:280px 1fr;min-height:100vh}
+aside{position:sticky;top:0;height:100vh;overflow:auto;border-right:1px solid var(--line);padding:18px 14px;display:flex;flex-direction:column;background:#fff}
+.logo{display:flex;gap:12px;align-items:center;padding:4px 8px 16px}
+.logo i{width:44px;height:44px;border-radius:13px;background:linear-gradient(135deg,#1c4e75,#2fa0c6);display:grid;place-items:center}
+.logo i svg{width:22px;height:22px;stroke:#fff}
+.logo b{display:block;letter-spacing:.14em;font-size:15px}.logo b sup{font-size:9px;color:var(--teal)}
+.logo small{display:block;font-size:11.5px;color:var(--dim)}
+.grp{font-size:10.5px;letter-spacing:.14em;color:var(--dim);padding:14px 10px 6px;font-weight:600}
+.nav a,.nav span{display:flex;align-items:center;gap:12px;padding:9px 10px;border-radius:10px;color:var(--muted);font-weight:500;font-size:14.5px}
+.nav a:hover{background:var(--bg2);color:var(--text)}.nav .on{background:var(--mist);color:var(--steel);font-weight:600}
+.nav span{opacity:.6}.nav svg{width:19px;height:19px;flex:none;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.nav em{margin-left:auto;font-style:normal;font-size:10px;letter-spacing:.05em;text-transform:uppercase;color:var(--dim);border:1px solid var(--line2);border-radius:99px;padding:1px 7px}
+.spacer{flex:1}.foot{font-size:12px;color:var(--dim);padding:12px 10px 0;border-top:1px solid var(--line);margin-top:10px}
+main{min-width:0;display:flex;flex-direction:column;min-height:100vh}
+.top{height:74px;flex:none;display:flex;align-items:center;justify-content:space-between;padding:0 28px;border-bottom:1px solid var(--line);background:#fff}
+.crumb{color:var(--dim);font-size:14px}.crumb b{color:var(--text);font-weight:600;margin-left:6px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:11px 18px;border-radius:12px;font-weight:600;font-size:14px;background:var(--steel);color:#fff;transition:.2s}
+.btn:hover{background:#163f5f}.btn.ghost{background:#fff;color:var(--text);border:1px solid var(--line2)}
+.btn.ghost:hover{background:var(--bg2)}.btn[disabled]{opacity:.55;cursor:not-allowed}
+.burger{display:none;width:40px;height:40px;border:1px solid var(--line2);border-radius:10px;background:#fff;align-items:center;justify-content:center;font-size:20px;margin-right:12px}
+.page{flex:1;padding:38px 34px 70px;max-width:1100px;width:100%;margin:0 auto}
+.eyebrow{font-size:11px;letter-spacing:.16em;color:var(--teal);font-weight:700}
+h1{font-size:30px;letter-spacing:-.035em;margin:7px 0}
+.lead{color:var(--muted);max-width:720px;font-size:14.5px}
+.card{margin-top:28px;border:1px solid var(--line);border-radius:18px;padding:25px;background:linear-gradient(180deg,#f7fbfe,#fff);max-width:900px}
+.card h2{font-size:18px;margin-bottom:5px}.sub{font-size:13px;color:var(--dim);margin-bottom:20px}
+.grid{display:grid;grid-template-columns:2fr 1.2fr 1fr;gap:16px}
+.field label{display:block;font-size:13px;font-weight:600;margin-bottom:6px}
+.field input,.field select{width:100%;border:1px solid var(--line2);border-radius:11px;padding:12px;background:#fff;min-width:0}
+.options{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:18px}
+.slide-options{display:flex;gap:8px;flex-wrap:wrap}
+.slide-options button{padding:9px 17px;border:1px solid var(--line2);border-radius:10px;background:#fff;color:var(--muted);font-size:13px}
+.slide-options button.on{background:var(--steel);color:#fff;border-color:var(--steel)}
+.hint{font-size:12.5px;color:var(--dim);margin-top:8px}
+.generate{margin-top:24px;width:100%;min-height:48px}
+.notice{font-size:12px;color:var(--dim);margin-top:12px;text-align:center}
+.progress{margin-top:20px;padding:17px;border:1px solid var(--line);border-radius:13px;background:#fff;color:var(--muted);font-size:14px}
+.progress[hidden]{display:none}
+.spinner{display:inline-block;width:16px;height:16px;border:2px solid var(--line2);border-top-color:var(--teal);border-radius:50%;animation:spin .8s linear infinite;vertical-align:middle;margin-right:9px}
+@keyframes spin{to{transform:rotate(360deg)}}
+.result{margin-top:24px;max-width:900px;border:1px solid var(--line);border-radius:16px;padding:20px;background:#fff}
+.result[hidden]{display:none}
+.result h2{font-size:18px;margin-bottom:7px}.result p{font-size:14px;color:var(--muted)}
+.result .btn{margin-top:16px}
+.error{color:#b3261e!important}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--text);color:#fff;padding:10px 18px;border-radius:12px;font-size:14px;z-index:60;display:none}
+@media(max-width:900px){
+.app{grid-template-columns:1fr}
+aside{position:fixed;left:0;top:0;z-index:40;width:290px;transform:translateX(-100%);transition:.25s;box-shadow:0 0 60px rgba(6,24,38,.25)}
+aside.open{transform:none}.burger{display:flex}.top{padding:0 14px}
+.page{padding:26px 16px 50px}.grid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:560px){.grid,.options{grid-template-columns:1fr}.card{padding:18px}h1{font-size:25px}.top .btn{padding:9px 12px;font-size:12px}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside id="side">
+<a class="logo" href="/">
+<i><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linejoin="round"><path d="M12 4 20 19H4L12 4Z"/><circle cx="12" cy="14" r="1.6" fill="#fff"/></svg></i>
+<span><b>DEVANTRA<sup> AI</sup></b><small>One World, Unlimited Knowledge.</small></span>
+</a>
+<div class="nav" id="nav"></div>
+<div class="spacer"></div>
+<div class="foot">Be kind. Share what you know.</div>
+</aside>
+<main>
+<div class="top">
+<div style="display:flex;align-items:center">
+<button class="burger" id="burger" aria-label="Menu">&#9776;</button>
+<div class="crumb">DEVANTRA AI &nbsp;&rsaquo;<b>PPT Generator</b></div>
+</div>
+<a class="btn" href="/chat">Ask DEVANTRA</a>
+</div>
+<div class="page">
+<div class="eyebrow">FACULTY PRESENTATION STUDIO</div>
+<h1>Create a classroom-ready presentation.</h1>
+<p class="lead">Generate editable PowerPoint slides for engineering lectures. Use verified DEVANTRA knowledge records where available, and review the final presentation before teaching.</p>
+
+<section class="card">
+<h2>Presentation details</h2>
+<p class="sub">Choose your topic and presentation preferences.</p>
+<form id="pptForm">
+<div class="grid">
+<div class="field">
+<label for="topic">Presentation topic</label>
+<input id="topic" maxlength="200" minlength="3" placeholder="e.g. 8085 Microprocessor Architecture" required>
+</div>
+<div class="field">
+<label for="subject">Subject</label>
+<select id="subject">
+<option>Electronics and Communication Engineering</option>
+<option>Digital Electronics</option>
+<option>Microprocessors</option>
+<option>Microcontrollers</option>
+<option>Electronic Devices and Circuits</option>
+<option>Network Analysis</option>
+<option>Signals and Systems</option>
+<option>Analog Communications</option>
+<option>Digital Communications</option>
+<option>Embedded Systems</option>
+<option>VLSI Design</option>
+<option>Digital Signal Processing</option>
+<option>Control Systems</option>
+<option>Computer Architecture and Organization</option>
+</select>
+</div>
+<div class="field">
+<label for="level">Academic level</label>
+<select id="level"><option>B.Tech</option><option>Diploma</option></select>
+</div>
+</div>
+<div class="options">
+<div class="field">
+<label for="detail">Presentation detail</label>
+<select id="detail">
+<option>Brief</option><option selected>Standard</option><option>Detailed</option>
+</select>
+<p class="hint">Controls the depth of explanations and examples.</p>
+</div>
+<div class="field">
+<label>Number of slides</label>
+<div class="slide-options" id="slideOptions">
+<button type="button" data-count="5">5</button>
+<button type="button" data-count="10" class="on">10</button>
+<button type="button" data-count="15">15</button>
+<button type="button" data-count="20">20</button>
+</div>
+<p class="hint">Includes title and references slides.</p>
+</div>
+</div>
+<button class="btn generate" id="generate" type="submit">Generate PowerPoint</button>
+<p class="notice">AI-generated content may require faculty review. Verify formulas, diagrams and technical details before classroom use.</p>
+</form>
+<div class="progress" id="progress" hidden><span class="spinner"></span>DEVANTRA AI is preparing your presentation. Please wait...</div>
+</section>
+
+<section class="result" id="result" hidden>
+<h2 id="resultTitle">Your presentation is ready</h2>
+<p id="resultMessage">Your editable PowerPoint file has been downloaded.</p>
+<button class="btn" id="downloadAgain" type="button">Download PowerPoint again</button>
+</section>
+</div>
+</main>
+</div>
+<div class="toast" id="toast"></div>
+<script src="/static/config.js"></script>
+<script src="/static/session.js"></script>
+<script>
+(async function(){
+"use strict";
+var $=function(id){return document.getElementById(id)};
+var A=window.DevantraAuth;
+if(A&&A.ON){await A.guard()}
+var IC={
+ov:'<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>',
+ai:'<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/>',
+bk:'<path d="M5 4h10a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h10"/>',
+cp:'<circle cx="12" cy="12" r="9"/><path d="m15 9-2 5-5 1 2-5z"/>',
+tc:'<path d="M20 12a8 8 0 1 1-3-6.2L20 4v5h-5"/>',
+nd:'<path d="M7 3h7l4 4v14H7z"/><path d="M14 3v5h4"/>',
+vs:'<rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2"/><path d="m21 16-5-4-8 7"/>',
+ppt:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M8 15V9h3a2 2 0 0 1 0 4H8m8 2V9m-2 0h4"/>'
+};
+function svg(k){return '<svg viewBox="0 0 24 24">'+IC[k]+'</svg>'}
+var NAV=[["WORKSPACE"],["ov","Overview","/"],["ai","AI learning assistant","/chat"],["bk","Knowledge library","/library"],["cp","Syllabus explorer","/syllabus"],["EXPLORE"],["vs","Visual learning studio","/visual"],["nd","Notes & documents","/notes"],["ppt","PPT Generator","/ppt",1],["tc","Teacher community","/network"]];
+$("nav").innerHTML=NAV.map(function(n){
+if(n.length===1)return '<div class="grp">'+n[0]+'</div>';
+return '<a href="'+n[2]+'"'+(n[3]?' class="on"':'')+'>'+svg(n[0])+n[1]+'</a>';
+}).join("");
+$("burger").onclick=function(){$("side").classList.toggle("open")};
+
+var toastTimer;
+function toast(message){
+var el=$("toast");el.textContent=message;el.style.display="block";
+clearTimeout(toastTimer);toastTimer=setTimeout(function(){el.style.display="none"},3500);
+}
+var slideCount=10;
+$("slideOptions").onclick=function(e){
+var b=e.target.closest("[data-count]");if(!b)return;
+slideCount=Number(b.getAttribute("data-count"));
+Array.prototype.forEach.call($("slideOptions").querySelectorAll("button"),function(x){x.classList.toggle("on",x===b)});
+};
+
+var lastBlob=null,lastFilename="DEVANTRA_Presentation.pptx";
+function download(blob,filename){
+var url=URL.createObjectURL(blob);
+var a=document.createElement("a");a.href=url;a.download=filename;
+document.body.appendChild(a);a.click();a.remove();
+setTimeout(function(){URL.revokeObjectURL(url)},30000);
+}
+$("downloadAgain").onclick=function(){if(lastBlob)download(lastBlob,lastFilename)};
+
+$("pptForm").addEventListener("submit",async function(e){
+e.preventDefault();
+var topic=$("topic").value.trim();
+if(topic.length<3){toast("Please enter a topic with at least 3 characters.");return}
+var button=$("generate"),progress=$("progress"),result=$("result");
+button.disabled=true;progress.hidden=false;result.hidden=true;
+var headers={"Content-Type":"application/json"};
+try{
+var token=A&&A.ON?await A.token():"";
+if(token)headers.Authorization="Bearer "+token;
+var response=await fetch("/api/ppt/generate",{
+method:"POST",headers:headers,
+body:JSON.stringify({
+topic:topic,
+subject:$("subject").value,
+level:$("level").value,
+detail:$("detail").value,
+slide_count:slideCount
+})
+});
+if(!response.ok){
+var message="Could not generate the presentation.";
+try{var data=await response.json();message=data.detail||message}catch(ignore){}
+throw new Error(message);
+}
+var blob=await response.blob();
+if(!blob.size)throw new Error("The generated PowerPoint file is empty.");
+var disposition=response.headers.get("Content-Disposition")||"";
+var match=disposition.match(/filename="?([^";]+)"?/i);
+lastFilename=match?match[1]:"DEVANTRA_Presentation.pptx";
+if(!lastFilename.toLowerCase().endsWith(".pptx"))lastFilename+=".pptx";
+lastBlob=blob;
+download(lastBlob,lastFilename);
+$("resultTitle").textContent="Your presentation is ready";
+$("resultMessage").textContent=lastFilename+" has been downloaded. You can open and edit it in Microsoft PowerPoint or compatible presentation software.";
+result.hidden=false;
+toast("PowerPoint downloaded successfully.");
+}catch(err){
+$("result").hidden=false;
+$("resultTitle").textContent="Presentation could not be generated";
+$("resultMessage").textContent=err.message||"Please try again.";
+$("resultMessage").className="error";
+$("downloadAgain").hidden=true;
+toast(err.message||"Something went wrong.");
+}finally{
+progress.hidden=true;button.disabled=false;
+}
+});
+})();
+</script>
+</body>
+</html>

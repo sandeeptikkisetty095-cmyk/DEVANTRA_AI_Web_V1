@@ -1,0 +1,382 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Slides and presentations | DEVANTRA AI</title>
+<meta name="robots" content="noindex">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+
+:root{--bg:#fff;--bg2:#f5fafd;--line:rgba(28,78,117,.12);--line2:rgba(28,78,117,.24);--text:#061826;--muted:#3b627f;--dim:#6a8aa3;--teal:#2fa0c6;--teal2:#1c88ad;--steel:#1c4e75;--mist:#e3f3fa;--ok:#1f8f5f;--sans:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+body{background:var(--bg);color:var(--text);font:15px/1.55 var(--sans);-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none}
+:focus-visible{outline:2px solid var(--teal);outline-offset:2px;border-radius:8px}
+.app{display:grid;grid-template-columns:280px 1fr;min-height:100vh}
+aside{position:sticky;top:0;height:100vh;overflow:auto;border-right:1px solid var(--line);padding:18px 14px;display:flex;flex-direction:column;background:#fff}
+.logo{display:flex;gap:12px;align-items:center;padding:4px 8px 16px}
+.logo i{width:44px;height:44px;border-radius:13px;background:linear-gradient(135deg,#1c4e75,#2fa0c6);display:grid;place-items:center}
+.logo i svg{width:22px;height:22px;stroke:#fff}
+.logo b{display:block;letter-spacing:.14em;font-size:15px}.logo b sup{font-size:9px;color:var(--teal)}.logo small{display:block;font-size:11.5px;color:var(--dim)}
+.grp{font-size:10.5px;letter-spacing:.14em;color:var(--dim);padding:14px 10px 6px;font-weight:600}
+.nav a,.nav span{display:flex;align-items:center;gap:12px;padding:9px 10px;border-radius:10px;color:var(--muted);font-weight:500;font-size:14.5px}
+.nav a:hover{background:var(--bg2);color:var(--text)}.nav .on{background:var(--mist);color:var(--steel);font-weight:600}
+.nav span{opacity:.6}.nav svg{width:19px;height:19px;flex:none;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.nav em{margin-left:auto;font-style:normal;font-size:10px;letter-spacing:.05em;text-transform:uppercase;color:var(--dim);border:1px solid var(--line2);border-radius:99px;padding:1px 7px}
+.spacer{flex:1}.foot{font-size:12px;color:var(--dim);padding:12px 10px 0;border-top:1px solid var(--line);margin-top:10px}
+main{min-width:0;display:flex;flex-direction:column;height:100vh}
+.top{height:74px;flex:none;display:flex;align-items:center;justify-content:space-between;padding:0 28px;border-bottom:1px solid var(--line);background:#fff}
+.crumb{color:var(--dim);font-size:14px}.crumb b{color:var(--text);font-weight:600;margin-left:6px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border-radius:12px;font-weight:600;font-size:14px;background:var(--steel);color:#fff;transition:.2s}.btn:hover{background:#163f5f}
+.btn.sm{padding:7px 14px;font-size:13px}.btn.ghost{background:#fff;color:var(--text);border:1px solid var(--line2)}.btn.ghost:hover{background:var(--bg2)}.btn.ok{background:var(--ok)}.btn[disabled]{opacity:.55;cursor:default}
+.burger{display:none;width:40px;height:40px;border:1px solid var(--line2);border-radius:10px;background:#fff;align-items:center;justify-content:center;font-size:20px;margin-right:12px}
+.cols{flex:1;min-height:0;display:grid;grid-template-columns:380px 1fr}
+.left{border-right:1px solid var(--line);display:flex;flex-direction:column;min-height:0}
+.tabs{display:flex;gap:6px;padding:14px 16px 8px;flex-wrap:wrap}
+.tabs button{padding:7px 14px;border-radius:99px;border:1px solid var(--line2);font-size:13px;color:var(--muted);background:#fff}.tabs .on{background:var(--steel);border-color:var(--steel);color:#fff}
+.tools{padding:0 16px 8px;display:flex;justify-content:space-between;gap:8px;align-items:center;font-size:13px;color:var(--dim)}
+.tools label{display:flex;gap:6px;align-items:center;cursor:pointer}
+.list{flex:1;overflow:auto;padding:4px 12px 16px}
+.item{display:block;width:100%;text-align:left;border:1px solid var(--line);border-radius:14px;padding:13px 14px;margin-bottom:10px;background:#fff;transition:.15s}
+.item:hover{border-color:var(--line2);box-shadow:0 8px 20px rgba(28,78,117,.08)}.item.on{border-color:var(--teal);background:var(--mist)}
+.item b{display:block;font-size:14.5px;line-height:1.35;margin:4px 0 2px}.item small{color:var(--dim)}
+.tag{display:inline-block;font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;padding:2px 9px;border-radius:99px;border:1px solid var(--line2);color:var(--dim);margin-right:6px}
+.tag.ok{color:var(--ok);border-color:rgba(31,143,95,.35);background:rgba(31,143,95,.07)}.tag.sub{color:var(--steel);background:var(--mist);border-color:transparent}
+.right{display:flex;flex-direction:column;min-height:0;min-width:0}
+.empty{margin:auto;text-align:center;color:var(--dim);max-width:340px;padding:20px}.empty b{display:block;color:var(--text);font-size:17px;margin-bottom:6px}
+.dh{padding:18px 26px 12px;border-bottom:1px solid var(--line)}.dh h2{font-size:19px;line-height:1.3;margin:6px 0}
+.dh p{color:var(--muted);font-size:14px;white-space:pre-wrap}.dh details{margin-top:8px;font-size:13.5px}.dh summary{cursor:pointer;color:var(--teal2);font-weight:600}
+.dh details div{margin-top:6px;padding:10px 12px;background:var(--bg2);border-radius:10px;white-space:pre-wrap;max-height:220px;overflow:auto;color:var(--muted)}
+.acts{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap;align-items:center}
+.msgs{flex:1;overflow:auto;padding:18px 26px;display:flex;flex-direction:column;gap:10px;background:var(--bg2)}
+.m{max-width:76%;padding:9px 13px;border-radius:14px;background:#fff;border:1px solid var(--line);white-space:pre-wrap;overflow-wrap:anywhere;font-size:14.5px}
+.m.me{align-self:flex-end;background:var(--steel);color:#fff;border-color:var(--steel)}
+.m small{display:block;font-size:11px;opacity:.65;margin-top:3px}.m a.file{display:flex;gap:8px;align-items:center;font-weight:600;text-decoration:underline}
+.sys{align-self:center;font-size:12.5px;color:var(--dim)}
+.send{flex:none;display:flex;gap:8px;padding:12px 18px;border-top:1px solid var(--line);align-items:flex-end;background:#fff}
+.send textarea{flex:1;border:1px solid var(--line2);border-radius:14px;padding:11px 14px;resize:none;max-height:120px;outline:0}
+.send .clip{width:44px;height:44px;border:1px solid var(--line2);border-radius:12px;font-size:19px}
+.back{display:none}
+dialog{border:0;border-radius:20px;padding:0;max-width:520px;width:calc(100% - 32px);box-shadow:0 30px 80px rgba(6,24,38,.3)}dialog::backdrop{background:rgba(6,24,38,.45)}
+.fm{padding:24px}.fm h3{font-size:20px;margin-bottom:4px}.fm p{color:var(--muted);font-size:14px;margin-bottom:14px}
+.fm label{display:block;font-size:13px;font-weight:600;margin:10px 0 4px}.fm input,.fm select,.fm textarea{width:100%;border:1px solid var(--line2);border-radius:12px;padding:10px 12px;background:#fff}
+.fm textarea{min-height:90px;resize:vertical}.fm .row{display:flex;gap:8px;justify-content:flex-end;margin-top:16px}.err{color:#b3261e;font-size:13px;margin-top:8px;min-height:18px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--text);color:#fff;padding:10px 18px;border-radius:12px;font-size:14px;z-index:60;display:none}
+@media(max-width:900px){.app{grid-template-columns:1fr}aside{position:fixed;left:0;top:0;z-index:40;width:290px;transform:translateX(-100%);transition:.25s;box-shadow:0 0 60px rgba(6,24,38,.25)}aside.open{transform:none}.burger{display:flex}.top{padding:0 14px}
+.cols{grid-template-columns:1fr}.right{display:none}.cols.detail .left{display:none}.cols.detail .right{display:flex}.back{display:inline-flex;margin-bottom:6px;color:var(--teal2);font-weight:600;font-size:14px}.m{max-width:90%}}
+
+
+.page{flex:1;overflow:auto;padding:26px 32px 60px}
+.card{border:1px solid var(--line);border-radius:18px;padding:22px;background:linear-gradient(180deg,#f7fbfe,#fff);max-width:980px}
+.card h1{font-size:26px;letter-spacing:-.02em}.card p.lead{color:var(--muted);margin:4px 0 16px}
+.g{display:grid;grid-template-columns:2.2fr 1.4fr 1fr 1fr;gap:12px}.g label,.lab{display:block;font-size:13px;font-weight:600;margin-bottom:4px}
+.g input,.g select,.pf input,.pf select,.pf textarea{width:100%;border:1px solid var(--line2);border-radius:12px;padding:11px 12px;background:#fff}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0 2px}.chips button{padding:6px 13px;border-radius:99px;border:1px solid var(--line2);font-size:13px;color:var(--muted);background:#fff}.chips button:hover{background:var(--mist);color:var(--steel)}
+.themes{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0 4px}
+.tm{width:86px;border:2px solid transparent;border-radius:12px;padding:3px;background:#fff;text-align:center;font-size:11.5px;color:var(--muted)}.tm.on{border-color:var(--teal);color:var(--text);font-weight:600}
+.tm .sw{display:block;aspect-ratio:16/9;border-radius:8px;border:1px solid var(--line2);position:relative;overflow:hidden;margin-bottom:3px}
+.tm .sw i{position:absolute;left:0;top:0;width:34%;height:100%}.tm .sw b{position:absolute;left:40%;top:30%;width:48%;height:9%;border-radius:2px}.tm .sw u{position:absolute;left:40%;top:52%;width:36%;height:7%;border-radius:2px;opacity:.7}
+.row2{display:flex;gap:10px;align-items:center;margin-top:16px;flex-wrap:wrap}.hint{font-size:13px;color:var(--dim)}.err{color:#b3261e;font-size:13px;min-height:18px;margin-top:8px}
+.busy{display:none;align-items:center;gap:10px;color:var(--muted);font-size:14px;margin-top:12px}.busy.on{display:flex}
+.spin{width:18px;height:18px;border:3px solid var(--mist);border-top-color:var(--teal);border-radius:50%;animation:sp 1s linear infinite}@keyframes sp{to{transform:rotate(360deg)}}
+
+/* ---------- slide (all sizes are in cqw so one slide scales everywhere) ---------- */
+.sl{position:relative;width:100%;aspect-ratio:16/9;container-type:inline-size;background:var(--bg);color:var(--ink);overflow:hidden;font-family:Calibri,Carlito,'Inter',Arial,sans-serif;text-align:left}
+.sl *{box-sizing:border-box}
+.sl .bar{position:absolute;left:0;top:0;right:0;height:1.05cqw;background:var(--accent)}
+.sl h2{position:absolute;left:5.2cqw;top:3.1cqw;right:5cqw;margin:0;font-size:3.12cqw;line-height:1.18;color:var(--head);font-weight:700;outline:0}
+.sl .ul{position:absolute;left:5.6cqw;top:10.6cqw;width:6.75cqw;height:.45cqw;background:var(--accent)}
+.sl ul{position:absolute;left:5.2cqw;top:13.1cqw;width:89cqw;list-style:none;margin:0;padding:0;outline:0;font-size:2.4cqw;line-height:1.25}
+.sl ul.half{width:49.5cqw}
+.sl li{position:relative;padding-left:3cqw;margin:0 0 .75em;outline:0;min-height:1em}
+.sl li::before{content:"";position:absolute;left:.4cqw;top:.5em;width:.8cqw;height:.8cqw;border-radius:50%;background:var(--accent)}
+.sl .pic{position:absolute;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.sl .pic.card{left:57cqw;top:13.1cqw;width:37.5cqw;height:35.2cqw;background:#fff;border:.1cqw solid #d5dce4;border-radius:1.2cqw;padding:1cqw;max-width:none}
+.sl .pic.full{left:9cqw;top:12.8cqw;width:82cqw;height:36.7cqw}
+.sl .pic svg,.sl .pic img{width:100%;height:100%;max-width:none!important;object-fit:contain;background:#fff}
+.sl .ft{position:absolute;left:5.2cqw;top:52.4cqw;font-size:.9cqw;color:var(--muted)}
+.sl .cap{position:absolute;left:0;right:0;bottom:1cqw;text-align:center;font-size:.8cqw;color:var(--muted)}
+.sl.title{background:var(--tbg);color:var(--tink)}
+.sl.title .eb{position:absolute;left:6.4cqw;top:9.7cqw;font-size:1.67cqw;font-weight:700;color:var(--accent);letter-spacing:.02em}
+.sl.title .tb{position:absolute;left:6.8cqw;top:15cqw;width:8.25cqw;height:.7cqw;background:var(--accent)}
+.sl.title h1{position:absolute;left:6.4cqw;top:17.2cqw;width:86cqw;margin:0;font-weight:700;line-height:1.2;color:var(--tink);outline:0}
+.sl.title .sub{position:absolute;left:6.75cqw;width:82cqw;margin:0;font-size:2.08cqw;color:var(--tsub);line-height:1.3;outline:0}
+.sl.title .au{position:absolute;left:6.75cqw;top:47.6cqw;font-size:1.56cqw;color:var(--tsub);outline:0}
+[contenteditable]:hover{box-shadow:0 0 0 .2cqw rgba(47,160,198,.35);border-radius:.4cqw}[contenteditable]:focus{box-shadow:0 0 0 .25cqw var(--teal);border-radius:.4cqw}
+[contenteditable]:empty::after{content:attr(data-ph);opacity:.45}
+
+/* ---------- studio ---------- */
+#studio{display:none;flex:1;min-height:0;grid-template-columns:176px minmax(0,1fr) 300px}
+#studio.on{display:grid}
+.rail{border-right:1px solid var(--line);overflow:auto;padding:12px 10px;background:#fff;display:flex;flex-direction:column;gap:10px}
+.th{position:relative;border:2px solid transparent;border-radius:10px;padding:2px;cursor:pointer}.th.on{border-color:var(--teal)}.th.over{border-color:var(--steel);border-style:dashed}
+.th .sl{pointer-events:none;border:1px solid var(--line2);border-radius:6px}.th .n{position:absolute;left:-1px;top:-1px;background:var(--steel);color:#fff;font-size:10.5px;font-weight:700;border-radius:8px 0 8px 0;padding:1px 7px;z-index:2}
+.add{border:2px dashed var(--line2);border-radius:10px;padding:10px;color:var(--steel);font-weight:600;font-size:13px;text-align:center;background:#fff}.add:hover{background:var(--mist)}
+.stage{overflow:auto;background:#eaf0f5;padding:22px 24px 40px;display:flex;flex-direction:column;align-items:center;gap:12px;min-width:0}
+.stage .wrap{width:min(100%,1000px)}.stage .sl{box-shadow:0 14px 40px rgba(6,24,38,.18);border-radius:6px}
+.stage .tip{font-size:12.5px;color:var(--dim)}
+.panel{border-left:1px solid var(--line);overflow:auto;padding:16px 16px 40px;background:#fff}
+.panel h4{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);margin:18px 0 8px}.panel h4:first-child{margin-top:2px}
+.seg{display:flex;gap:6px}.seg button{flex:1;padding:8px 6px;border:1px solid var(--line2);border-radius:10px;font-size:12.5px;background:#fff;color:var(--muted)}.seg .on{background:var(--steel);border-color:var(--steel);color:#fff}.seg button[disabled]{opacity:.4;cursor:default}
+.pf select,.pf textarea{margin-top:6px;padding:9px 10px;font-size:13.5px}.pf textarea{min-height:110px;resize:vertical}
+.mini{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.mini button,.mini label{padding:7px 12px;border-radius:10px;border:1px solid var(--line2);font-size:12.5px;background:#fff;cursor:pointer;color:var(--text)}.mini button:hover,.mini label:hover{background:var(--bg2)}.mini .dng{color:#b3261e}
+.sug{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}.sug button{padding:5px 11px;border-radius:99px;background:var(--mist);color:var(--steel);font-size:12.5px;font-weight:600}
+.top .t{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.ttl{border:1px solid transparent;border-radius:10px;padding:8px 10px;font-weight:600;font-size:15px;min-width:180px;max-width:360px;background:transparent}.ttl:hover,.ttl:focus{border-color:var(--line2);background:#fff;outline:0}
+#present{position:fixed;inset:0;background:#000;z-index:100;display:none;align-items:center;justify-content:center;flex-direction:column}#present.on{display:flex}
+#present .box{width:min(100vw,177.78vh)}#present .ctl{position:absolute;bottom:10px;left:0;right:0;text-align:center;color:#9bb;font-size:13px}
+#present .x{position:absolute;right:14px;top:10px;color:#fff;font-size:26px;opacity:.7}
+#printArea{display:none}
+@media(max-width:1100px){#studio{grid-template-columns:150px minmax(0,1fr)}.panel{grid-column:1/-1;border-left:0;border-top:1px solid var(--line)}}
+@media(max-width:900px){.top{height:auto!important;min-height:64px;flex-wrap:wrap;padding:8px 14px!important;gap:8px}.top .t{width:100%;flex-wrap:nowrap;overflow-x:auto}.top .t .btn{white-space:nowrap;flex:none}.page{padding:18px 14px 50px}.g{grid-template-columns:1fr 1fr}#studio.on{display:flex;flex-direction:column}.rail{flex-direction:row;border-right:0;border-bottom:1px solid var(--line);overflow-x:auto;order:1}.rail .th{width:130px;flex:none}.rail .add{flex:none;width:96px}.stage{order:2;padding:14px}.panel{order:3}.ttl{min-width:0;max-width:150px}}
+@media print{
+ @page{size:13.333in 7.5in;margin:0}
+ html,body{background:#fff;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ body.printing .app,body.printing .toast,body.printing #present{display:none!important}
+ body.printing #printArea{display:block}
+ #printArea .ps{width:13.333in;height:7.5in;page-break-after:always;break-after:page;overflow:hidden}#printArea .ps:last-child{page-break-after:auto;break-after:auto}
+ #printArea .ps .sl{width:13.333in;height:7.5in}
+}
+</style></head><body>
+<div class="app">
+<aside id="side"><a class="logo" href="/"><i><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linejoin="round"><path d="M12 4 20 19H4L12 4Z"/><circle cx="12" cy="14" r="1.6" fill="#fff"/></svg></i><span><b>DEVANTRA<sup> AI</sup></b><small>One World, Unlimited Knowledge.</small></span></a>
+<div class="nav" id="nav"></div><div class="spacer"></div><div class="foot">Be kind. Share what you know.</div></aside>
+<main>
+<div class="top"><div style="display:flex;align-items:center;gap:6px;min-width:0"><button class="burger" id="burger" aria-label="Menu">&#9776;</button><div class="crumb" id="crumb">DEVANTRA AI &nbsp;&rsaquo;<b>Slides &amp; presentations</b></div><input class="ttl" id="deckTitle" maxlength="140" aria-label="Presentation title" hidden></div>
+<div class="t" id="topBtns" hidden><button class="btn ghost sm" id="bPresent" type="button">Present</button><button class="btn ghost sm" id="bPdf" type="button">PDF</button><button class="btn sm" id="bPptx" type="button">Download PowerPoint</button><button class="btn ghost sm" id="bNew" type="button">New</button></div></div>
+
+<div class="page" id="home">
+<div class="card"><h1>Slides and presentations</h1><p class="lead">Type a topic. DEVANTRA AI writes the slides, adds circuit diagrams where it has them, and you edit everything like in Canva before downloading a PowerPoint.</p>
+<form id="f"><div class="g"><div><label for="topic">Topic</label><input id="topic" maxlength="300" placeholder="e.g. Common emitter amplifier, Nyquist sampling theorem" required></div>
+<div><label for="subject">Subject (optional)</label><select id="subject"></select></div>
+<div><label for="level">Level</label><select id="level"><option>B.Tech</option><option>Diploma</option></select></div>
+<div><label for="count">Slides</label><select id="count"><option>6</option><option>8</option><option selected>10</option><option>12</option><option>15</option><option>20</option></select></div></div>
+<div class="chips" id="eg"></div>
+<div style="font-size:13px;font-weight:600;margin-top:14px">Look</div><div class="themes" id="themes"></div>
+<div class="row2"><button class="btn" id="go" type="submit">Create presentation</button><button class="btn ghost" id="blank" type="button">Start blank</button><button class="btn ghost" id="cont" type="button" hidden></button><span class="hint">AI can make mistakes. Check facts before class.</span></div>
+<div class="busy" id="busy"><span class="spin"></span><span>Writing your slides. This takes 15 to 40 seconds...</span></div><div class="err" id="err"></div></form></div>
+</div>
+
+<div id="studio">
+<div class="rail" id="rail"></div>
+<div class="stage" id="stage"><div class="wrap" id="canvas"></div><div class="tip">Click any text on the slide to edit it. Press Enter for a new bullet.</div></div>
+<div class="panel pf" id="panel">
+<h4>Look</h4><div class="themes" id="themes2" style="margin:0"></div>
+<h4>Layout</h4><div class="seg" id="layouts"><button data-l="bullets">Text</button><button data-l="split">Text + picture</button><button data-l="image">Picture</button></div>
+<h4>Picture</h4><div class="sug" id="sug"></div>
+<select id="dia" aria-label="Insert a circuit diagram"></select>
+<div class="mini"><label for="up">Upload image</label><button id="aiimg" type="button">AI concept image</button><button id="noimg" class="dng" type="button">Remove</button></div><input type="file" id="up" accept="image/png,image/jpeg,image/webp" hidden>
+<div class="hint" id="imgnote" style="margin-top:8px"></div>
+<h4>Speaker notes</h4><textarea id="notes" placeholder="What you will say on this slide (saved in the PowerPoint notes)"></textarea>
+<h4>This slide</h4><div class="mini"><button id="mup" type="button">Move up</button><button id="mdn" type="button">Move down</button><button id="dup" type="button">Duplicate</button><button id="del" class="dng" type="button">Delete</button></div>
+</div></div>
+</main></div>
+<div id="present"><button class="x" id="px" aria-label="Close">&times;</button><div class="box" id="pbox"></div><div class="ctl" id="pctl"></div></div>
+<div id="printArea"></div><div class="toast" id="toast"></div>
+<script src="/static/config.js"></script><script src="/static/session.js"></script>
+<script src="/static/circuits.js"></script>
+<script type="module">
+(async function(){
+var $=function(i){return document.getElementById(i)};
+function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+var IC={ov:'<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>',ai:'<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/>',bk:'<path d="M5 4h10a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h10"/>',cp:'<circle cx="12" cy="12" r="9"/><path d="m15 9-2 5-5 1 2-5z"/>',tc:'<path d="M20 12a8 8 0 1 1-3-6.2L20 4v5h-5"/>',nd:'<path d="M7 3h7l4 4v14H7z"/><path d="M14 3v5h4"/>',sl:'<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/>',vs:'<rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="m4 17 5-4 4 3 3-2 4 3"/>',x:'<circle cx="12" cy="12" r="8"/>'};
+function svg(k){return '<svg viewBox="0 0 24 24">'+IC[k]+'</svg>'}
+var NAV=[["WORKSPACE"],["ov","Overview","/"],["ai","AI learning assistant","/chat"],["bk","Knowledge library","/library"],["cp","Syllabus explorer","/syllabus"],["EXPLORE"],["vs","Visual learning studio","/visual"],["nd","Notes & documents","/notes"],["sl","Slides & presentations","/slides",1],["tc","Teacher community","/network"],["x","Research assistant"]];
+$("nav").innerHTML=NAV.map(function(n){if(n.length===1)return '<div class="grp">'+n[0]+'</div>';
+  if(n[2])return '<a href="'+n[2]+'"'+(n[3]?' class="on"':'')+'>'+svg(n[0])+n[1]+'</a>';return '<span>'+svg(n[0])+n[1]+'<em>Soon</em></span>'}).join("");
+$("burger").onclick=function(){$("side").classList.toggle("open")};
+function toast(t){var e=$("toast");e.textContent=t;e.style.display="block";clearTimeout(toast.t);toast.t=setTimeout(function(){e.style.display="none"},3600)}
+
+var A=window.DevantraAuth; if(A&&A.ON){await A.guard()}
+var D=window.DevantraDiagrams;
+var SUBJECTS=["Electronic Devices and Circuits","Digital Electronics","Network Analysis","Signals and Systems","Analog Communications","Digital Communications","Analog Circuits","Microprocessors","Microcontrollers","Embedded Systems","VLSI Design","Digital Signal Processing","Control Systems","Electromagnetic Theory","Antennas and Wave Propagation","Linear IC Applications"];
+$("subject").innerHTML='<option value="">Any</option>'+SUBJECTS.map(function(s){return '<option>'+esc(s)+'</option>'}).join("");
+
+/* ---------- themes (the same colours go to the PowerPoint file) ---------- */
+var THEMES={
+ navy:{name:"DEVANTRA",bg:"F8FAFC",ink:"1F2937",head:"1C4E75",accent:"2FA0C6",muted:"6B7280",titleBg:"061826",titleInk:"FFFFFF",titleSub:"BDE5FF"},
+ ocean:{name:"Ocean",bg:"FFFFFF",ink:"0F2A3D",head:"1C88AD",accent:"58C9F3",muted:"6A8AA3",titleBg:"1C4E75",titleInk:"FFFFFF",titleSub:"BDE5FF"},
+ midnight:{name:"Midnight",bg:"0B1220",ink:"E5E7EB",head:"58C9F3",accent:"58C9F3",muted:"94A3B8",titleBg:"020617",titleInk:"FFFFFF",titleSub:"BDE5FF"},
+ paper:{name:"Paper",bg:"FBF6EC",ink:"3B2F2F",head:"9A3412",accent:"EA580C",muted:"8A7A6A",titleBg:"3B2F2F",titleInk:"FFF7ED",titleSub:"FDBA74"},
+ forest:{name:"Forest",bg:"F3F8F4",ink:"14301F",head:"166534",accent:"22A05B",muted:"5E7F6A",titleBg:"0F2E1B",titleInk:"FFFFFF",titleSub:"BBF7D0"},
+ mono:{name:"Mono",bg:"FFFFFF",ink:"111827",head:"111827",accent:"111827",muted:"6B7280",titleBg:"111827",titleInk:"FFFFFF",titleSub:"D1D5DB"}};
+var EXAMPLES=["Common emitter amplifier","Nyquist sampling theorem","CMOS inverter","Op-amp applications","8051 timers","Flip-flops and latches"];
+
+var deck=null, themeKey="navy", sel=0, pickTheme="navy";
+function T(){return THEMES[themeKey]||THEMES.navy}
+function vars(t){return '--bg:#'+t.bg+';--ink:#'+t.ink+';--head:#'+t.head+';--accent:#'+t.accent+';--muted:#'+t.muted+';--tbg:#'+t.titleBg+';--tink:#'+t.titleInk+';--tsub:#'+t.titleSub}
+
+/* ---------- fitting (same rule as the PowerPoint builder) ---------- */
+function fitSize(items,w){var S=[30,28,26,24,22,20,18,16,14];for(var k=0;k<S.length;k++){var s=S[k],per=Math.max(12,Math.floor(w*72/(s*0.5))),lines=0;
+  items.forEach(function(t){lines+=Math.max(1,Math.ceil(t.length/per))});if(lines*s*1.2/72+items.length*s*0.55/72<=4.9)return s}return 13}
+function cq(pt){return (pt*0.10417).toFixed(3)+"cqw"}
+function titleLines(t,size){return Math.min(3,Math.max(1,Math.ceil(t.length/Math.floor(11.5*72/(size*0.52)))))}
+
+/* ---------- pictures ---------- */
+function picHTML(im){if(!im)return "";
+  if(im.type==="svg"&&D){var s=D.svg(im.id)||"";return s.replace(/max-width:\d+px;?/,"max-width:none;")}
+  if(im.src)return '<img alt="" src="'+esc(im.src)+'">';return ""}
+
+/* ---------- one slide as HTML (thumbnails, editor, present, print) ---------- */
+function slideHTML(i,edit){
+  var t=T(),st='style="'+vars(t)+'"',ce=edit?' contenteditable="true" spellcheck="true"':'';
+  if(i===0){
+    var tt=deck.title||"",size=tt.length<=70?44:34,ln=titleLines(tt,size),subTop=((2.55+ln*size*1.2/72)*7.5).toFixed(2);
+    return '<div class="sl title" '+st+'><div class="eb">DEVANTRA AI</div><div class="tb"></div>'+
+      '<h1 data-f="title" data-ph="Presentation title"'+ce+' style="font-size:'+cq(size)+'">'+esc(tt)+'</h1>'+
+      '<p class="sub" data-f="subtitle" data-ph="Subtitle"'+ce+' style="top:'+subTop+'cqw">'+esc(deck.subtitle)+'</p>'+
+      '<div class="au" data-f="author" data-ph="Your name, college"'+ce+'>'+esc(deck.author)+'</div></div>';
+  }
+  var s=deck.slides[i-1],items=s.bullets.filter(function(b){return b&&b.trim()}),im=s.image,
+      full=im&&(s.layout==="image"||!items.length),split=im&&!full;
+  var w=split?6.6:11.9,fs=fitSize(items.length?items:["x"],w);
+  var h='<div class="sl" '+st+'><div class="bar"></div><h2 data-f="stitle" data-ph="Slide title"'+ce+'>'+esc(s.title)+'</h2><div class="ul"></div>';
+  if(!full)h+='<ul data-f="bullets" class="'+(split?"half":"")+'" data-w="'+w+'"'+ce+' style="font-size:'+cq(fs)+'">'+
+      (items.length||edit?(items.length?items:[""]).map(function(b){return '<li>'+esc(b)+'</li>'}).join(""):"")+'</ul>';
+  if(full)h+='<div class="pic full">'+picHTML(im)+'</div>';
+  if(split)h+='<div class="pic card">'+picHTML(im)+'</div>';
+  return h+'<div class="ft">DEVANTRA AI &nbsp;|&nbsp; '+(i+1)+'</div></div>';
+}
+function count(){return deck.slides.length+1}
+
+/* ---------- rendering ---------- */
+function renderRail(){
+  var h="";for(var i=0;i<count();i++)h+='<div class="th'+(i===sel?" on":"")+'" data-i="'+i+'"'+(i>0?' draggable="true"':'')+'><span class="n">'+(i+1)+'</span>'+slideHTML(i,false)+'</div>';
+  $("rail").innerHTML=h+'<button class="add" id="addb" type="button">+ Add slide</button>';
+  $("addb").onclick=function(){addSlide()};
+}
+function renderCanvas(){$("canvas").innerHTML=slideHTML(sel,true);bindEdit()}
+function renderPanel(){
+  var s=sel>0?deck.slides[sel-1]:null;
+  $("panel").querySelectorAll(".th2").forEach(function(e){e.classList.toggle("on",e.dataset.k===themeKey)});
+  var on=function(sec,v){$(sec).hidden=!v};
+  ["layouts","sug","dia","imgnote","notes","mup","mdn","dup","del"].forEach(function(id){var e=$(id);if(e)e.style.display=s?"":"none"});
+  document.querySelectorAll(".panel h4").forEach(function(h,k){if(k>0)h.style.display=s?"":"none"});
+  document.querySelector(".panel .mini").style.display=s?"":"none";
+  document.querySelectorAll(".panel .mini").forEach(function(m){m.style.display=s?"":"none"});
+  if(!s)return;
+  $("layouts").querySelectorAll("button").forEach(function(b){b.classList.toggle("on",b.dataset.l===s.layout);b.disabled=(b.dataset.l!=="bullets"&&!s.image)});
+  $("notes").value=s.notes||"";
+  $("dia").value=s.image&&s.image.type==="svg"?s.image.id:"";
+  $("imgnote").textContent=s.image?(s.image.type==="svg"?"Diagram: "+((D.get(s.image.id)||{}).title||""):"Picture added"):"No picture on this slide.";
+  var q=(s.title+" "+s.bullets.join(" ")),hits=D?D.find(q,3):[];
+  $("sug").innerHTML=hits.map(function(id){return '<button type="button" data-d="'+id+'">+ '+esc((D.get(id)||{}).title||id)+'</button>'}).join("");
+  $("sug").querySelectorAll("button").forEach(function(b){b.onclick=function(){setDiagram(b.dataset.d)}});
+}
+function renderAll(){renderRail();renderCanvas();renderPanel();save()}
+function refreshThumb(){var th=$("rail").querySelector('.th[data-i="'+sel+'"]');if(th)th.innerHTML='<span class="n">'+(sel+1)+'</span>'+slideHTML(sel,false)}
+
+/* ---------- editing ---------- */
+function plain(e){return e.innerText.replace(/\u00a0/g," ").replace(/\n+/g," ").trim()}
+function bindEdit(){
+  var c=$("canvas");
+  c.querySelectorAll("[contenteditable]").forEach(function(el){
+    el.addEventListener("paste",function(e){e.preventDefault();var t=(e.clipboardData||window.clipboardData).getData("text/plain");document.execCommand("insertText",false,t.replace(/\r?\n+/g," "))});
+    el.addEventListener("keydown",function(e){if(e.key==="Enter"&&el.dataset.f!=="bullets"){e.preventDefault();el.blur()}});
+    el.addEventListener("input",function(){
+      var f=el.dataset.f;
+      if(f==="title")deck.title=plain(el);else if(f==="subtitle")deck.subtitle=plain(el);else if(f==="author")deck.author=plain(el);
+      else if(f==="stitle")deck.slides[sel-1].title=plain(el);
+      else if(f==="bullets"){deck.slides[sel-1].bullets=[].slice.call(el.children).map(plain).filter(Boolean);
+        el.style.fontSize=cq(fitSize(deck.slides[sel-1].bullets.length?deck.slides[sel-1].bullets:["x"],+el.dataset.w))}
+      if(f==="title")$("deckTitle").value=deck.title;
+      refreshThumb();save();
+    });
+  });
+}
+function cur(){return sel>0?deck.slides[sel-1]:null}
+function select(i){sel=Math.max(0,Math.min(count()-1,i));renderAll()}
+function addSlide(){var n={title:"New slide",bullets:["Click to edit"],notes:"",layout:"bullets",image:null};deck.slides.splice(sel,0,n);sel=sel+1;renderAll();
+  setTimeout(function(){var h=$("canvas").querySelector("h2");if(h){h.focus();document.getSelection().selectAllChildren(h)}},50)}
+function move(d){if(sel<1)return;var j=sel-1+d;if(j<0||j>=deck.slides.length)return;var s=deck.slides.splice(sel-1,1)[0];deck.slides.splice(j,0,s);sel=j+1;renderAll()}
+$("mup").onclick=function(){move(-1)};$("mdn").onclick=function(){move(1)};
+$("dup").onclick=function(){var s=cur();if(!s)return;deck.slides.splice(sel,0,JSON.parse(JSON.stringify(s)));sel++;renderAll()};
+$("del").onclick=function(){if(!cur())return;if(deck.slides.length<2){toast("A presentation needs at least one slide.");return}deck.slides.splice(sel-1,1);sel=Math.min(sel,count()-1);renderAll()};
+$("notes").oninput=function(){var s=cur();if(s){s.notes=$("notes").value;save()}};
+$("layouts").onclick=function(e){var b=e.target.closest("button");if(!b||b.disabled)return;var s=cur();if(s){s.layout=b.dataset.l;renderAll()}};
+$("rail").onclick=function(e){var t=e.target.closest(".th");if(t)select(+t.dataset.i)};
+var dragFrom=null;
+$("rail").addEventListener("dragstart",function(e){var t=e.target.closest(".th");if(!t)return;dragFrom=+t.dataset.i;e.dataTransfer.effectAllowed="move";try{e.dataTransfer.setData("text/plain",String(dragFrom))}catch(x){}});
+$("rail").addEventListener("dragover",function(e){var t=e.target.closest(".th");if(t&&+t.dataset.i>0&&dragFrom!=null){e.preventDefault();[].forEach.call($("rail").querySelectorAll(".over"),function(x){x.classList.remove("over")});t.classList.add("over")}});
+$("rail").addEventListener("drop",function(e){var t=e.target.closest(".th");if(!t||dragFrom==null)return;e.preventDefault();var to=+t.dataset.i;if(to>0&&to!==dragFrom){var s=deck.slides.splice(dragFrom-1,1)[0];deck.slides.splice(to-1,0,s);sel=to}dragFrom=null;renderAll()});
+$("rail").addEventListener("dragend",function(){dragFrom=null;[].forEach.call($("rail").querySelectorAll(".over"),function(x){x.classList.remove("over")})});
+
+/* ---------- pictures ---------- */
+function setImage(im){var s=cur();if(!s)return;s.image=im;s.layout=im?((s.bullets.length)?"split":"image"):"bullets";renderAll()}
+function setDiagram(id){setImage({type:"svg",id:id})}
+$("dia").innerHTML='<option value="">Insert a circuit or block diagram...</option>'+(D?D.list.map(function(d){return '<option value="'+d.id+'">'+esc(d.title)+'</option>'}).join(""):"");
+$("dia").onchange=function(){if($("dia").value)setDiagram($("dia").value)};
+$("noimg").onclick=function(){setImage(null)};
+function loadImg(src){return new Promise(function(res,rej){var i=new Image();i.onload=function(){res(i)};i.onerror=function(){rej(new Error("image"))};i.src=src})}
+async function shrink(src,max){var i=await loadImg(src),r=Math.min(1,max/Math.max(i.naturalWidth,i.naturalHeight)),c=document.createElement("canvas");
+  c.width=Math.round(i.naturalWidth*r);c.height=Math.round(i.naturalHeight*r);var x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,c.width,c.height);x.drawImage(i,0,0,c.width,c.height);return c.toDataURL("image/jpeg",.88)}
+$("up").onchange=async function(){var f=$("up").files[0];$("up").value="";if(!f)return;if(f.size>12e6){toast("That image is too large (limit 12 MB).");return}
+  try{var src=await new Promise(function(res,rej){var r=new FileReader();r.onload=function(){res(r.result)};r.onerror=rej;r.readAsDataURL(f)});setImage({type:"img",src:await shrink(src,1600)})}catch(e){toast("Could not read that image.")}};
+$("aiimg").onclick=async function(){var s=cur();if(!s)return;var b=$("aiimg");b.disabled=true;b.textContent="Drawing...";
+  try{var r=await fetch("/api/images/generate",{method:"POST",headers:await hdr(),body:JSON.stringify({topic:s.title+" ("+(deck.title||"")+")",style:"illustration"})});var j=await r.json().catch(function(){return{}});
+    if(!r.ok)throw new Error(j.detail||"Could not make the image.");setImage({type:"img",src:await shrink(j.image,1600)});toast("Concept image added. Check it is correct before class.")}
+  catch(e){toast(e.message)}finally{b.disabled=false;b.textContent="AI concept image"}};
+async function pngOf(im){
+  if(im.type==="svg"){var s=(D.svg(im.id)||""),m=s.match(/viewBox="0 0 (\d+(?:\.\d+)?) (\d+(?:\.\d+)?)"/),w=m?+m[1]:460,h=m?+m[2]:270,W=1600,H=Math.round(W*h/w);
+    s=s.replace(/style="[^"]*"/,"").replace("<svg ",'<svg width="'+W+'" height="'+H+'" ');
+    var i=await loadImg("data:image/svg+xml;charset=utf-8,"+encodeURIComponent(s)),c=document.createElement("canvas");c.width=W;c.height=H;var x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,W,H);x.drawImage(i,0,0,W,H);return c.toDataURL("image/png")}
+  return shrink(im.src,1600)}
+
+/* ---------- save / load in this browser ---------- */
+function save(){try{localStorage.setItem("devantra_deck",JSON.stringify({deck:deck,theme:themeKey}))}catch(e){}}
+function loadSaved(){try{var j=JSON.parse(localStorage.getItem("devantra_deck")||"null");return j&&j.deck&&j.deck.slides?j:null}catch(e){return null}}
+
+/* ---------- theme pickers ---------- */
+function themeBtns(cls){return Object.keys(THEMES).map(function(k){var t=THEMES[k];return '<button type="button" class="tm '+cls+'" data-k="'+k+'"><span class="sw" style="background:#'+t.bg+'"><i style="background:#'+t.titleBg+'"></i><b style="background:#'+t.head+'"></b><u style="background:#'+t.accent+'"></u></span>'+t.name+'</button>'}).join("")}
+$("themes").innerHTML=themeBtns("th1");$("themes2").innerHTML=themeBtns("th2").replace(/tm th2/g,"tm th2");
+function markThemes(){document.querySelectorAll(".th1").forEach(function(e){e.classList.toggle("on",e.dataset.k===pickTheme)});document.querySelectorAll(".th2").forEach(function(e){e.classList.toggle("on",e.dataset.k===themeKey)})}
+$("themes").onclick=function(e){var b=e.target.closest(".tm");if(b){pickTheme=b.dataset.k;markThemes()}};
+$("themes2").onclick=function(e){var b=e.target.closest(".tm");if(b){themeKey=b.dataset.k;renderAll();markThemes()}};
+markThemes();
+$("eg").innerHTML=EXAMPLES.map(function(x){return '<button type="button">'+esc(x)+'</button>'}).join("");
+$("eg").onclick=function(e){var b=e.target.closest("button");if(b){$("topic").value=b.textContent;$("topic").focus()}};
+
+/* ---------- create ---------- */
+async function hdr(){var h={"Content-Type":"application/json"};try{var t=A&&A.ON?await A.token():"";if(t)h.Authorization="Bearer "+t}catch(x){}return h}
+function openStudio(){$("home").style.display="none";$("studio").classList.add("on");$("topBtns").hidden=false;$("deckTitle").hidden=false;$("crumb").style.display="none";$("deckTitle").value=deck.title||"";sel=0;renderAll();markThemes()}
+function autoDiagrams(){if(!D)return;var n=0;deck.slides.forEach(function(s){if(n>=4||s.image)return;var h=D.find(s.title,1);if(h&&h.length){s.image={type:"svg",id:h[0]};s.layout=s.bullets.length?"split":"image";n++}})}
+$("f").onsubmit=async function(ev){ev.preventDefault();var topic=$("topic").value.trim();if(topic.length<3)return;
+  $("err").textContent="";$("go").disabled=true;$("busy").classList.add("on");themeKey=pickTheme;
+  try{var r=await fetch("/api/slides/outline",{method:"POST",headers:await hdr(),body:JSON.stringify({topic:topic,subject:$("subject").value,level:$("level").value,count:+$("count").value})});
+    var j=await r.json().catch(function(){return{}});if(!r.ok)throw new Error(typeof j.detail==="string"?j.detail:"Could not create the presentation.");
+    deck=j.deck;deck.author=deck.author||"";autoDiagrams();openStudio();toast(j.used_library?"Built with your verified library. Review each slide before class.":"Review every slide before class. AI can make mistakes.")}
+  catch(e){$("err").textContent=e.message||"Something went wrong. Please try again."}finally{$("go").disabled=false;$("busy").classList.remove("on")}};
+$("blank").onclick=function(){themeKey=pickTheme;deck={title:"Untitled presentation",subtitle:"",author:"",slides:[{title:"First slide",bullets:["Click to edit"],notes:"",layout:"bullets",image:null}]};openStudio()};
+var saved=loadSaved();if(saved){$("cont").hidden=false;$("cont").textContent="Continue: "+(saved.deck.title||"last presentation").slice(0,40);$("cont").onclick=function(){deck=saved.deck;themeKey=THEMES[saved.theme]?saved.theme:"navy";openStudio()}}
+$("bNew").onclick=function(){if(confirm("Start a new presentation? Your current one stays saved in this browser until you create another.")){save();location.href="/slides"}};
+$("deckTitle").oninput=function(){deck.title=$("deckTitle").value;var h=$("canvas").querySelector('[data-f="title"]');if(h&&sel===0)h.textContent=deck.title;refreshThumb();save()};
+
+/* ---------- download PowerPoint ---------- */
+$("bPptx").onclick=async function(){var b=$("bPptx");b.disabled=true;var old=b.textContent;b.textContent="Building...";
+  try{var slides=[];for(var i=0;i<deck.slides.length;i++){var s=deck.slides[i];slides.push({title:s.title||"",bullets:s.bullets||[],notes:s.notes||"",layout:s.layout,image:s.image?await pngOf(s.image):null})}
+    var t=Object.assign({},T());delete t.name;
+    var r=await fetch("/api/slides/build",{method:"POST",headers:await hdr(),body:JSON.stringify({deck:{title:deck.title,subtitle:deck.subtitle,author:deck.author,slides:slides},theme:t})});
+    if(!r.ok){var j=await r.json().catch(function(){return{}});throw new Error(typeof j.detail==="string"?j.detail:"Could not build the PowerPoint file.")}
+    var blob=await r.blob(),a=document.createElement("a"),nm=((deck.title||"presentation").replace(/[^A-Za-z0-9_-]+/g,"_").replace(/^_+|_+$/g,"")||"presentation").slice(0,50);
+    a.href=URL.createObjectURL(blob);a.download="DEVANTRA_"+nm+".pptx";document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},1500);toast("PowerPoint downloaded.")}
+  catch(e){toast(e.message)}finally{b.disabled=false;b.textContent=old}};
+
+/* ---------- PDF (print) ---------- */
+$("bPdf").onclick=function(){var h="";for(var i=0;i<count();i++)h+='<div class="ps">'+slideHTML(i,false)+'</div>';$("printArea").innerHTML=h;document.body.classList.add("printing");
+  toast("In the print window choose 'Save as PDF'.");setTimeout(function(){window.print()},250)};
+window.addEventListener("afterprint",function(){document.body.classList.remove("printing");$("printArea").innerHTML=""});
+
+/* ---------- present ---------- */
+var pi=0;
+function showP(){$("pbox").innerHTML=slideHTML(pi,false);$("pctl").textContent=(pi+1)+" / "+count()+"    (arrow keys or click to move, Esc to close)"}
+function openP(){pi=sel;$("present").classList.add("on");showP();try{$("present").requestFullscreen&&$("present").requestFullscreen()}catch(e){}}
+function closeP(){$("present").classList.remove("on");try{document.fullscreenElement&&document.exitFullscreen()}catch(e){}}
+$("bPresent").onclick=openP;$("px").onclick=closeP;
+$("pbox").onclick=function(e){var r=$("pbox").getBoundingClientRect();if(e.clientX<r.left+r.width*0.3){pi=Math.max(0,pi-1)}else{pi=Math.min(count()-1,pi+1)}showP()};
+document.addEventListener("keydown",function(e){if(!$("present").classList.contains("on"))return;
+  if(e.key==="Escape")closeP();else if(e.key==="ArrowRight"||e.key===" "||e.key==="PageDown"){pi=Math.min(count()-1,pi+1);showP()}else if(e.key==="ArrowLeft"||e.key==="PageUp"){pi=Math.max(0,pi-1);showP()}});
+document.addEventListener("fullscreenchange",function(){if(!document.fullscreenElement)$("present").classList.remove("on")});
+
+var qp=new URLSearchParams(location.search);if(qp.get("topic")){$("topic").value=qp.get("topic").slice(0,300)}
+window.__slides={get deck(){return deck}}; /* for tests */
+})();
+</script>
+<script src="/static/analytics.js"></script>
+</body></html>

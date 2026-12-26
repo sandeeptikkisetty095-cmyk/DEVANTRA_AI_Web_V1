@@ -41,11 +41,17 @@
     ".vz-btn.on{background:rgba(88,201,243,.18);border-color:#58c9f3;color:#58c9f3}" +
     ".vz-btn.rec{background:#c0392b;border-color:#ff6b5a;color:#fff;animation:vzpulse 1.2s infinite}" +
     "@keyframes vzpulse{0%{box-shadow:0 0 0 0 rgba(255,107,90,.55)}100%{box-shadow:0 0 0 14px rgba(255,107,90,0)}}" +
-    ".vz-actions{margin-top:12px;display:flex;gap:10px;flex-wrap:wrap}" +
-    ".vz-listen{display:inline-flex;align-items:center;gap:7px;font:inherit;font-size:13px;padding:6px 12px;" +
-    "border-radius:99px;border:1px solid rgba(150,200,240,.35);background:transparent;color:#bde5ff;cursor:pointer}" +
-    ".vz-listen:hover{background:rgba(150,200,240,.12)}" +
-    ".vz-listen svg{width:15px;height:15px}" +
+    ".vz-actions{display:none}" +
+    ".vz-listen{display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;padding:8px;border:1px solid #e1e7ed;border-radius:50%;background:transparent;color:#526579;cursor:pointer}" +
+
+    ".vz-listen:hover{background:#f1f5f9}" +
+    ".vz-listen svg{width:18px;height:18px}" +
+    ".answer-toolbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:10px 0 22px 0}" +
+    ".answer-action,.answer-toolbar .vz-listen{display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;padding:8px;border:1px solid #e1e7ed;border-radius:50%;background:transparent;color:#526579;cursor:pointer;transition:background .18s,border-color .18s}" +
+    ".answer-action:hover,.answer-toolbar .vz-listen:hover{background:#f1f5f9;border-color:#cbd5e1}" +
+    ".answer-action svg{width:18px;height:18px}" +
+    ".answer-action.is-active{background:#eaf4ff;border-color:#8bb9e8;color:#2563a6}" +
+    ".answer-toolbar button:focus-visible{outline:2px solid #438bd0;outline-offset:2px}" +
     ".vz-stop{position:fixed;left:50%;bottom:118px;transform:translateX(-50%);z-index:80;display:none;" +
     "align-items:center;gap:8px;padding:10px 18px;border-radius:99px;border:1px solid #58c9f3;" +
     "background:#0b2a42;color:#eaf6ff;font:inherit;font-size:14px;cursor:pointer;box-shadow:0 10px 30px rgba(0,0,0,.5)}" +
@@ -164,7 +170,9 @@
 
   function setListenState(btn, on) {
     if (!btn) return;
-    btn.innerHTML = (on ? ICON_STOP : ICON_SPK) + "<span>" + (on ? "Stop" : "Listen") + "</span>";
+    btn.innerHTML = on ? ICON_STOP : ICON_SPK;
+    btn.title = on ? 'Stop speaking' : 'Read aloud';
+    btn.setAttribute('aria-label', btn.title);
   }
 
   function stopSpeaking() {
@@ -198,53 +206,44 @@
     next();
   }
 
-  /* ---------- Listen button + auto-read on every answer ---------- */
+  /* ---------- Read Aloud button for the shared answer toolbar ---------- */
   var originalRender = window.renderMarkdown;
   if (typeof originalRender === "function" && canSpeak) {
     window.renderMarkdown = function (element, content) {
       originalRender.apply(this, arguments);
       try {
         element.dataset.raw = content;
-        var bar = document.createElement("div");
-        bar.className = "vz-actions";
+
         var btn = document.createElement("button");
         btn.type = "button";
         btn.className = "vz-listen";
+        btn.title = "Read aloud";
+        btn.setAttribute("aria-label", "Read aloud");
+
         setListenState(btn, false);
+
         btn.addEventListener("click", function () {
-          if (speakingBtn === btn) { stopSpeaking(); } else { speak(content, btn); }
+          if (speakingBtn === btn) {
+            stopSpeaking();
+          } else {
+            speak(content, btn);
+          }
         });
-        bar.appendChild(btn);
-        element.appendChild(bar);
-        if (voiceAsked || autoRead) { voiceAsked = false; speak(content, btn); }
-      } catch (e) { console.warn("Voice add-on:", e); }
+
+        element.__devantraReadButton = btn;
+
+        if (voiceAsked || autoRead) {
+          voiceAsked = false;
+          btn.dataset.autoRead = "true";
+        }
+      } catch (e) {
+        console.warn("Voice add-on:", e);
+      }
     };
   }
 
   /* ---------- buttons next to Send ---------- */
   var parent = sendBtn.parentNode;
-
-  if (canSpeak) {
-    var spk = document.createElement("button");
-    spk.type = "button";
-    spk.className = "vz-btn" + (autoRead ? " on" : "");
-    spk.innerHTML = ICON_SPK;
-    function labelSpk() {
-      spk.title = autoRead ? "Reading answers aloud: on (click to turn off)" : "Read answers aloud: off (click to turn on)";
-      spk.setAttribute("aria-label", spk.title);
-      spk.setAttribute("aria-pressed", autoRead ? "true" : "false");
-    }
-    labelSpk();
-    spk.addEventListener("click", function () {
-      autoRead = !autoRead;
-      spk.classList.toggle("on", autoRead);
-      try { localStorage.setItem(STORE_KEY, autoRead ? "1" : "0"); } catch (e) {}
-      if (!autoRead) stopSpeaking();
-      labelSpk();
-      toast(autoRead ? "Answers will be read aloud." : "Read-aloud is off. Questions asked by voice are still read.");
-    });
-    parent.insertBefore(spk, sendBtn);
-  }
 
   /* ---------- microphone ---------- */
   var mic = null;
