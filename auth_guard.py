@@ -4,7 +4,7 @@ import os, time, json, asyncio, urllib.request
 from fastapi import Request
 from fastapi.responses import JSONResponse
 
-PROTECTED = ("/api/chat", "/api/video/", "/api/notes/", "/api/images/", "/api/slides/", "/api/ppt/")
+PROTECTED = ("/api/chat", "/api/video/", "/api/notes/", "/api/images/", "/api/slides/", "/api/ppt/", "/api/library/")
 _cache = {}
 DEFAULT_URL = "https://skbzmhgdiiucrjdvbgiw.supabase.co"
 

@@ -599,7 +599,9 @@ def visual_page():
 
 
 from seo import install as install_seo
+from login_gate import install as install_login_gate
 install_seo(app)
+install_login_gate(app)
 
 
 @app.get("/api/health")

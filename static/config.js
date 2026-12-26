@@ -1,5 +1,6 @@
 /* Public values. The anon key is designed to be public; row-level security protects the data. */
 window.DEVANTRA_CONFIG = {
+  PHONE_LOGIN: false,
   GA_ID: "",
   CONTACT_EMAIL: "",
   SUPABASE_URL: "https://skbzmhgdiiucrjdvbgiw.supabase.co",
