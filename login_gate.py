@@ -7,7 +7,7 @@ from fastapi import Request
 from fastapi.responses import Response
 
 TAG = '<script src="/static/gate.js"></script>'
-OPEN_PAGES = ("/privacy",)          # pages anyone may read without signing in
+OPEN_PAGES = ("/privacy", "/faculty-register",)          # pages anyone may read without signing in
 
 
 async def gate_middleware(request: Request, call_next):
@@ -30,3 +30,4 @@ async def gate_middleware(request: Request, call_next):
 
 def install(app):
     app.middleware("http")(gate_middleware)
+

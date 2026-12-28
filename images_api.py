@@ -65,7 +65,7 @@ def _call(prompt):
     key = os.getenv("GEMINI_API_KEY")
     if not key:
         raise HTTPException(503, "Image generation needs the Gemini key (GEMINI_API_KEY).")
-    model = os.getenv("GEMINI_IMAGE_MODEL", "gemini-2.5-flash-image")
+    model = os.getenv("GEMINI_IMAGE_MODEL", "gemini-3.1-flash-lite-image")
     url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
     body = json.dumps({
         "contents": [{"role": "user", "parts": [{"text": prompt}]}],

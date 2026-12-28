@@ -80,7 +80,7 @@ def _gemini_json(system, user):
     key = os.getenv("GEMINI_API_KEY")
     if not key:
         raise HTTPException(503, "The slide maker needs the Gemini key (GEMINI_API_KEY).")
-    model = os.getenv("GEMINI_NOTES_MODEL") or os.getenv("GEMINI_MODEL") or "gemini-2.5-flash"
+    model = os.getenv("GEMINI_NOTES_MODEL") or os.getenv("GEMINI_MODEL") or "gemini-3.5-flash-lite"
     url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
     body = json.dumps({
         "systemInstruction": {"parts": [{"text": system}]},

@@ -1086,4 +1086,90 @@ def _add_circuit_diagram(
         )
 
     return True
+@router.post("/api/ppt/outline")
+def generate_ppt_outline(payload: PPTRequest):
+    knowledge = search_knowledge(payload.topic, limit=15)
+
+    verified = [
+        item for item in knowledge
+        if str(item.get("verification_status", "")).lower() == "verified"
+    ][:8]
+
+    source_context = [
+        {
+            "title": item.get("title"),
+            "content": str(item.get("content", ""))[:1500],
+            "source_title": item.get("source_title"),
+            "source_page": item.get("source_page")
+        }
+        for item in verified
+    ]
+
+    expected = payload.slide_count - 2
+
+    prompt = f"""
+You are DEVANTRA AI, an expert engineering educator.
+
+Create a professional classroom presentation outline.
+
+SUBJECT: {payload.subject}
+TOPIC: {payload.topic}
+ACADEMIC LEVEL: {payload.level}
+DETAIL LEVEL: {payload.detail}
+NUMBER OF CONTENT SLIDES: {expected}
+
+VERIFIED DEVANTRA KNOWLEDGE:
+{json.dumps(source_context, ensure_ascii=False)}
+
+Return ONLY valid JSON with:
+- title: presentation title
+- subtitle: academic description
+- slides: array containing exactly {expected} objects.
+
+Each slide object must contain:
+- title: concise slide heading
+- purpose: what the slide teaches
+- key_points: array of 2 to 4 important points
+- layout: one of concept, block_diagram, circuit, worked_example, equation, comparison, summary
+
+TEACHING RULES:
+1. Organize slides in a logical teaching sequence.
+2. Start with fundamentals and progress toward applications.
+3. Include relevant ECE examples and equations.
+4. Include a worked example when technically appropriate.
+5. Avoid repeating the same information.
+6. Use clear academic English suitable for {payload.level}.
+7. Do not invent textbook references or page numbers.
+8. Keep every slide focused on one teaching objective.
+
+Return exactly {expected} content slides.
+"""
+
+    data = _gemini_generate(prompt)
+
+    if not isinstance(data, dict) or not isinstance(data.get("slides"), list):
+        raise HTTPException(
+            status_code=502,
+            detail="Gemini returned an invalid presentation outline."
+        )
+
+    if len(data["slides"]) != expected:
+        raise HTTPException(
+            status_code=502,
+            detail="The requested outline could not be generated. Please try again."
+        )
+
+    return {
+        "title": str(data.get("title", payload.topic)),
+        "subtitle": str(data.get("subtitle", "")),
+        "slides": data["slides"],
+        "sources": [
+            {
+                "title": item.get("source_title"),
+                "topic": item.get("title"),
+                "page": item.get("source_page")
+            }
+            for item in verified
+        ]
+    }
 

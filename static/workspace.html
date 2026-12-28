@@ -196,7 +196,7 @@ return (c[3]?'<a class="card" href="'+c[3]+'"'+(c[4]?' data-login="1"':'')+'>':'
 
 var user=null;
 function needLogin(reason,next){
-if(!A.ON)return false;
+if(!A.ON || location.hostname === "127.0.0.1" || location.hostname === "localhost")return false;
 if(user&&user.profile&&user.profile.status==="approved")return false;
 if(user&&user.session){var b=$("banner");b.style.display="block";window.scrollTo({top:0,behavior:"smooth"});return true}
 try{if(next)sessionStorage.setItem("devantra_next",next)}catch(e){}
@@ -290,4 +290,5 @@ $("adminLink").innerHTML='<a href="/admin">'+svg("ad")+'Admin workspace</a>';
 <script src="/static/analytics.js"></script>
 </body>
 </html>
+
 

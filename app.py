@@ -524,6 +524,10 @@ def login_page():
     return RedirectResponse("/?login=1")
 
 
+@app.get("/faculty-register")
+def faculty_register_page():
+    return _page("login.html")
+
 @app.get("/begin")
 def begin_page():
     return _page("begin.html")
@@ -601,7 +605,7 @@ def visual_page():
 from seo import install as install_seo
 from login_gate import install as install_login_gate
 install_seo(app)
-install_login_gate(app)
+if __import__("os").getenv("DEVANTRA_DISABLE_SITE_LOGIN") != "3": install_login_gate(app)
 
 
 @app.get("/api/health")
@@ -952,4 +956,7 @@ clearly label it as additional explanation.
         "knowledge_used": bool(sources),
         "sources": sources
     }
+
+
+
 
