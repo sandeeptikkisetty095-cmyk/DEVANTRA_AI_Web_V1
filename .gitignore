@@ -55,3 +55,5 @@ verify_*.py
 check_knowledge.py
 extract_*.py
 app_v11_backup.py
+
+*.bak
