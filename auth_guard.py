@@ -30,11 +30,33 @@ def _check(token, url, key):
 
 
 async def auth_middleware(request: Request, call_next):
-    if _enabled() and request.method != "OPTIONS" and request.url.path.startswith(PROTECTED):
+    protected = (
+        request.method != "OPTIONS"
+        and request.url.path.startswith(PROTECTED)
+    )
+    enabled = _enabled()
+
+    if enabled and protected:
         url = os.getenv("SUPABASE_URL", DEFAULT_URL)
         key = os.getenv("SUPABASE_ANON_KEY", "")
         auth = request.headers.get("authorization", "")
         tok = auth[7:] if auth.lower().startswith("bearer ") else ""
+
         if not (tok and key and await asyncio.to_thread(_check, tok, url, key)):
-            return JSONResponse({"detail": "Sign in with an approved faculty account to ask questions."}, status_code=401)
-    return await call_next(request)
+            response = JSONResponse(
+                {"detail": "Sign in with an approved faculty account to ask questions."},
+                status_code=401
+            )
+            response.headers["X-DEVANTRA-AUTH-GUARD"] = "executed"
+            response.headers["X-DEVANTRA-AUTH-ENABLED"] = "1"
+            response.headers["X-DEVANTRA-AUTH-RESULT"] = "blocked"
+            return response
+
+    response = await call_next(request)
+
+    if protected:
+        response.headers["X-DEVANTRA-AUTH-GUARD"] = "executed"
+        response.headers["X-DEVANTRA-AUTH-ENABLED"] = "1" if enabled else "0"
+        response.headers["X-DEVANTRA-AUTH-RESULT"] = "allowed" if enabled else "disabled"
+
+    return response
