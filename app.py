@@ -545,7 +545,7 @@ def about_page():
 
 @app.get("/admin")
 def admin_page():
-    return _page("admin.html")
+    raise HTTPException(status_code=404, detail="Not Found")
 
 
 app.middleware("http")(auth_middleware)

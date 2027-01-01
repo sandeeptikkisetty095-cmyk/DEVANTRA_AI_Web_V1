@@ -73,7 +73,7 @@ h1{font-size:clamp(40px,5.4vw,66px);line-height:1.02;letter-spacing:-.035em;font
 </a>
 <div class="nav" id="nav"></div>
 <div class="spacer"></div>
-<div class="nav" id="adminLink"></div>
+
 <div class="foot">Academic sources are clearly labeled</div>
 </aside>
 
@@ -280,9 +280,7 @@ b.style.display="block";
 b.textContent=user.profile.status==="rejected"?"Your registration was not approved. Please contact the DEVANTRA team.":"Thanks for registering. An admin will approve your access soon. You can browse everything meanwhile.";
 }
 
-if(user.profile&&user.profile.role==="admin"&&user.profile.status==="approved"){
-$("adminLink").innerHTML='<a href="/admin">'+svg("ad")+'Admin workspace</a>';
-}
+
 }
 })();
 })();
@@ -290,5 +288,4 @@ $("adminLink").innerHTML='<a href="/admin">'+svg("ad")+'Admin workspace</a>';
 <script src="/static/analytics.js"></script>
 </body>
 </html>
-
 
